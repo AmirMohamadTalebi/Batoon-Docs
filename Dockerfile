@@ -4,6 +4,7 @@ COPY requirements-docs.txt .
 RUN pip install --no-cache-dir -r requirements-docs.txt
 COPY mkdocs.yml .
 COPY docs ./docs
+COPY overrides ./overrides
 RUN python -m mkdocs build --strict --site-dir /out
 
 FROM nginx:alpine
