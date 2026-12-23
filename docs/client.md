@@ -56,6 +56,9 @@ async with bt.Bot.from_env("SUPPORT_BOT_TOKEN") as support:
 
 اگر کلاینت HTTP را خودتان تزریق کرده‌اید، مسئول بستن آن نیز خودتان هستید؛ در غیر این صورت Batoon با خروج از `async with` یا `await bot.aclose()` کلاینت متعلق به خودش را می‌بندد. اگر کلاینت سفارشی هنگام دریافت پاسخ API با `raise_for_status()` خطای HTTP بدهد، Batoon همان وضعیت را بدون بازگویی URL درخواست گزارش می‌کند. اگر بدنه هنوز خوانده نشده باشد، کد بله و زمان انتظار را حدس نمی‌زند.
 
+<details markdown="1" class="guide-details">
+<summary>مدیریت گفتگو، پروفایل، گروه و فرمان‌ها</summary>
+
 ## گرفتن اطلاعات گفتگو
 
 `await bot.get_chat(chat_id)` اطلاعات گفتگو را در مدل `ChatFullInfo` برمی‌گرداند. مقصد می‌تواند شناسهٔ عددی یا نام کاربری کانال به شکل `@username` باشد.
@@ -551,6 +554,8 @@ accepted = await bot.ask_review(user_id, delay_seconds=0)
 
 [قرارداد بله و شرایط نمایش فرم](https://docs.bale.ai/#askreview)
 
+</details>
+
 <a id="send-contact-location"></a>
 
 ## ارسال مخاطب و موقعیت روی نقشه
@@ -578,6 +583,9 @@ sent = await bot.send_location(chat_id, 35.70, 51.40, horizontal_accuracy=30)
 - این متدها شماره یا موقعیت را **از کاربر دریافت نمی‌کنند**. شماره یا موقعیت خصوصی شخص دیگری را بدون رضایت او برای گیرندهٔ مشخص نفرستید. شماره و مختصات خصوصی را در لاگ یا مثال عمومی نگذارید.
 
 [قرارداد رسمی sendContact](https://docs.bale.ai/#sendcontact) · [قرارداد رسمی sendLocation](https://docs.bale.ai/#sendlocation)
+
+<details markdown="1" class="guide-details">
+<summary>کیف پول و متدهای تخصصی</summary>
 
 ## مشاهدهٔ رویدادهای کیف پول و استعلام تراکنش
 
@@ -638,6 +646,8 @@ chat = await bot.call("getChat", chat_id=123456)
 ```
 
 نام متد و نام پارامترها را مطابق [مرجع بله](https://docs.bale.ai/) بدهید. `call()` یک درخواست JSON می‌فرستد و مقدار خام داخل `result` را برمی‌گرداند؛ نوع آن به متد بستگی دارد. نام متد باید رشته‌ای غیرخالی از حروف و ارقام ASCII باشد؛ نام تازه یا حروف بزرگ و کوچک مجاز است. اگر `result` صریحاً `null` باشد، متد خام `None` برمی‌گرداند؛ در مقابل، `get_me()` برای پاسخ غیردیکشنری `ResponseError` می‌دهد. تنها پاسخ نهایی HTTP از خانوادهٔ ۲xx می‌تواند موفق باشد. مثلاً ۳۰۲ حتی با `ok: true` تأیید انجام عملیات نیست: `ResponseError` بدون متن بدنه یا نشانی تغییرمسیر می‌گیرید. Batoon این درخواست را خودکار تکرار نمی‌کند و سیاست تغییرمسیر کلاینت HTTP تزریقی شما را تغییر نمی‌دهد. برای آپلود فایل محلی، از متد رسانهٔ مربوط با `Path` استفاده کنید؛ `call()` آپلود multipart نمی‌سازد.
+
+</details>
 
 <a id="client-errors"></a>
 

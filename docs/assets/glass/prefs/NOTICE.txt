@@ -1,0 +1,2 @@
+Optional, lazy-loaded reading and search preferences.
+Bundled from settings-source.jsx using official @moerat/liquid-glass 0.1.0, React 19 and React DOM 19 (MIT); see bundled licenses. No network package requests at runtime. PageControl/Popover/ActionSheet/Morph from the latest reference are not separate exports in the published 0.1.0 package; equivalent page dots, anchored GlassCallout, responsive dialog, and GlassSurface enter transitions are composed with these released controls.
