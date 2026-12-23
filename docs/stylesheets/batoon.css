@@ -169,3 +169,65 @@ body:has(#__search:checked) .md-header,body:has(#__drawer:checked) .md-header{ba
 @media (max-width:760px) {
   .md-header {background:linear-gradient(90deg,rgba(19,34,53,.86),#101927 34%,#101927);}
 }
+/* Lunar tide: one subdued moon and two edge lights; the reading column stays quiet. */
+.night-halo {
+ overflow:clip;
+ background:
+   url("../assets/glass/lunar-tide.svg") center/100% 100% no-repeat,
+   radial-gradient(ellipse 32% 53% at 0% 40%,#1d4058 0%,#142c40 42%,transparent 100%),
+   radial-gradient(ellipse 30% 42% at 99% 75%,#302c50 0%,#1a243a 54%,transparent 100%),
+   radial-gradient(ellipse 46% 35% at 24% -5%,#2a4160 0%,transparent 100%),
+   #0e1624;
+}
+.night-halo::before {
+ content:"";position:absolute;left:5.7%;top:19%;width:clamp(34px,3.8vw,72px);aspect-ratio:1;border-radius:50%;
+ background:
+  radial-gradient(ellipse 14% 10% at 29% 42%,#9fb5cf4a 68%,transparent 82%),
+  radial-gradient(ellipse 10% 12% at 39% 61%,#8399b948 70%,transparent 85%),
+  radial-gradient(ellipse 8% 7% at 21% 55%,#a1b4cd52 65%,transparent 82%),
+  radial-gradient(ellipse 7% 7% at 54% 26%,#acbbd24a 65%,transparent 84%),
+  radial-gradient(circle at 18% 29%,#f0f8ff 0%,#c9dded 22%,#9aafc9 46%,#536b89 67%,#344b66 91%);
+ box-shadow:inset -5px -5px 12px #20334b82,inset 1px 1px 2px #e0fbffb0,
+             0 0 15px 3px #a0dfff30,0 0 62px 17px #76caff23;
+}
+@media(min-width:76.25em) {
+ .md-sidebar .md-nav .md-nav__title {
+  color:#c8dfef;background:transparent;box-shadow:none;
+  text-shadow:none;border-block-end:1px solid #91c8e324;margin-block-end:.25rem;
+ }
+}
+.md-sidebar .md-nav .md-nav__link:is(.md-nav__link--active,[aria-current="page"]),
+.md-tabs__item--active > .md-tabs__link,.md-tabs__link--active,
+.md-typeset .reading-tab[aria-selected="true"] {
+ color:#f3fbff!important;
+ background:linear-gradient(112deg,#24405c 2%,#254659 46%,#29465f 74%,#34516c);
+ border:1px solid #a4d9f36b;
+ box-shadow:inset 0 1px 0 #c7f7ff42,inset -3px 0 0 #91dded,0 1px 8px #1127355c;
+}
+.md-sidebar .md-nav .md-nav__link:is(.md-nav__link--active,[aria-current="page"]) {padding-inline:.5rem;}
+.landing-path,.landing-demo{background:linear-gradient(132deg,#314a5e85,#182a3d8f 45%,#20263d91);}
+/* Material's .md-footer__inner is overflow:auto. A refracting canvas with 18px bleed
+   extended past both axes and turned the navigation toolbar into a nested scroll area.
+   Footer lenses now use the native bounded backdrop filter, not an overscanning canvas. */
+.night-footer .md-footer__inner {overflow:clip;box-sizing:border-box;min-width:0;}
+.night-footer .night-footer-link {position:relative;overflow:clip;box-sizing:border-box;max-width:100%;
+ background:linear-gradient(114deg,#233d508c,#2633499c 51%,#33436096);
+ backdrop-filter:var(--prism-filter,blur(12px)) blur(2px) saturate(115%);
+ box-shadow:inset 0 1px 0 #c4efff41,0 2px 6px #0003;}
+.night-footer .night-footer-link:focus-visible {outline-offset:-3px;}
+@media (max-width:760px) {
+ .night-halo {background:
+  radial-gradient(ellipse 72% 54% at -8% 29%,#224157 0%,transparent 90%),
+  radial-gradient(ellipse 68% 55% at 109% 74%,#302e49 0%,transparent 94%),#0e1624;}
+ .night-halo::before {left:-18px;top:15%;width:29px;opacity:.44;}
+ .night-footer .md-footer__inner {border-radius:24px;}
+}
+@media(min-width:76.25em) {
+ .md-sidebar .md-nav--lifted>.md-nav__list>.md-nav__item--active>.md-nav__link {
+  position:relative;top:auto;
+  color:#cee1ef;background:linear-gradient(100deg,#759ec309,#8ac5e31b);
+  border-inline-start:2px solid #8cc4dc7d;box-shadow:none;
+ }
+}
+.night-footer .md-footer__inner:has(>.night-footer-link:only-child) {width:fit-content;max-width:100%;}
+.night-footer .night-footer-link:only-child {min-width:min(270px,72vw);}

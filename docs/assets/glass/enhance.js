@@ -32,11 +32,11 @@ async function start() {
   const current = revision;
   try {
     scene = createGlassScene({ root: body, appearance: scheme(), material, tintAmount: 0, adaptive: false, specular: true });
-    const targets = document.querySelectorAll(".landing-demo,.landing-path,.landing-button:not(.landing-primary),.md-tabs__list,.night-footer-link");
+    const targets = document.querySelectorAll(".landing-demo,.landing-path,.landing-button:not(.landing-primary),.md-tabs__list");
     for (const element of targets) {
       if (!(element instanceof HTMLElement) || !element.getClientRects().length) continue;
       scene.addSurface(element, {
-        radius: element.matches(".landing-button,.md-tabs__list,.night-footer-link") ? "capsule" : 30,
+        radius: element.matches(".landing-button,.md-tabs__list") ? "capsule" : 30,
         material,
         adaptive: false,
         specular: true,

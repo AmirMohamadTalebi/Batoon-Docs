@@ -81,3 +81,8 @@
     min-width:0;white-space:normal;text-align:center;line-height:1.55;padding-inline:.35rem;
   }
 }
+.md-typeset .reading-tab[aria-selected="true"] {
+ color:#f2fbff;border-color:#a4d9f36b;
+ background:linear-gradient(112deg,#24405c,#254659 52%,#35546c);
+ box-shadow:inset 0 1px 0 #c7f7ff42,inset -3px 0 0 #91dded,0 1px 7px #1127355c;
+}
