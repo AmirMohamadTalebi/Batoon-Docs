@@ -1,0 +1,21 @@
+<footer class="md-footer night-footer">
+ {% if "navigation.footer" in features and (page.previous_page or page.next_page) %}
+  {% if page.meta and page.meta.hide %}
+   {% set hidden = "hidden" if "footer" in page.meta.hide %}
+  {% endif %}
+  <nav class="md-footer__inner md-grid" aria-label="جابجایی بین صفحات" {{ hidden }}>
+   {% if page.previous_page %}
+    <a href="{{ page.previous_page.url | url }}" class="night-footer-link night-prev" aria-label="صفحهٔ قبلی: {{ page.previous_page.title | e }}">
+     <span class="night-arrow" aria-hidden="true">→</span>
+     <span class="night-footer-label"><small>صفحهٔ قبلی</small><strong>{{ page.previous_page.title }}</strong></span>
+    </a>
+   {% endif %}
+   {% if page.next_page %}
+    <a href="{{ page.next_page.url | url }}" class="night-footer-link night-next" aria-label="صفحهٔ بعدی: {{ page.next_page.title | e }}">
+     <span class="night-footer-label"><small>صفحهٔ بعدی</small><strong>{{ page.next_page.title }}</strong></span>
+     <span class="night-arrow" aria-hidden="true">←</span>
+    </a>
+   {% endif %}
+  </nav>
+ {% endif %}
+</footer>

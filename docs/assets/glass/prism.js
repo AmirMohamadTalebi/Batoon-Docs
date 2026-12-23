@@ -1,14 +1,9 @@
 /** Real photographic source and local SVG optical fallback. No animation required. */
-const base = new URL("../photography/", import.meta.url);
 const body = document.body;
+body.dataset.mdColorScheme = "slate";
 const layer = document.createElement("div");
-layer.setAttribute("class","prism-photo-layer");
+layer.setAttribute("class","night-halo");
 layer.setAttribute("aria-hidden","true");
-for (const [name,cls] of [["bokeh.webp","prism-bokeh"],["light-ribbons.webp","prism-ribbons"]]) {
- const image = document.createElement("img");
- image.className=cls; image.alt=""; image.src=new URL(name,base);
- layer.append(image);
-}
 body.prepend(layer);
 const ns="http://www.w3.org/2000/svg";
 const svg=document.createElementNS(ns,"svg"); svg.setAttribute("width","0");svg.setAttribute("height","0");svg.setAttribute("aria-hidden","true");svg.style.position="absolute";
@@ -30,23 +25,18 @@ function mapURL(w,h,radius) {
  }
  ctx.putImageData(data,0,0);return canvas.toDataURL("image/png");
 }
-const surfaces=[...document.querySelectorAll(".landing-demo,.landing-path,.landing-button:not(.landing-primary),.md-tabs__list,.prism-page-tools details")];
+const surfaces=[...document.querySelectorAll(".md-header,.landing-demo,.landing-path,.landing-button:not(.landing-primary),.md-tabs__list,.night-footer-link")];
 function setFilter(element,index) {
  const box=element.getBoundingClientRect();if(box.width<20||box.height<20)return;
  const id="prism-lens-"+index;document.getElementById(id)?.remove();
  const filter=document.createElementNS(ns,"filter");filter.id=id;filter.setAttribute("x","0%");filter.setAttribute("y","0%");filter.setAttribute("width","100%");filter.setAttribute("height","100%");filter.setAttribute("color-interpolation-filters","sRGB");
- const img=document.createElementNS(ns,"feImage");img.setAttribute("href",mapURL(box.width,box.height,element.matches(".landing-button,.md-tabs__list,.prism-page-tools details")?box.height/2:30));img.setAttribute("preserveAspectRatio","none");img.setAttribute("result","lensMap");filter.append(img);
+ const img=document.createElementNS(ns,"feImage");img.setAttribute("href",mapURL(box.width,box.height,element.matches(".landing-button,.md-tabs__list,.night-footer-link")?box.height/2:element.matches(".md-header")?22:30));img.setAttribute("preserveAspectRatio","none");img.setAttribute("result","lensMap");filter.append(img);
  const displacement=document.createElementNS(ns,"feDisplacementMap");displacement.setAttribute("in","SourceGraphic");displacement.setAttribute("in2","lensMap");displacement.setAttribute("scale","48");displacement.setAttribute("xChannelSelector","R");displacement.setAttribute("yChannelSelector","G");filter.append(displacement);defs.append(filter);
  element.style.setProperty("--prism-filter", "url(#"+id+")");
  element.classList.add("prism-optical");
 }
 const queue=new Map();const observer=new ResizeObserver(entries=>{for(const entry of entries){const e=entry.target;clearTimeout(queue.get(e));queue.set(e,setTimeout(()=>setFilter(e,surfaces.indexOf(e)),100));}});
 surfaces.forEach((element,index)=>{setFilter(element,index);observer.observe(element);});
-for(const details of document.querySelectorAll("[data-prism-toc]")){
- const button=details.querySelector(".prism-show-more");if(!button)continue;
- details.classList.add("prism-limited");
- button.addEventListener("click",()=>{const show=details.classList.toggle("prism-expanded");button.setAttribute("aria-expanded",String(show));button.textContent=show?"نمایش کمتر":"نمایش همهٔ بخش‌ها";});
-}
 /** Preserve deep links when an article places advanced material inside disclosures. */
 function revealHash() {
  if(!location.hash)return;

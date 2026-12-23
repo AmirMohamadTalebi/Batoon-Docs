@@ -4,6 +4,9 @@
 
 برای ذخیره و بازیابی شرط‌های متنی و نوع گفتگو بدون نوشتن کد اجرایی، [تعریف فیلتر با JSON](filter-spec.md) را ببینید.
 
+<div class="reading-tabs" data-tab-label="فیلترها" data-tab-default="0" markdown="1">
+<div class="reading-panel" data-tab-title="فیلترهای پایه" markdown="1">
+
 <a id="filter-factories"></a>
 
 ## فیلتر آماده یا تابع سازنده؟
@@ -75,6 +78,10 @@ async def confirm_receipt_caption(message: bt.Message):
 regex الگوی کامپایل‌شده و flags می‌پذیرد. از الگوهای قابل اعتماد استفاده کنید؛ برای جست‌وجوی ساده contains کافی است.
 
 `max_length=80` ورودی طولانی‌تر از ۸۰ کدپوینت را بدون اجرای regex رد می‌کند؛ None یعنی بدون سقف و صفر یعنی فقط رشتهٔ خالی. این گزینه مهلت اجرای regex نیست.
+
+</div>
+
+<div class="reading-panel" data-tab-title="مثال و ترکیب" markdown="1">
 
 ## مثال کامل
 
@@ -244,6 +251,10 @@ bt.run_polling(bt.Bot(os.environ["BALE_BOT_TOKEN"]), router)
 عکس خصوصی مدیر به `admin_photo` می‌رسد. عکس کاربر دیگر یا عکس مدیر در گروه به `other_photo` می‌رسد. ترتیب ثبت مهم است. اگر فیلتر عمومی عکس را اول ثبت کنید، همان هندلر عمومی اجرا می‌شود. برای قید حجم، در ترکیب بالا `f.photo` را با `f.photo(max_size=1_000_000)` جایگزین کنید.
 
 `chat_type("private")` مقدار `message.chat.type` را بررسی می‌کند. `sender_id(admin_id)` شناسهٔ `message.sender` را بررسی می‌کند. اگر پیام کاربر مشخصی نداشته باشد، مثل پیام کانال یا مدیر ناشناس، شرط شناسه تطبیق پیدا نمی‌کند.
+
+</div>
+
+<div class="reading-panel" data-tab-title="فیلترهای تخصصی" markdown="1">
 
 <details markdown="1" class="guide-details">
 <summary>فیلترهای تخصصی: تاپیک، مخاطب، رسانه و عضویت</summary>
@@ -426,6 +437,10 @@ if __name__ == "__main__":
 
 </details>
 
+</div>
+
+<div class="reading-panel" data-tab-title="مرجع فیلترها" markdown="1">
+
 ## شرط‌های قابل استفاده
 
 | فیلتر | شرط‌ها و نمونه |
@@ -460,3 +475,7 @@ if __name__ == "__main__":
 حدها باید عدد صحیح نامنفی باشند؛ مثلاً `max_size=0` معتبر است، ولی `False`، `0.0` و `"0"` در زمان ساخت فیلتر خطای `TypeError` می‌دهند. مقدار عددی دریافتیِ رسانه نیز باید صحیح و نامنفی باشد؛ مثلاً اندازهٔ خرابِ منفی با `max_size=0` هم تطبیق ندارد. مقدارهایی مثل `mime_type`، `file_name` و `caption` باید رشته باشند؛ مقایسه دقیق است و `caption=""` فقط با کپشنِ رشته‌ایِ خالی تطبیق دارد. `None` یعنی آن شرط را نگذار. اگر نوع رسانه اصلاً آن گزینه را ندارد، مثل `photo(max_duration=5)`، ساخت فیلتر با `ValueError` متوقف می‌شود.
 
 اگر متادیتای لازم در آپدیت نباشد، فیلتر مشروط تطبیق ندارد. انیمیشن در بله ممکن است همراه با فیلد سند بیاید. Batoon انیمیشن قابل‌خواندن را برای مسیر `animation` در نظر می‌گیرد؛ اما اگر فیلد انیمیشن ناقص و سند قابل‌خواندن باشد، فقط `document` انتخاب می‌شود. [انواع پیام در بله](https://docs.bale.ai/#message)
+
+</div>
+
+</div>

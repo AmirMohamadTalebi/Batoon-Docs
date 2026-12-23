@@ -2,6 +2,9 @@
 
 Batoon برای Python 3.11 و جدیدتر ساخته شده است. در این راهنما یک ربات می‌سازیم که به دستور /start پاسخ می‌دهد.
 
+<div class="reading-tabs" data-tab-label="مراحل شروع" data-tab-default="0" markdown="1">
+<div class="reading-panel" data-tab-title="۱. نصب" markdown="1">
+
 <a id="choose-install"></a>
 ## کدام روش نصب را انتخاب کنم؟
 
@@ -19,7 +22,8 @@ Batoon برای Python 3.11 و جدیدتر ساخته شده است. در ای�
 
 محیط مجازی وابستگی‌های ربات را از پروژه‌های دیگر جدا می‌کند. در پوشهٔ پروژه، بسته به سیستم‌عامل اجرا کنید.
 
-**ویندوز (PowerShell)**
+<div class="reading-tabs" data-tab-label="سیستم‌عامل" data-tab-default="0" markdown="1">
+<div class="reading-panel" data-tab-title="ویندوز" markdown="1">
 
 ```powershell
 py -3 --version
@@ -27,7 +31,9 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip --version
 ```
 
-**Linux / macOS**
+</div>
+
+<div class="reading-panel" data-tab-title="Linux / macOS" markdown="1">
 
 ```bash
 python3 --version
@@ -35,38 +41,80 @@ python3 -m venv .venv
 ./.venv/bin/python -m pip --version
 ```
 
+</div>
+
+</div>
+
+
+<div class="reading-tabs" data-tab-label="روش نصب" data-tab-default="2" markdown="1">
+<div class="reading-panel" data-tab-title="PyPI" markdown="1">
+
 <a id="install-pypi"></a>
 ### نصب آنلاین از PyPI
 
 پس از انتشار، VERSION را با نسخهٔ منتشرشده جایگزین کنید.
 
+<div class="reading-tabs" data-tab-label="سیستم‌عامل" data-tab-default="0" markdown="1">
+<div class="reading-panel" data-tab-title="ویندوز" markdown="1">
+
 ```powershell
 .\.venv\Scripts\python.exe -m pip install "batoon==VERSION"
 ```
 
+</div>
+
+<div class="reading-panel" data-tab-title="Linux / macOS" markdown="1">
+
 ```bash
 ./.venv/bin/python -m pip install "batoon==VERSION"
 ```
+
+</div>
+
+</div>
+
+</div>
+
+<div class="reading-panel" data-tab-title="Wheel" markdown="1">
 
 <a id="install-wheel"></a>
 ### نصب از فایل wheel
 
 فایل دانلودشده را در پوشهٔ جاری بگذارید و VERSION را با نام واقعی فایل جایگزین کنید.
 
+<div class="reading-tabs" data-tab-label="سیستم‌عامل" data-tab-default="0" markdown="1">
+<div class="reading-panel" data-tab-title="ویندوز" markdown="1">
+
 ```powershell
 .\.venv\Scripts\python.exe -m pip install "./batoon-VERSION-py3-none-any.whl"
 ```
+
+</div>
+
+<div class="reading-panel" data-tab-title="Linux / macOS" markdown="1">
 
 ```bash
 ./.venv/bin/python -m pip install "./batoon-VERSION-py3-none-any.whl"
 ```
 
+</div>
+
+</div>
+
+
 اگر اینترنت و وابستگی‌ها در دسترس نیستند، [نصب از ZIP آفلاین](offline-install.md) را دنبال کنید.
+
+</div>
+
+<div class="reading-panel" data-tab-title="سورس" markdown="1">
 
 <a id="install-from-source"></a>
 ## نصب از سورس برای توسعه
 
 از [مخزن Batoon](https://github.com/AmirMohamadTalebi/Batoon) سورس را دانلود و استخراج کنید. وارد پوشه‌ای شوید که `pyproject.toml` دارد. نمونهٔ ویندوز:
+
+<div class="reading-tabs" data-tab-label="سیستم‌عامل" data-tab-default="0" markdown="1">
+<div class="reading-panel" data-tab-title="ویندوز" markdown="1">
 
 ```powershell
 Set-Location -LiteralPath 'C:\Users\Your Name\Downloads\Batoon-main'
@@ -83,13 +131,27 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e .
 ```
 
-**Linux / macOS**
+</div>
+
+<div class="reading-panel" data-tab-title="Linux / macOS" markdown="1">
 
 ```bash
 python3 --version
 python3 -m venv .venv
 ./.venv/bin/python -m pip install -e .
 ```
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="reading-panel" data-tab-title="۲. ساخت پروژه" markdown="1">
 
 <a id="after-install"></a>
 ## پس از نصب: اولین پروژه را از کجا اجرا کنم؟
@@ -106,59 +168,112 @@ python3 -m venv .venv
 
 می‌توانید به جای نوشتن دستی فایل‌ها، یک پروژهٔ آماده در پوشه‌ای تازه تولید کنید:
 
+<div class="reading-tabs" data-tab-label="سیستم‌عامل" data-tab-default="0" markdown="1">
+<div class="reading-panel" data-tab-title="ویندوز" markdown="1">
+
 ```powershell
 .\.venv\Scripts\python.exe -m batoon init "my first bot"
 ```
+
+</div>
+
+<div class="reading-panel" data-tab-title="Linux / macOS" markdown="1">
 
 ```bash
 ./.venv/bin/python -m batoon init "my first bot"
 ```
 
+</div>
+
+</div>
+
+
 پس از تنظیم توکن طبق بخش بعد، از پوشهٔ والد (همان محل اجرای init) فایل اصلی را اجرا کنید:
+
+<div class="reading-tabs" data-tab-label="سیستم‌عامل" data-tab-default="0" markdown="1">
+<div class="reading-panel" data-tab-title="ویندوز" markdown="1">
 
 ```powershell
 .\.venv\Scripts\python.exe "./my first bot/bot.py"
 ```
 
+</div>
+
+<div class="reading-panel" data-tab-title="Linux / macOS" markdown="1">
+
 ```bash
 ./.venv/bin/python "./my first bot/bot.py"
 ```
 
+</div>
+
+</div>
+
+
 برای راهنما و شمارهٔ نسخه:
+
+<div class="reading-tabs" data-tab-label="سیستم‌عامل" data-tab-default="0" markdown="1">
+<div class="reading-panel" data-tab-title="ویندوز" markdown="1">
 
 ```powershell
 .\.venv\Scripts\python.exe -m batoon --help
 .\.venv\Scripts\python.exe -m batoon --version
 ```
 
+</div>
+
+<div class="reading-panel" data-tab-title="Linux / macOS" markdown="1">
+
 ```bash
 ./.venv/bin/python -m batoon --help
 ./.venv/bin/python -m batoon --version
 ```
 
+</div>
+
+</div>
+
+
 <a id="cli-init-with-test"></a>
 ### یک پروژه با تست آفلاین بسازید (اختیاری)
+
+<div class="reading-tabs" data-tab-label="سیستم‌عامل" data-tab-default="0" markdown="1">
+<div class="reading-panel" data-tab-title="ویندوز" markdown="1">
 
 ```powershell
 .\.venv\Scripts\python.exe -m batoon init "my first bot with test" --with-test
 .\.venv\Scripts\python.exe -m unittest discover -s "./my first bot with test" -p "test_bot.py" -v
 ```
 
+</div>
+
+<div class="reading-panel" data-tab-title="Linux / macOS" markdown="1">
+
 ```bash
 ./.venv/bin/python -m batoon init "my first bot with test" --with-test
 ./.venv/bin/python -m unittest discover -s "./my first bot with test" -p "test_bot.py" -v
 ```
 
+</div>
+
+</div>
+
+
 ### وقتی به ذخیره‌سازی ماندگار نیاز دارید
 
 گزینهٔ `--with-sqlite` فایل‌های شروع با ذخیره‌ساز SQLite می‌سازد. برای ابزارهای بیشتر [ابزار ساخت پروژه](starter-tools.md) و [وضعیت گفتگو](state-data.md) را ببینید.
+
+</div>
+
+<div class="reading-panel" data-tab-title="۳. توکن و تنظیمات" markdown="1">
 
 <a id="setup-token"></a>
 ## ۲. وارد کردن توکن بدون نمایش روی صفحه
 
 توکن ربات را از `@botfather` در بله دریافت کنید. آن را در متغیر محیطی `BALE_BOT_TOKEN` قرار دهید، نه در کد یا GitHub. این دستورها توکن را هنگام ورود نشان نمی‌دهند:
 
-**ویندوز**
+<div class="reading-tabs" data-tab-label="سیستم‌عامل" data-tab-default="0" markdown="1">
+<div class="reading-panel" data-tab-title="ویندوز" markdown="1">
 
 ```powershell
 $secureToken = Read-Host "Bale bot token" -AsSecureString
@@ -167,7 +282,9 @@ $secureToken.Dispose()
 Remove-Variable secureToken
 ```
 
-**Linux / macOS**
+</div>
+
+<div class="reading-panel" data-tab-title="Linux / macOS" markdown="1">
 
 ```bash
 read -r -s -p "Bale bot token: " BALE_BOT_TOKEN
@@ -175,20 +292,40 @@ printf '\n'
 export BALE_BOT_TOKEN
 ```
 
+</div>
+
+</div>
+
+
 <a id="cli-doctor"></a>
 ### بررسی تنظیمات بدون اتصال به بله
 
 `doctor` وجود تنظیمات و نسخه را بررسی می‌کند؛ برای تأیید اعتبار توکن باید به بله وصل شوید.
+
+<div class="reading-tabs" data-tab-label="سیستم‌عامل" data-tab-default="0" markdown="1">
+<div class="reading-panel" data-tab-title="ویندوز" markdown="1">
 
 ```powershell
 .\.venv\Scripts\python.exe -m batoon doctor
 .\.venv\Scripts\python.exe -m batoon doctor --env SUPPORT_BOT_TOKEN --json
 ```
 
+</div>
+
+<div class="reading-panel" data-tab-title="Linux / macOS" markdown="1">
+
 ```bash
 ./.venv/bin/python -m batoon doctor
 ./.venv/bin/python -m batoon doctor --env SUPPORT_BOT_TOKEN --json
 ```
+
+</div>
+
+</div>
+
+</div>
+
+<div class="reading-panel" data-tab-title="۴. اجرای ربات" markdown="1">
 
 ## ۳. نوشتن و اجرای اولین ربات
 
@@ -210,13 +347,25 @@ app.run()
 
 در همان ترمینالی که توکن را تنظیم کردید:
 
+<div class="reading-tabs" data-tab-label="سیستم‌عامل" data-tab-default="0" markdown="1">
+<div class="reading-panel" data-tab-title="ویندوز" markdown="1">
+
 ```powershell
 .\.venv\Scripts\python.exe bot.py
 ```
 
+</div>
+
+<div class="reading-panel" data-tab-title="Linux / macOS" markdown="1">
+
 ```bash
 ./.venv/bin/python bot.py
 ```
+
+</div>
+
+</div>
+
 
 ## اگر برنامه اجرا نشد
 
@@ -239,3 +388,7 @@ async def echo(message: bt.Message):
 ```
 
 قدم بعد: [مفاهیم پایه](concepts.md) یا [ساخت ربات پشتیبانی](first-project.md).
+
+</div>
+
+</div>

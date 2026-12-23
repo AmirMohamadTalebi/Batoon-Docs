@@ -25,6 +25,9 @@ async def echo(message: bt.Message):
 
 فرم `/where@MyBot` فقط با نام کاربری همان بازو (بدون توجه به بزرگی حروف) به هندلر فرمان می‌رسد. polling این نام را با `get_me()` می‌گیرد. موقع dispatch دستی، نام کاربری خود بازو را بدون `@`، فاصله یا نشانی کامل در `username=` بدهید؛ این روش هویت را از شبکه نمی‌گیرد. اگر نام کاربری را ندارید یا اشتباه وارد کنید، فرمان منشن‌دار به هندلر فرمان نمی‌رسد، اما هنوز ممکن است فیلتر پیام یا هندلر عمومی آن را بگیرد. فرمان بدون مقصد را `/where` بنویسید، نه `/where@`.
 
+<div class="reading-tabs" data-tab-label="مسیریابی" data-tab-default="0" markdown="1">
+<div class="reading-panel" data-tab-title="مبانی و ماژول‌ها" markdown="1">
+
 <a id="routing-order-demo"></a>
 
 ## تمرین آفلاین: کدام هندلر پیام را می‌گیرد؟
@@ -159,6 +162,10 @@ app.run()
 <a id="route-manifest"></a>
 
 در خروجی JSON، `pre_checkout.has_handler` فقط نشان می‌دهد هندلر اختیاری پیش‌پرداخت وجود دارد؛ دادهٔ پرداخت، هویت یا خود هندلر گزارش نمی‌شود. این وضعیت به‌خودی‌خود هیچ پاسخ مالی نمی‌فرستد.
+
+</div>
+
+<div class="reading-panel" data-tab-title="ابزار و فرمان‌ها" markdown="1">
 
 <details markdown="1" class="guide-details">
 <summary>ابزارهای بررسی مسیر و منوی فرمان</summary>
@@ -306,6 +313,10 @@ bt.run_polling(bt.Bot(os.environ["BALE_BOT_TOKEN"]), router)
 
 با حساب مدیر در گفتگوی خصوصی هر دو فرمان را امتحان کنید. اگر همان فرمان را در گروه یا از حساب دیگری بفرستید، هندلر تنظیمات اجرا نمی‌شود. وقتی فیلتر فرمان تطبیق پیدا نکند، Router می‌تواند پیام را طبق ترتیب عادی به هندلرهای پیام بدهد. در این مثال هندلر پیام ثبت نشده، پس ربات پاسخ نمی‌دهد.
 
+</div>
+
+<div class="reading-panel" data-tab-title="تعامل با پیام" markdown="1">
+
 <a id="edited-messages"></a>
 
 ## دریافت ویرایش یک پیام
@@ -381,6 +392,10 @@ bt.run_polling(bt.Bot(os.environ["BALE_BOT_TOKEN"]), router)
 ```
 
 فیلتر `reply_to(photo)` روی پیام اصلی بررسی می‌شود. اگر `/save` بدون ریپلای یا در پاسخ به پیام دیگری مثل متن فرستاده شود، هندلر ذخیره اجرا نمی‌شود. `original.download_photo()` نسخهٔ دارای بیشترین تعداد پیکسل را انتخاب می‌کند و آن را در پوشهٔ `downloads/` ذخیره می‌کند. [راهنمای دانلود عکس](media.md)
+
+</div>
+
+<div class="reading-panel" data-tab-title="مدیریت گفتگو" markdown="1">
 
 <details markdown="1" class="guide-details">
 <summary>مدیریت پیام‌ها: کپی، فوروارد، حذف و سنجاق</summary>
@@ -581,6 +596,10 @@ bt.run_polling(bot, router)
 
 </details>
 
+</div>
+
+<div class="reading-panel" data-tab-title="مدل‌ها" markdown="1">
+
 <a id="sender-info"></a>
 
 ## اطلاعات فرستنده
@@ -616,3 +635,7 @@ await router.dispatch(bot, update, username="MyBot")
 در آپدیت ویرایش، نسخهٔ تازه در `update.edited_message` قرار دارد، نه در `update.message`. برای callback از `update.callback_query` و برای بدنهٔ خام از `update.raw` استفاده کنید. رویدادهای بدون مسیر مخصوص همچنان در دادهٔ خام در دسترس‌اند.
 
 در پیش‌نمایش مسیر پیام و فرمان، شناسهٔ پیام و گفتگو باید عدد صحیح و متن رشته یا `None` باشد. `Message` دست‌ساز با شکل نامعتبر پیش از بررسی فیلترها `ValueError` می‌دهد. بررسی نام فرمان فقط جست‌وجوی تنظیم محلی است و تعلق پیام به یک بازو یا مجوز کاربر را تأیید نمی‌کند.
+
+</div>
+
+</div>

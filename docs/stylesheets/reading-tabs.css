@@ -1,0 +1,83 @@
+/* Compact document sections, with a second smaller system selector when needed. */
+.md-typeset .reading-tabs {
+  min-width: 0;
+  max-width: 100%;
+  margin: 1rem 0 1.3rem;
+}
+.md-typeset .reading-tabs .reading-panel[hidden] {display: none !important;}
+.md-typeset .reading-tab-list {
+  display: flex;
+  align-items: center;
+  gap: .22rem;
+  padding: .24rem;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  border: 1px solid rgba(148,185,224,.22);
+  background: rgba(31,43,65,.66);
+  border-radius: 16px;
+  margin-block-end: 1rem;
+  box-shadow: inset 0 1px 0 rgba(230,242,255,.09);
+}
+.md-typeset .reading-tab {
+  flex: 1 0 auto;
+  min-height: 36px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: .38rem .72rem;
+  font: inherit;
+  font-size: .73rem;
+  font-weight: 600;
+  color: #b6c4d7;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.md-typeset .reading-tab[aria-selected="true"] {
+  color: #f5faff;
+  border-color: rgba(165,211,255,.36);
+  background: rgba(78,133,197,.30);
+  box-shadow: inset 0 1px 0 rgba(224,243,255,.20), 0 3px 8px rgba(0,0,0,.12);
+}
+.md-typeset .reading-tab:hover {color: #ffffff;background: rgba(134,177,226,.14);}
+.md-typeset .reading-tab:focus-visible {outline: 2px solid #8cc8ff;outline-offset: -2px;}
+.md-typeset .reading-panel > h2:first-of-type,
+.md-typeset .reading-panel > h3:first-of-type {margin-top: .55rem;}
+.md-typeset [data-tab-label="سیستم‌عامل"] {margin: .7rem 0 1rem;}
+.md-typeset [data-tab-label="سیستم‌عامل"] .reading-tab-list {
+  width: max-content;
+  max-width: 100%;
+  margin-block-end: .46rem;
+  border-radius: 11px;
+}
+.md-typeset [data-tab-label="سیستم‌عامل"] .reading-tab {
+  min-height: 30px;
+  font-size: .65rem;
+  border-radius: 8px;
+  padding: .25rem .65rem;
+}
+.md-typeset [data-tab-label="سیستم‌عامل"] .reading-panel > .highlight {margin-top: .3rem;}
+@media (max-width: 600px) {
+  .md-typeset .reading-tab-list {border-radius: 12px;}
+  .md-typeset .reading-tab {flex: 0 0 auto;padding-inline: .62rem;}
+}
+@media (prefers-reduced-motion: reduce) {.md-typeset .reading-tab {transition:none;}}
+/* Native page contents list follows the currently selected reading section. */
+.md-sidebar--secondary .md-nav__item[hidden] {display:none!important;}
+.md-typeset [data-tab-label="روش نصب"] .reading-tab-list {
+  width: max-content;
+  max-width: 100%;
+  margin-top: .8rem;
+}
+/* Reference tables use the available reading width and scroll only within their container. */
+.md-typeset .reading-panel .md-typeset__scrollwrap,
+.md-typeset .reading-panel .md-typeset__table {width:100%;max-width:100%;overflow-x:auto;}
+.md-typeset .reading-panel table:not([class]) {display:table;width:100%;min-width:100%;margin-inline:auto;}
+@media (max-width: 600px) {
+  .md-typeset .reading-tabs:not([data-tab-label="سیستم‌عامل"]):not([data-tab-label="روش نصب"]) > .reading-tab-list {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;
+  }
+  .md-typeset .reading-tabs:not([data-tab-label="سیستم‌عامل"]):not([data-tab-label="روش نصب"]) > .reading-tab-list > .reading-tab {
+    min-width:0;white-space:normal;text-align:center;line-height:1.55;padding-inline:.35rem;
+  }
+}

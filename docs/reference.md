@@ -2,6 +2,9 @@
 
 مدل‌های معرفی‌شده در این صفحه از بستهٔ `batoon` قابل import هستند. برای فهرست کامل امضاها، پارامترهای کلیدی و خروجی هر متد، [مرجع امضای متدهای Bot](bot-api.md) را ببینید.
 
+<div class="reading-tabs" data-tab-label="مرجع توسعه‌دهندگان" data-tab-default="0" markdown="1">
+<div class="reading-panel" data-tab-title="App و Bot" markdown="1">
+
 ## App
 
 `bt.App` راه سادهٔ کنار هم قرار دادن Bot و Router است. [مرجع کامل App](app.md) · [پایش و توقف برنامهٔ ناهمگام](monitoring.md)
@@ -56,6 +59,10 @@
 - `await bot.send_contact(chat_id, phone_number, first_name, *, last_name=None, reply_to_message_id=None, reply_markup=None)` مدل Message برمی‌گرداند.
 - `await bot.send_location(chat_id, latitude, longitude, *, horizontal_accuracy=None, reply_to_message_id=None, reply_markup=None)` مدل Message برمی‌گرداند. [نمونه‌ها و نکات حریم خصوصی](client.md).
 
+</div>
+
+<div class="reading-panel" data-tab-title="ارسال پیام و فایل" markdown="1">
+
 ## ارسال مستقیم متن
 
 `await bot.send_text(chat_id, text, **params)` برای یک درخواست `sendMessage`، مدل `Message` می‌دهد؛ مقصد معتبر، متن غیرخالی و شناسه‌های صحیح یا `None` برای پاسخ و تاپیک را پیش از ارسال بررسی می‌کند. `await bot.send_message(chat_id, text, **params)` همان نام درخواست را با خروجی دیکشنری می‌فرستد؛ آن را با `bot.call("sendMessage", ...)` که خروجی عمومی `result` دارد یکی نگیرید.
@@ -98,6 +105,10 @@
 `AlbumPhoto(media: str | Path, caption=None)` و `AlbumVideo(media: str | Path, caption=None, width=None, height=None, duration=None, thumbnail=None)` مدل ورودی آلبوم هستند. برای فایل محلی `Path` و برای شناسه یا URL رشته بدهید. `await bot.send_media_group(chat_id, media, *, reply_to_message_id=None)` پس از یک درخواست موفق، فهرست مدل‌های `Message` را به ترتیب پاسخ می‌دهد.
 
 قبل از باز کردن اولین فایل، همهٔ آیتم‌ها، زیرنویس تا ۱۰۲۴ نویسه، ابعاد یا مدت صحیح نامنفی و مسیر فایل عادی بررسی می‌شوند. بندانگشتی فقط برای ویدیوی محلی و با `Path` محلی پذیرفته می‌شود؛ کتابخانه محتوای فایل را برای JPEG یا حجم و ابعاد آن بررسی نمی‌کند. اگر بندانگشتی مورد دوم پیدا نشود، درخواست آلبوم فرستاده نمی‌شود؛ باز نشدن یک فایل در مرحلهٔ بعدی هم باعث بسته‌شدن فایل‌های بازشدهٔ قبلی می‌شود. `attach://...` را دستی نفرستید و مسیر را فقط از منبع مورداعتماد انتخاب کنید. پذیرفته شدن بررسی محلی، پذیرش در بله یا رسیدن رسانه را تضمین نمی‌کند. [مثال و محدودیت‌های آلبوم](media.md)
+
+</div>
+
+<div class="reading-panel" data-tab-title="مدل‌ها و گفتگو" markdown="1">
 
 ## مدل‌ها
 
@@ -202,6 +213,10 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 | `leave_chat(chat_id)` | bool؛ بازو از گروه یا کانال خارج می‌شود. |
 
 در این جدول همهٔ متدها async هستند و به Bot تعلق دارند. عملیات فقط با فراخوانی صریح انجام می‌شود؛ مجوزها، نتایج احتمالی و هشدار تغییر لینک را در [راهنمای کلاینت](client.md) بخوانید.
+
+</div>
+
+<div class="reading-panel" data-tab-title="ذخیره و مسیریابی" markdown="1">
 
 ## ذخیرهٔ وضعیت گفتگو
 
@@ -317,6 +332,10 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 
 این متدها خواندنی‌اند ولی در صورت اجرا به شبکه نیاز دارند. برای درخواست ارسالی از مدل پیام شناسهٔ صحیح گفتگو لازم است. خطای مجوز در پاسخ بله با `None` جایگزین نمی‌شود. [مثال انتخاب نوع داده](reading-message.md) · [بررسی امن مدیر و فرستنده](group-administration.md)
 
+</div>
+
+<div class="reading-panel" data-tab-title="عملیات و ابزارها" markdown="1">
+
 ## کپی، فوروارد و حذف پیام
 
 `await message.copy_to(chat_id)` و `await bot.copy_message(chat_id, from_chat_id, message_id)` پیام را در مقصد کپی می‌کنند و شناسهٔ عددی نسخهٔ جدید را برمی‌گردانند. [مثال کپی به کانال آرشیو](routing.md)
@@ -352,3 +371,7 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 `python -m batoon init PATH --with-test --with-sqlite --env SUPPORT_BOT_TOKEN` پوشهٔ شروع را بدون تغییر پوشهٔ موجود می‌سازد. `python -m batoon project-check PATH --with-test` فقط فایل‌های لازم را بررسی می‌کند و کد را اجرا نمی‌کند. مقدار محرمانهٔ توکن را در فرمان وارد نکنید.
 
 `python -m batoon doctor --environment-only [--json]` نسخهٔ پایتون، وضعیت محیط مجازی و فرادادهٔ نصب `batoon` و `httpx` را گزارش می‌دهد. توکن و حتی وضعیت متغیر آن را نمی‌خواند، با `--env` ترکیب نمی‌شود و به شبکه وصل نمی‌شود. کد صفر فقط یعنی پایتون حداقل لازم را دارد و فرادادهٔ هر دو بسته قابل خواندن و معتبر است؛ برای بررسی سازگاری وابستگی‌ها `pip check` را جدا اجرا کنید. [فرمان‌ها و خروجی‌ها](starter-tools.md)
+
+</div>
+
+</div>

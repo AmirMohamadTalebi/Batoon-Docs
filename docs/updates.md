@@ -1,5 +1,8 @@
 # Polling و Webhook
 
+<div class="reading-tabs" data-tab-label="دریافت پیام" data-tab-default="0" markdown="1">
+<div class="reading-panel" data-tab-title="اجرای ربات" markdown="1">
+
 ## اجرای مستقل و اجرای async
 
 در فایل مستقلی که از ترمینال اجرا می‌کنید، `app.run()` یا `bt.run_polling(bot, router)` را به کار ببرید. در حلقهٔ رویداد فعال، مثلاً در نوت‌بوک یا کد ناهمگام یک سرویس، این دو متد همگام `RuntimeError` می‌دهند: کار ناهمگام (coroutine) ساخته نمی‌شود، درخواستی فرستاده نمی‌شود و کلاینت دست‌نخورده می‌ماند. به‌جای آن، با App از `await app.start()` استفاده کنید؛ اگر خودتان Bot و Router را مدیریت می‌کنید، `await bt.start_polling(bot, router)` را به کار ببرید. [راهنمای App](app.md).
@@ -31,6 +34,10 @@ async def run_bot(token):
 - تنها خطای HTTP 429 یا خطای بله با کد ۴۲۹ داخل پاسخ HTTP 200 مشمول است؛ باید `APIError.retry_after` معتبر داشته باشد. اگر بله ۸ ثانیه پیشنهاد بدهد، ۸ ثانیه صبر می‌شود؛ اگر بیشتر از سقف شما باشد یا پیشنهاد معتبر ندهد، همان خطا به برنامه برمی‌گردد. SDK مقدار را کوتاه نمی‌کند که زودتر از موعد تلاش کند.
 - این تلاش‌ها با خطاهای شبکه و 5xx سقف مشترک **سه تکرار پیاپی** دارند. پس از یک دریافت موفق، شمارنده از نو شروع می‌شود. در زمان انتظار می‌توانید polling را لغو کنید.
 - این گزینه درخواست ارسال پیام، کار هندلر، خطای ذخیرهٔ موقعیت یا فراخوانی یک‌بارهٔ `bot.get_updates()` را تکرار نمی‌کند.
+
+</div>
+
+<div class="reading-panel" data-tab-title="Polling و بازیابی" markdown="1">
 
 <details markdown="1" class="guide-details">
 <summary>دریافت دستی، بازیابی موقعیت و خطاهای polling</summary>
@@ -194,6 +201,10 @@ bt.run_polling(bot, router, on_error=log_update_error)
 
 </details>
 
+</div>
+
+<div class="reading-panel" data-tab-title="Webhook" markdown="1">
+
 ## Webhook
 
 وب‌هوک یعنی بله هر آپدیت را با درخواست HTTPS از نوع POST به مسیر برنامهٔ شما می‌فرستد. برخلاف polling، لازم نیست برنامه هر بار برای گرفتن آپدیت از بله پرس‌وجو کند. [تعریف وب‌هوک در مستندات بله](https://docs.bale.ai/#setwebhook).
@@ -264,3 +275,7 @@ Polling و وب‌هوک برای یک بازو هم‌زمان قابل است�
 طبق [قرارداد Update بله](https://docs.bale.ai/#update)، هر آپدیت حداکثر یک نوع رویداد دارد. اگر چند فیلد شناخته‌شده از بین `message`، `edited_message`، `callback_query` و `pre_checkout_query` هم‌زمان مقدار غیرتهی داشته باشند، هیچ‌کدام به‌دلخواه انتخاب نمی‌شود. در `bot.get_updates()` و polling تمام آن دسته با `ResponseError` رد می‌شود؛ در `app.dispatch()` و `router.dispatch()` رویدادِ مبهم بدون اجرای handler با `ValueError` رد می‌شود. فیلدهای ناشناخته برای سازگاری آینده حفظ می‌شوند؛ یک فیلد شناخته‌شده با مقدار `null` نوع دوم به حساب نمی‌آید.
 
 اگر یک پاسخ دریافت رویداد دو محتوای متفاوت با شناسهٔ یکسان داشته باشد، دریافت تایپ‌دار و polling آن دسته را نامعتبر می‌دانند؛ رویدادهای تکراری با محتوای یکسان همچنان مطابق قواعد قبلی پردازش می‌شوند.
+
+</div>
+
+</div>

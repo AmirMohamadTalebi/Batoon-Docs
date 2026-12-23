@@ -5,25 +5,23 @@ import {GlassScene,GlassSurface,GlassButton,GlassSwitch,GlassSlider,GlassSegment
 const initial={enabled:true,size:16,material:"clear"};
 function read(){try{return {...initial,...JSON.parse(localStorage.getItem("batoon-view")||"{}")}}catch{return initial}}
 function save(value){try{localStorage.setItem("batoon-view",JSON.stringify(value))}catch{};window.dispatchEvent(new CustomEvent("batoon:view",{detail:value}));}
-function theme(){return document.body.dataset.mdColorScheme==="slate"?"slate":"default";}
-function setTheme(next){if(next===theme())return;const radios=[...document.querySelectorAll('input[name="__palette"]')];const radio=radios.find(x=>x.dataset.mdColorScheme===next);if(radio)radio.click();else document.body.dataset.mdColorScheme=next;}
 function App({close}){
- const [view,setView]=useState(read),[mode,setMode]=useState(theme),[tab,setTab]=useState("read"),[filter,setFilter]=useState(""),[notice,setNotice]=useState(false),[help,setHelp]=useState(false);
+ const [view,setView]=useState(read),[tab,setTab]=useState("read"),[filter,setFilter]=useState(""),[notice,setNotice]=useState(false),[help,setHelp]=useState(false);
  const helpRef=useRef(null);const links=[["شروع","quickstart/"],["راهنمای پیام","routing/"],["مرجع API","api-at-a-glance/"],["نمونه‌ها","examples/"]];
  const update=(patch)=>setView(v=>({...v,...patch}));
  useEffect(()=>{save(view);},[view]);
  function find(q){if(!q.trim())return;close();setTimeout(()=>{const input=document.querySelector(".md-search__input");if(input){input.focus();input.value=q;input.dispatchEvent(new Event("input",{bubbles:true}));input.dispatchEvent(new KeyboardEvent("keyup",{key:q.slice(-1),bubbles:true}));}},150);}
  const base=new URL("../../../",import.meta.url);
- return <GlassScene className="prefs-scene" appearance={mode==="slate"?"dark":"light"} material={view.material} adaptive={false} specular>
+ return <GlassScene className="prefs-scene" appearance="dark" material={view.material} adaptive={false} specular>
   <div className="prefs-photo" aria-hidden="true"/>
   <GlassSurface className="prefs-body" radius={28} material={view.material} enter>
    <div className="prefs-top"><h2>تنظیم نمایش</h2><GlassToolbar aria-label="ابزارها" radius="capsule"><GlassToolbarButton aria-label="بستن" onClick={close}>×</GlassToolbarButton><GlassToolbarButton aria-label="راهنما" ref={helpRef} onClick={()=>setHelp(v=>!v)}>؟</GlassToolbarButton></GlassToolbar></div>
    {help&&<GlassCallout className="prefs-help" pointAt={helpRef.current}>تنظیم‌ها فقط در همین مرورگر ذخیره می‌شوند.</GlassCallout>}
    <GlassTabBar value={tab} onValueChange={setTab} labelsInGlass={false} aria-label="بخش تنظیمات"><GlassTab value="read" icon="Aa" label="مطالعه"/><GlassTab value="find" icon="⌕" label="جست‌وجو"/></GlassTabBar>
    {tab==="read"?<div className="prefs-page">
-    <div className="prefs-row"><span>رنگ رابط</span><GlassSegmented value={mode} onValueChange={v=>{setMode(v);setTheme(v)}} kind="radio" aria-label="رنگ رابط" labelsInGlass={false}><GlassSegmentedItem value="default">روشن</GlassSegmentedItem><GlassSegmentedItem value="slate">تیره</GlassSegmentedItem></GlassSegmented></div>
     <div className="prefs-row"><label>شکست نور</label><GlassSwitch checked={view.enabled} onCheckedChange={enabled=>update({enabled})} aria-label="شکست نور"/></div>
     <div className="prefs-row"><span>نوع شیشه</span><GlassSelect value={view.material} onValueChange={material=>update({material})}><GlassSelectTrigger aria-label="نوع شیشه"/><GlassSelectPopup width={150}><GlassSelectOption value="clear">شفاف</GlassSelectOption><GlassSelectOption value="regular">مات</GlassSelectOption></GlassSelectPopup></GlassSelect></div>
+    <div className="prefs-row"><span>نمایش متن</span><GlassSegmented value={view.size===14?"compact":view.size===20?"large":"normal"} onValueChange={v=>update({size:v==="compact"?14:v==="large"?20:16})} kind="radio" aria-label="نمایش متن" labelsInGlass={false}><GlassSegmentedItem value="compact">کوچک</GlassSegmentedItem><GlassSegmentedItem value="normal">عادی</GlassSegmentedItem><GlassSegmentedItem value="large">بزرگ</GlassSegmentedItem></GlassSegmented></div>
     <div className="prefs-row"><span>اندازهٔ متن</span><output>{Math.round(view.size)}</output></div><GlassSlider min={14} max={22} step={1} value={view.size} onValueChange={size=>update({size})} aria-label="اندازهٔ متن"/>
     <div className="prefs-footer"><GlassMenu><GlassMenuTrigger>گزینه‌ها</GlassMenuTrigger><GlassMenuPopup width={180}><GlassMenuItem onSelect={()=>{setView(initial);setNotice(true)}}>بازنشانی تنظیمات</GlassMenuItem><GlassMenuItem onSelect={()=>setTab("find")}>یافتن راهنما</GlassMenuItem></GlassMenuPopup></GlassMenu><GlassDialog><GlassDialogTrigger>ذخیره</GlassDialogTrigger><GlassDialogPopup width={280}><GlassDialogTitle>تنظیم نمایش</GlassDialogTitle><GlassDialogDescription>تنظیم‌ها در همین مرورگر ذخیره شده‌اند.</GlassDialogDescription><GlassDialogActions><GlassDialogClose>بازگشت</GlassDialogClose><GlassDialogAction onClick={close}>تمام</GlassDialogAction></GlassDialogActions></GlassDialogPopup></GlassDialog></div>
    </div>:<div className="prefs-page"><GlassSearchField value={filter} onValueChange={setFilter} label="فیلتر راهنماها" placeholder="نام بخش"/><ul className="prefs-links">{links.filter(([label])=>label.includes(filter)).map(([label,url])=><li key={url}><a href={new URL(url,base)}>{label}</a></li>)}</ul><GlassComposer label="عبارت جست‌وجو" placeholder="جست‌وجوی کامل مستندات" sendLabel="جست‌وجو" onSend={find}/></div>}

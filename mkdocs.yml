@@ -12,18 +12,9 @@ theme:
   direction: rtl
   font: false
   palette:
-    - scheme: slate
-      primary: custom
-      accent: custom
-      toggle:
-        icon: material/weather-sunny
-        name: حالت روشن
-    - scheme: default
-      primary: custom
-      accent: custom
-      toggle:
-        icon: material/weather-night
-        name: حالت تیره
+    scheme: slate
+    primary: custom
+    accent: custom
   features:
     - content.code.copy
     - navigation.footer
@@ -33,11 +24,15 @@ theme:
     - search.highlight
 extra_css:
   - stylesheets/batoon.css
+  - stylesheets/reading-tabs.css
 extra_javascript:
+  - assets/reading-tabs.js
   - path: assets/glass/prism.js
     type: module
   - path: assets/glass/enhance.js
     type: module
+extra:
+  generator: false
 plugins:
   - search:
       lang: en
@@ -54,47 +49,49 @@ nav:
   - خانه: index.md
   - شروع:
       - نصب و اولین ربات: quickstart.md
-      - نصب آفلاین: offline-install.md
+      - نصب بدون اینترنت از ZIP: offline-install.md
       - مفاهیم پایه: concepts.md
-      - ساخت App: app.md
-      - ابزار پروژه: starter-tools.md
-      - اولین پروژه: first-project.md
-      - آزمایش آفلاین: testing.md
+      - ساخت و اجرای App: app.md
+      - ابزار ساخت و بررسی پروژه: starter-tools.md
+      - تغییر بخشی از دادهٔ گفتگو: state-data.md
+      - اولین پروژه؛ بازوی پشتیبانی: first-project.md
+      - آزمایش ربات بدون شبکه: testing.md
       - رفع خطاهای رایج: troubleshooting.md
-  - راهنما:
-      - مسیریابی: routing.md
-      - خواندن پیام: reading-message.md
-      - فیلترها: filters.md
-      - فیلتر JSON: filter-spec.md
-      - ارسال رسانه: media.md
-      - تمرین رسانه: media-routing-practice.md
-      - دکمه‌ها: keyboard.md
-      - callback: callbacks.md
-      - مدیریت گروه: group-administration.md
-      - ذخیرهٔ داده: state-data.md
-      - پیش‌نمایش پاسخ: action-spec.md
-      - پیش‌نمایش قوانین: workflow-spec.md
+  - پیام‌ها و فایل‌ها:
+      - پیام‌ها و مسیریابی: routing.md
+      - خواندن و استخراج اطلاعات پیام: reading-message.md
+      - مدیریت امن گفتگو: group-administration.md
+      - فیلترهای پیام: filters.md
+      - تعریف فیلتر با JSON: filter-spec.md
+      - پیش‌نمایش پاسخ متنی: action-spec.md
+      - پیش‌نمایش چند قانون: workflow-spec.md
+      - ارسال عکس، ویدیو و فایل: media.md
+      - تمرین مسیریابی رسانه و دکمه: media-routing-practice.md
+  - دکمه‌ها و تعامل:
+      - انواع دکمه و ساخت کیبورد: keyboard.md
+      - دریافت و پاسخ به callback: callbacks.md
+  - اجرا و استقرار:
       - Polling و Webhook: updates.md
-      - رسید وب‌هوک: webhook-receipts.md
-      - اجرای واقعی: operator-checklist.md
-      - اجرا و بازیابی: running-reliably.md
-      - پایش و توقف: monitoring.md
-      - مهاجرت: migration.md
+      - رسید محلی وب‌هوک: webhook-receipts.md
+      - از آزمایش محلی تا اجرای واقعی: operator-checklist.md
+      - اجرای پایدار و بازیابی: running-reliably.md
+      - پایش و توقف برنامه: monitoring.md
+      - معیار آمادگی 1.0.0 Beta: beta-readiness.md
+      - ارتقای پروژه به نامزد Beta: migration.md
+  - ربات‌های نمونه:
+      - فهرست نمونه‌ها: examples/index.md
+      - ربات ماژولار راهنما و پشتیبانی: examples/modular-support.md
+      - تأیید و لغو سفارش: examples/order-confirmation.md
+      - کاتالوگ صفحه‌بندی‌شده: examples/paginated-catalog.md
+      - اشتراک اختیاری مخاطب یا مکان: examples/contact-location.md
+      - مدیریت و اشتراک فایل با لینک: examples/file-links.md
+      - پرسش دو مرحله‌ای پشتیبانی: examples/state-survey.md
+      - تیکت پشتیبانی ماندگار: examples/support-ticket.md
   - مرجع:
       - خلاصهٔ دستورها: api-at-a-glance.md
-      - متدهای Bot: bot-api.md
+      - امضای متدهای Bot: bot-api.md
       - پوشش API بله: api-coverage.md
       - کلاینت و خطاها: client.md
-      - مدل‌ها: reference.md
-      - نسخه‌ها: releases.md
-      - آمادگی Beta: beta-readiness.md
-      - مجوز: license.md
-  - نمونه‌ها:
-      - فهرست نمونه‌ها: examples/index.md
-      - پشتیبانی ماژولار: examples/modular-support.md
-      - تأیید سفارش: examples/order-confirmation.md
-      - کاتالوگ: examples/paginated-catalog.md
-      - مخاطب و مکان: examples/contact-location.md
-      - لینک فایل: examples/file-links.md
-      - پرسش دو مرحله‌ای: examples/state-survey.md
-      - تیکت ماندگار: examples/support-ticket.md
+      - مدل‌ها و API عمومی: reference.md
+  - نسخه‌ها و به‌روزرسانی‌ها: releases.md
+  - مجوز: license.md

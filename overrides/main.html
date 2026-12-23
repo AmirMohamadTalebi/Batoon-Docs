@@ -1,35 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
-  {% if page.file.src_uri != "index.md" %}
-    <div class="prism-page-tools">
-      {% set toc = page.toc %}
-      {% set first = toc | first %}
-      {% if first and first.level == 1 %}{% set toc = first.children %}{% endif %}
-      {% if toc and "toc" not in (page.meta.hide | default([])) %}
-        <details class="prism-toc" data-prism-toc>
-          <summary>در این صفحه <span>{{ toc | length }} بخش</span></summary>
-          <ol class="prism-toc-list">
-            {% for item in toc %}
-              <li{% if loop.index > 8 %} class="prism-more-item"{% endif %}><a href="{{ item.url }}">{{ item.title }}</a></li>
-            {% endfor %}
-          </ol>
-          {% if toc | length > 8 %}<button type="button" class="prism-show-more" aria-expanded="false">نمایش همهٔ بخش‌ها</button>{% endif %}
-        </details>
-      {% endif %}
-      {% if page.parent and page.parent.children %}
-        <details class="prism-section">
-          <summary>{{ page.parent.title }} <span>راهنماها</span></summary>
-          <ul>
-          {% for item in page.parent.children %}
-            {% if item.is_page %}<li><a href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a></li>{% endif %}
-          {% endfor %}
-          </ul>
-        </details>
-      {% endif %}
-    </div>
-  {% endif %}
   {% include "partials/content.html" %}
   <div class="prism-footer-links">
-    <a href="{{ 'releases/' | url }}">نسخه‌ها</a> · <a href="{{ 'license/' | url }}">مجوز</a> · <a href="{{ 'assets/photography/NOTICE.txt' | url }}">اعتبار تصاویر</a> · <button type="button" class="prism-prefs-trigger" data-prism-preferences>تنظیم نمایش</button>
+    <a href="{{ 'releases/' | url }}">نسخه‌ها</a> · <a href="{{ 'license/' | url }}">مجوز</a> · <button type="button" class="prism-prefs-trigger" data-prism-preferences>تنظیم نمایش</button>
   </div>
 {% endblock %}
