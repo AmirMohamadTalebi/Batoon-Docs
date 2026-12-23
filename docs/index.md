@@ -48,6 +48,8 @@ app.run()
 
 <div class="landing-path" markdown="1">
 
+<img class="path-icon" src="assets/emoji/rocket.png" width="72" height="72" alt="" loading="lazy">
+
 <span class="path-no">۰۱</span>
 
 ### اولین قدم
@@ -60,6 +62,8 @@ app.run()
 
 <div class="landing-path" markdown="1">
 
+<img class="path-icon" src="assets/emoji/robot.png" width="72" height="72" alt="" loading="lazy">
+
 <span class="path-no">۰۲</span>
 
 ### ساخت بازوی خودت
@@ -71,6 +75,8 @@ app.run()
 </div>
 
 <div class="landing-path" markdown="1">
+
+<img class="path-icon" src="assets/emoji/books.png" width="72" height="72" alt="" loading="lazy">
 
 <span class="path-no">۰۳</span>
 

@@ -1,0 +1,4 @@
+Microsoft Fluent Emoji, 3D assets Rocket, Robot, Books (MIT)
+https://github.com/microsoft/fluentui-emoji
+Original PNGs from assets/Rocket/3D/rocket_3d.png, assets/Robot/3D/robot_3d.png,
+assets/Books/3D/books_3d.png.

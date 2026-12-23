@@ -89,3 +89,99 @@ body {font-family:var(--md-text-font);font-weight:400;}
 @media (max-width: 76.234375em) {
  .md-sidebar--primary .md-sidebar__scrollwrap {border-inline-end:0;}
 }
+
+/* Batoon Liquid Glass: energetic pastel field, rounded material and real Moerat enhancement. */
+[data-md-color-scheme="default"] {
+ --md-default-bg-color:#edf4fa;--md-default-fg-color:#172c47;--md-default-fg-color--light:#3e5874;
+ --md-typeset-a-color:#075b86;--md-accent-fg-color:#00759a;
+ --md-primary-bg-color:#172c47;--surface:rgba(255,255,255,.77);--edge:rgba(255,255,255,.92);
+ --glass:rgba(246,250,255,.77);--tint:rgba(221,238,251,.9);
+ --glass-fill:rgba(255,255,255,.55);--glass-stroke:rgba(255,255,255,.94);
+ --glass-shadow:rgba(49,83,127,.17);
+}
+[data-md-color-scheme="slate"] {
+ --md-default-bg-color:#121b33;--md-default-fg-color:#eef5ff;--md-default-fg-color--light:#bcd3ec;
+ --md-typeset-a-color:#a1e2ff;--md-accent-fg-color:#7be0ff;
+ --surface:rgba(26,42,72,.80);--edge:rgba(161,208,255,.31);
+ --glass:rgba(24,38,64,.79);--tint:rgba(35,67,101,.84);
+ --glass-fill:rgba(38,61,97,.56);--glass-stroke:rgba(182,224,255,.33);--glass-shadow:rgba(0,0,0,.24);
+}
+body {
+ background: radial-gradient(ellipse at 11% 22%,#bbddfa 0%,transparent 34%),
+ radial-gradient(ellipse at 88% 11%,#f7d8ed 0%,transparent 30%),
+ radial-gradient(ellipse at 76% 65%,#c0f1eb 0%,transparent 40%),#e9f1fb;
+ background-attachment:fixed;
+}
+body[data-md-color-scheme="slate"] {
+ background:radial-gradient(ellipse at 12% 20%,#284b7e 0%,transparent 36%),
+ radial-gradient(ellipse at 92% 9%,#57366d 0%,transparent 34%),
+ radial-gradient(ellipse at 74% 69%,#184b67 0%,transparent 40%),#10192c;
+ background-attachment:fixed;
+}
+.md-main {background:transparent;}
+.md-header {margin:10px auto 0;border-radius:32px;border:1px solid var(--glass-stroke); max-width:min(1340px,calc(100% - 24px)); box-shadow:0 12px 30px var(--glass-shadow),inset 0 1px 1px #fff8;backdrop-filter:blur(19px) saturate(145%);}
+.md-header__inner {padding-inline:.75rem;}
+.md-search__form {background:var(--glass-fill);border-radius:28px;box-shadow:inset 0 1px 1px #fff8;}
+.md-tabs {background:transparent;border:0;padding:6px 0 0;}
+.md-tabs__list {margin:8px auto;border:1px solid var(--glass-stroke);background:var(--glass-fill);border-radius:40px;box-shadow:0 8px 25px var(--glass-shadow),inset 0 1px 2px #fff9;backdrop-filter:blur(20px) saturate(150%);width:fit-content;max-width:100%;padding-inline:.5rem;}
+.md-tabs__item {padding-inline:.65rem;}
+.md-tabs__link {font-size:.68rem;}
+.md-content__inner {background:var(--surface);border:1px solid var(--glass-stroke);border-radius:36px;padding:1.75rem 1.8rem;box-shadow:0 18px 50px var(--glass-shadow),inset 0 1px 0 #fff6;}
+.md-content:has(.landing-hero) .md-content__inner {background:none;border:0;box-shadow:none;padding-block:0;}
+.md-sidebar__scrollwrap {background:var(--glass-fill);border:1px solid var(--glass-stroke);border-radius:25px;padding:.65rem;backdrop-filter:blur(18px);box-shadow:0 8px 18px var(--glass-shadow);}
+.md-sidebar--primary .md-sidebar__scrollwrap {border:1px solid var(--glass-stroke);}
+.md-nav__link--active {background:var(--tint);border-radius:20px;padding-inline:.35rem!important;}
+.md-typeset blockquote {border:1px solid var(--glass-stroke);border-radius:22px;}
+.md-typeset table:not([class]),.md-typeset .highlight {border-radius:22px;border:1px solid var(--glass-stroke);}
+.md-typeset .highlight {box-shadow:0 4px 12px var(--glass-shadow);}
+.landing-hero {border:0;position:relative;gap:2.1rem;padding:1.8rem 1rem;margin:1.3rem 0 1.6rem;isolation:isolate;}
+.landing-hero::before {content:"";position:absolute;inset:2% 5%;z-index:-1;background:radial-gradient(ellipse at 10% 47%,#fff7,transparent 65%);border-radius:60%;pointer-events:none;}
+.landing-intro .landing-kicker {padding:.4rem .8rem;border-radius:100px;border:1px solid var(--glass-stroke);background:var(--glass-fill);box-shadow:inset 0 1px 0 #fff8;}
+.md-typeset .landing-intro h1 {font-size:2.5rem;line-height:1.35;}
+.md-typeset .landing-button {border-radius:100px;padding:.65rem 1.15rem;border:1px solid var(--glass-stroke);box-shadow:0 9px 23px var(--glass-shadow),inset 0 1px 1px #fff8;background:var(--glass-fill);backdrop-filter:blur(18px) saturate(150%);}
+.md-typeset .landing-primary {border:1px solid #65dce8;background:linear-gradient(145deg,#168eb1,#075f91);color:white;box-shadow:0 10px 24px #166c9c4a,inset 0 1px 1px #ffffff90;}
+.landing-demo,.landing-path,.landing-details {border-radius:30px;background:var(--glass-fill);border:1px solid var(--glass-stroke);box-shadow:0 14px 35px var(--glass-shadow),inset 0 1px 2px #fff9;backdrop-filter:blur(20px) saturate(145%);}
+.landing-demo {padding:1.25rem;}
+.landing-paths {gap:1.1rem;}
+.landing-path {position:relative;padding:1.35rem;overflow:visible;}
+.path-icon {display:block;width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 10px 14px #4e6f9633);}
+.path-no {position:absolute;top:1.6rem;inset-inline-end:1.2rem;background:var(--tint);border:1px solid var(--glass-stroke);border-radius:100px;padding:.2rem .55rem;}
+/* Once the upstream canvas is drawn, don't composite a blurred second layer. Keep text in DOM. */
+html[data-batoon-glass="webgl2"] :is(.landing-demo,.landing-path,.landing-button:not(.landing-primary),.md-tabs__list) {background:transparent;backdrop-filter:none;}
+html[data-batoon-glass="webgl2"] :is(.landing-demo,.landing-path,.landing-button:not(.landing-primary),.md-tabs__list) > [data-lg-canvas] {border-radius:inherit;}
+@media (max-width:760px) {
+ .md-header {margin:7px auto 0;max-width:calc(100% - 12px);border-radius:22px;}
+ .md-content__inner {padding:1rem .75rem;margin:.5rem .3rem;border-radius:26px;}
+ .md-content:has(.landing-hero) .md-content__inner {padding-inline:.6rem;}
+ .landing-hero {margin:.3rem 0 1.2rem;padding:.75rem 0;gap:1rem;}
+ .md-typeset .landing-intro h1 {font-size:2rem;}
+ .landing-demo,.landing-path {padding:1rem;border-radius:26px;}
+ .md-sidebar--primary .md-sidebar__scrollwrap {border:none;border-radius:0;background:var(--md-default-bg-color);}
+ .md-sidebar--primary {background:var(--md-default-bg-color);}
+ .md-typeset__scrollwrap {max-width:100%;overflow-x:auto;}
+}
+@media (prefers-reduced-motion:reduce) {
+ html[data-batoon-glass] {scroll-behavior:auto!important;}
+}
+/* A visible depth field gives the GPU real edges and colors to refract. */
+body {
+ background:
+ radial-gradient(ellipse at 18% 44%,rgba(255,255,255,.92) 0%,rgba(193,228,255,.82) 10%,rgba(135,194,249,.42) 15%,transparent 28%),
+ radial-gradient(ellipse at 70% 22%,rgba(255,234,244,.96) 1%,rgba(232,182,242,.5) 12%,transparent 29%),
+ radial-gradient(ellipse at 82% 73%,rgba(221,255,247,.95) 1%,rgba(128,217,220,.53) 17%,transparent 34%),
+ radial-gradient(ellipse at 14% 94%,rgba(247,220,255,.8) 1%,transparent 30%),#e9f1fb;
+ background-attachment:fixed;
+}
+body[data-md-color-scheme="slate"] {
+ background:radial-gradient(ellipse at 20% 39%,#315a91 0%,#233d75 14%,transparent 29%),
+ radial-gradient(ellipse at 82% 17%,#674075 2%,#39315e 19%,transparent 36%),
+ radial-gradient(ellipse at 76% 75%,#205c75 0%,#19384f 18%,transparent 35%),#10192c;
+ background-attachment:fixed;
+}
+.md-header {width:min(1340px,calc(100% - 24px));}
+.md-tabs__inner {display:flex;justify-content:center;}
+.md-tabs__list {margin-inline:auto;}
+@media (max-width:760px){.md-header{width:calc(100% - 12px);}}
+
+body:has(#__search:checked) .md-header {backdrop-filter:none;}
+.md-typeset .landing-primary {color:#fff!important;}

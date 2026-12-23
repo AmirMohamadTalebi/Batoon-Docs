@@ -1,0 +1,4 @@
+@moerat/liquid-glass v0.1.0, MIT
+https://github.com/unzoid/liquid-glass
+Original published npm vanilla ESM distribution; index.js and chunks/ files are unmodified.
+https://registry.npmjs.org/@moerat/liquid-glass/-/liquid-glass-0.1.0.tgz

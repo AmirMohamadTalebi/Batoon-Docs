@@ -32,6 +32,9 @@ theme:
     - search.highlight
 extra_css:
   - stylesheets/batoon.css
+extra_javascript:
+  - path: assets/glass/enhance.js
+    type: module
 plugins:
   - search:
       lang: en
