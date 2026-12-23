@@ -55,12 +55,14 @@ router = bt.Router()
 f = bt.filters
 
 
-@router.on_message((f.photo | f.document) & f.caption(starts_with="رسید:", ends_with="!"))
+usable_document = f.document & f.MessageFilter(lambda message: message.document is not None)
+
+@router.on_message((f.photo | usable_document) & f.caption(starts_with="رسید:", ends_with="!"))
 async def confirm_receipt_caption(message: bt.Message):
     await message.reply("کپشن رسید دریافت شد.")
 ```
 
-این هندلر فقط عکس یا سندی مثل «رسید: ۴۲!» را می‌پذیرد؛ متن عادی با همین عبارت یا عکس بدون کپشن را نمی‌گیرد. اگر نوع رسانه مهم نیست، قید `(f.photo | f.document)` را حذف کنید. این فقط محتوای کپشن را می‌سنجد و اعتبار رسید یا فایل را بررسی نمی‌کند.
+این هندلر فقط عکس یا سندی مثل «رسید: ۴۲!» را می‌پذیرد؛ متن عادی با همین عبارت یا عکس بدون کپشن را نمی‌گیرد. اگر نوع رسانه مهم نیست، قید `(f.photo | usable_document)` را حذف کنید. فیلتر عمومی سند برای سازگاری می‌تواند دادهٔ خام ناقص را هم بپذیرد؛ شرط `usable_document` فقط سندی را می‌پذیرد که مدل خوانای سند دارد. این مثال اعتبار رسید یا محتوای فایل را بررسی نمی‌کند.
 
 مانند `f.text`، در `f.caption("کل کپشن")` متن کامل مقایسه می‌شود و می‌توانید `contains`، `starts_with`، `ends_with` و `ignore_case=True` بدهید. همهٔ شرط‌های داده‌شده باید برقرار باشند. `None` یعنی آن شرط را نگذار؛ `f.caption("")` فقط کپشن واقعاً خالی را می‌گیرد، نه پیام بدون کپشن. الگوی غیررشته‌ای یا `ignore_case` غیر از `True` و `False` در زمان ساخت فیلتر `TypeError` می‌دهد. فیلتر رسانه‌ای قدیمی مثل `f.photo(caption="نمونه")` همچنان مقایسهٔ دقیق انجام می‌دهد. این فیلتر پایتونی است و عملگر تازه‌ای به قالب JSON فیلتر اضافه نمی‌کند.
 

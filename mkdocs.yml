@@ -5,16 +5,31 @@ repo_name: AmirMohamadTalebi/Batoon
 site_description: مستندات فارسی کتابخانهٔ پایتون بازوی بله
 theme:
   name: material
+  logo: assets/batoon.svg
+  favicon: assets/batoon.svg
   language: fa
   direction: rtl
   font: false
   palette:
-    scheme: slate
-    primary: custom
-    accent: custom
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: حالت تیره
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: حالت روشن
   features:
     - content.code.copy
     - navigation.footer
+    - navigation.top
+    - navigation.tabs
+    - search.suggest
+    - search.highlight
 extra_css:
   - stylesheets/batoon.css
 plugins:
@@ -24,6 +39,8 @@ plugins:
 markdown_extensions:
   - pymdownx.highlight
   - pymdownx.superfences
+  - md_in_html
+  - attr_list
   - tables
   - toc:
       permalink: true

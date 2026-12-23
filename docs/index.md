@@ -1,6 +1,93 @@
-# مستندات Batoon
+---
+hide:
+  - navigation
+  - toc
+---
 
-> **پیش‌نمایش مستندات نسخهٔ توسعه 0.2.7.1 (تست نهایی نشده):** بعضی نمونه‌ها فقط با کد هم‌نسخه اجرا می‌شوند. با `python -m batoon --version` و [صفحهٔ نسخه‌ها](releases.md) تطبیق دهید. اگر `0.1.30.2` دارید، ابتدا [راهنمای ثابت همان نسخه](https://github.com/AmirMohamadTalebi/Batoon/blob/d0a5dd06bfbd11baffed56463fd83a5a07002705/README.md) را ببینید. به‌روزرسانی راهنما به معنی انتشار Beta یا بستهٔ PyPI نیست.
+<div class="landing-hero" markdown="1">
+
+<div class="landing-intro" markdown="1">
+
+<span class="landing-kicker">راهنمای توسعه‌دهندگان · Python</span>
+
+# اولین بازوی بله‌ات را بساز. { #batoon }
+
+با Batoon از یک فرمان ساده شروع کن و قدم‌به‌قدم به بازوی حرفه‌ای برس. آموزش‌های فارسی، نمونه‌های کاربردی و مرجع فنی در یک جا.
+
+[شروع یادگیری](quickstart.md){ .landing-button .landing-primary } [مرجع API](api-at-a-glance.md){ .landing-button }
+
+<span class="landing-meta">پیش‌نمایش مستندات 0.2.7.3 · بستهٔ PyPI منتشر نشده است</span>
+
+</div>
+
+<div class="landing-demo" markdown="1">
+
+<span class="demo-label" dir="ltr">Batoon / Python</span>
+
+```python
+import batoon as bt
+
+app = bt.App.from_env()
+
+@app.command("start")
+async def start(message):
+    await message.reply("سلام!")
+
+app.run()
+```
+
+[راهنمای App و مفهوم env](concepts.md)
+
+</div>
+
+</div>
+
+## از کجا شروع کنم؟
+
+<div class="landing-paths" markdown="1">
+
+<div class="landing-path" markdown="1">
+
+<span class="path-no">۰۱</span>
+
+### اولین قدم
+
+نصب کتابخانه، فهم توکن و اجرای اولین فرمان بدون نیاز به اتصال به بله.
+
+[نصب و اولین بازو](quickstart.md) · [مفاهیم پایه](concepts.md)
+
+</div>
+
+<div class="landing-path" markdown="1">
+
+<span class="path-no">۰۲</span>
+
+### ساخت بازوی خودت
+
+فرمان‌ها، دکمه‌ها، مسیریابی و تعامل با کاربران را با نمونه‌های کاربردی یاد بگیر.
+
+[نمونه‌های پروژه](examples/index.md) · [پیام‌ها و مسیریابی](routing.md)
+
+</div>
+
+<div class="landing-path" markdown="1">
+
+<span class="path-no">۰۳</span>
+
+### مرجع توسعه‌دهنده
+
+نام متدها، گزینه‌ها و مدل‌ها را پیدا کن؛ یا برای اجرای پایدار آماده شو.
+
+[خلاصهٔ دستورها](api-at-a-glance.md) · [اجرا و استقرار](running-reliably.md)
+
+</div>
+
+</div>
+
+<details class="landing-details" markdown="1">
+<summary>همهٔ مسیرهای آموزشی، توضیح نسخه و مجوز</summary>
+
+> **پیش‌نمایش مستندات نسخهٔ توسعه 0.2.7.3 (تست نهایی نشده):** بعضی نمونه‌ها فقط با کد هم‌نسخه اجرا می‌شوند. با `python -m batoon --version` و [صفحهٔ نسخه‌ها](releases.md) تطبیق دهید. اگر `0.1.30.2` دارید، ابتدا [راهنمای ثابت همان نسخه](https://github.com/AmirMohamadTalebi/Batoon/blob/d0a5dd06bfbd11baffed56463fd83a5a07002705/README.md) را ببینید. به‌روزرسانی راهنما به معنی انتشار Beta یا بستهٔ PyPI نیست.
 
 Batoon کتابخانهٔ پایتون برای ساخت بازو در بله است. برای یک ربات ساده، `App` درخواست‌های بله و ثبت فرمان را کنار هم می‌گذارد؛ برای پروژهٔ بزرگ‌تر می‌توانید از خود `Bot`، چند `Router` و ذخیره‌سازی اختیاری SQLite استفاده کنید.
 
@@ -28,3 +115,6 @@ Batoon کتابخانهٔ پایتون برای ساخت بازو در بله ا
 [نسخه‌ها و تغییرات](releases.md) · [چک‌لیست آمادگی Beta](beta-readiness.md) · [خلاصهٔ پیش‌نمایش مجوز](license.md) · [راهنمای ارتقای پروژه](migration.md)
 
 مجوز Batoon منبع‌در‌دسترس است: برنامهٔ مستقل تجاری مجاز است، فروش خود کتابخانه به‌عنوان بستهٔ مستقل مجاز نیست. جزئیات بازتوزیع و تغییر نسخه را در [خلاصهٔ مجوز](license.md) بخوانید؛ این صفحه جایگزین متن کامل نیست.
+
+
+</details>
