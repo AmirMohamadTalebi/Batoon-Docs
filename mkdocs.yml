@@ -35,7 +35,7 @@ theme:
     - search.suggest
     - search.highlight
 extra_css:
-  - stylesheets/batoon.css?v=perf-20261224
+  - stylesheets/batoon.css?v=prefs-20261224
   - stylesheets/reading-tabs.css
   - stylesheets/command-help.css?v=perf-20261224
 extra_javascript:
