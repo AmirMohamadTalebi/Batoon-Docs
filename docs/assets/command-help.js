@@ -1,5 +1,6 @@
 /* Reference examples: enhanced only on selected docs pages, no live execution. */
 (() => {
+  const dataURL = new URL('command-help-data.js', document.currentScript.src).href;
   function setup() {
     const marker = document.querySelector('[data-command-help-page]');
     const catalog = window.batoonCommandHelp;
@@ -133,6 +134,14 @@
       });
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup, {once:true});
-  else setup();
+  function loadReferenceCatalog() {
+    if (!document.querySelector('[data-command-help-page]')) return;
+    if (window.batoonCommandHelp) { setup(); return; }
+    const script = document.createElement('script');
+    script.src = dataURL;
+    script.onload = setup;
+    document.head.append(script);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadReferenceCatalog, {once:true});
+  else loadReferenceCatalog();
 })();

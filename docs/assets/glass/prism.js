@@ -1,52 +1,10 @@
-/** Real photographic source and local SVG optical fallback. No animation required. */
+/** Lightweight lunar background and reading preferences. No per-element optical canvases. */
 const body = document.body;
 body.dataset.mdColorScheme = "slate";
 const layer = document.createElement("div");
 layer.setAttribute("class","night-halo");
 layer.setAttribute("aria-hidden","true");
 body.prepend(layer);
-const ns="http://www.w3.org/2000/svg";
-const svg=document.createElementNS(ns,"svg"); svg.setAttribute("width","0");svg.setAttribute("height","0");svg.setAttribute("aria-hidden","true");svg.style.position="absolute";
-const defs=document.createElementNS(ns,"defs");svg.append(defs);body.prepend(svg);
-// Rounded rectangle signed distance: displace only a rim of ~23 physical pixels.
-// Red and green encode the inward ray direction. Center stays neutral.
-function mapURL(w,h,radius) {
- const W=Math.min(384,Math.max(64,Math.round(w))),H=Math.min(384,Math.max(48,Math.round(h)));
- const canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
- const ctx=canvas.getContext("2d");const data=ctx.createImageData(W,H);
- const r=Math.max(1,Math.min(radius,w/2,h/2));
- function d(x,y){const qx=Math.abs(x-w/2)-w/2+r,qy=Math.abs(y-h/2)-h/2+r;return Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-r;}
- for(let j=0;j<H;j++)for(let i=0;i<W;i++){
-   const x=(i+.5)*w/W,y=(j+.5)*h/H,z=d(x,y);
-   const v=Math.max(0,1-Math.abs(z+3)/28);
-   const strength=v*v*0.49;
-   const gx=(d(x+1,y)-d(x-1,y))/2,gy=(d(x,y+1)-d(x,y-1))/2;
-   const k=(j*W+i)*4;data.data[k]=Math.round(128-255*gx*strength);data.data[k+1]=Math.round(128-255*gy*strength);data.data[k+2]=128;data.data[k+3]=255;
- }
- ctx.putImageData(data,0,0);return canvas.toDataURL("image/png");
-}
-const surfaces=[...document.querySelectorAll(".md-header,.landing-demo,.landing-path,.landing-button:not(.landing-primary),.md-tabs__list,.night-footer-link")];
-function setFilter(element,index) {
- const box=element.getBoundingClientRect();if(box.width<20||box.height<20)return;
- const id="prism-lens-"+index;document.getElementById(id)?.remove();
- const filter=document.createElementNS(ns,"filter");filter.id=id;filter.setAttribute("x","0%");filter.setAttribute("y","0%");filter.setAttribute("width","100%");filter.setAttribute("height","100%");filter.setAttribute("color-interpolation-filters","sRGB");
- const img=document.createElementNS(ns,"feImage");img.setAttribute("href",mapURL(box.width,box.height,element.matches(".landing-button,.md-tabs__list,.night-footer-link")?box.height/2:element.matches(".md-header")?22:element.matches(".batoon-command-dialog")?27:30));img.setAttribute("preserveAspectRatio","none");img.setAttribute("result","lensMap");filter.append(img);
- const displacement=document.createElementNS(ns,"feDisplacementMap");displacement.setAttribute("in","SourceGraphic");displacement.setAttribute("in2","lensMap");displacement.setAttribute("scale","48");displacement.setAttribute("xChannelSelector","R");displacement.setAttribute("yChannelSelector","G");filter.append(displacement);defs.append(filter);
- element.style.setProperty("--prism-filter", "url(#"+id+")");
- element.classList.add("prism-optical");
-}
-const queue=new Map();const observer=new ResizeObserver(entries=>{for(const entry of entries){const e=entry.target;clearTimeout(queue.get(e));queue.set(e,setTimeout(()=>setFilter(e,surfaces.indexOf(e)),100));}});
-surfaces.forEach((element,index)=>{setFilter(element,index);observer.observe(element);});
-// Native dialog enters the top layer only when opened; its measured dimensions
-// are delivered by ResizeObserver. Reuse the same optical rim, not a second canvas.
-function bindCommandDialog(){
- const element=document.getElementById("batoon-command-dialog");
- if(!element||surfaces.includes(element))return;
- surfaces.push(element);observer.observe(element);setFilter(element,surfaces.length-1);
-}
-if(document.readyState!=="complete")document.addEventListener("DOMContentLoaded",bindCommandDialog,{once:true});
-bindCommandDialog();
-
 /** Preserve deep links when an article places advanced material inside disclosures. */
 function revealHash() {
  if(!location.hash)return;

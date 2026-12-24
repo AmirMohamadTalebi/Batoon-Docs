@@ -294,3 +294,25 @@ body:has(#__search:checked) .md-header,body:has(#__drawer:checked) .md-header{ba
 }
 .night-arrow {background:#1b2d42;display:grid;place-items:center;}
 .night-arrow svg {inline-size:.85rem;block-size:.85rem;}
+
+/* Performance-first acrylic: keep the asymmetric reflected highlights, translucent
+   dark surface, borders and lunar background without live backdrop recomposition.
+   The original WebGL refraction is desktop-only and explicitly opt-in. */
+html:not([data-batoon-glass="webgl2"]) :is(.md-header,.md-tabs__list,.landing-demo,.landing-path,.landing-details,.night-footer .md-footer__inner,.night-footer .night-footer-link) {
+  backdrop-filter:none; -webkit-backdrop-filter:none;
+}
+.md-header {backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+.glass-advanced-toggle {margin-inline-start:.65rem;}
+.glass-advanced-toggle[hidden] {display:none!important;}
+body.prism-disabled :is(.landing-demo,.landing-path,.landing-details,.md-tabs__list,.night-footer .night-footer-link) {background:var(--night-panel)!important;}
+@media (max-width:999px), (pointer:coarse), (prefers-reduced-motion:reduce) {
+  :is(.md-header,.md-tabs__list,.landing-demo,.landing-path,.landing-details,.night-footer .md-footer__inner,.night-footer .night-footer-link), .prism-preferences::backdrop {
+    backdrop-filter:none!important; -webkit-backdrop-filter:none!important;
+  }
+  .landing-demo,.landing-path,.landing-details {
+    background:linear-gradient(145deg,#2c4255c9,#17283bd9 42%,#21283fd1);
+    box-shadow:inset 0 1px 0 #d9eaff36,0 6px 15px #0004;
+  }
+  .glass-advanced-toggle {display:none!important;}
+  .night-halo {background:radial-gradient(ellipse 75% 56% at -8% 29%,#224157,transparent 90%),radial-gradient(ellipse 68% 58% at 109% 74%,#302e49,transparent 94%),#0e1624;}
+}

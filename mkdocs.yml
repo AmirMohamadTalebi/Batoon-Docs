@@ -40,7 +40,6 @@ extra_css:
   - stylesheets/command-help.css
 extra_javascript:
   - assets/reading-tabs.js
-  - assets/command-help-data.js
   - assets/command-help.js
   - path: assets/glass/prism.js
     type: module
