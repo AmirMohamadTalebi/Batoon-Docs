@@ -35,15 +35,15 @@ theme:
     - search.suggest
     - search.highlight
 extra_css:
-  - stylesheets/batoon.css
+  - stylesheets/batoon.css?v=perf-20261224
   - stylesheets/reading-tabs.css
-  - stylesheets/command-help.css
+  - stylesheets/command-help.css?v=perf-20261224
 extra_javascript:
   - assets/reading-tabs.js
-  - assets/command-help.js
-  - path: assets/glass/prism.js
+  - assets/command-help.js?v=perf-20261224
+  - path: assets/glass/prism.js?v=perf-20261224
     type: module
-  - path: assets/glass/enhance.js
+  - path: assets/glass/enhance.js?v=perf-20261224
     type: module
 extra:
   generator: false
