@@ -55,7 +55,7 @@
         if (dialog.open) return;
         opener = control;
         heading.textContent = title;
-        heading.dir = /[\u0600-\u06ff]/.test(title) ? 'rtl' : 'ltr';
+        heading.dir = mode === 'glance' && /[\u0600-\u06ff]/.test(title) ? 'rtl' : 'ltr';
         description.textContent = explanation;
         code.textContent = example;
         dialog.showModal();
