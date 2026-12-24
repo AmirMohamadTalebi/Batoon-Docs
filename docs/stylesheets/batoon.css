@@ -275,6 +275,12 @@ body:has(#__search:checked) .md-header,body:has(#__drawer:checked) .md-header{ba
   --md-typeset-table-sort-icon--desc:url("/assets/icons-d2/arrow-down.svg");
   --md-version-icon:url("/assets/icons-d2/tag.svg");
 }
+/* Keep code tools readable even before hover; retain stronger keyboard/hover feedback. */
+.md-typeset .md-clipboard,
+.md-typeset .md-code__button {color:#b6c8dd;}
+.md-typeset .md-clipboard:is(:hover,:focus-visible),
+.md-typeset .md-code__button:is(:hover,:focus-visible) {color:#99ceff;}
+
 /* Keep the Material copy/select masks explicit on the verified control selectors.
    Native clipboard behavior and success tooltip are left unchanged. */
 .md-typeset .md-clipboard::after,
