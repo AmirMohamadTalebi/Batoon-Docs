@@ -233,46 +233,58 @@ body:has(#__search:checked) .md-header,body:has(#__drawer:checked) .md-header{ba
 .night-footer .night-footer-link:only-child {min-width:min(270px,72vw);}
 
 /* Self-hosted D2Studio UI icons: Material's documented icon settings plus
-   original CSS mask variables for its remaining controls (copy, TOC, stars, etc.). */
-:root {
-  --md-admonition-icon--abstract:url("../assets/icons-d2/list.svg");
-  --md-admonition-icon--bug:url("../assets/icons-d2/bug.svg");
-  --md-admonition-icon--danger:url("../assets/icons-d2/octagon-exclamation-point.svg");
-  --md-admonition-icon--example:url("../assets/icons-d2/flask-conical.svg");
-  --md-admonition-icon--failure:url("../assets/icons-d2/circle-x.svg");
-  --md-admonition-icon--info:url("../assets/icons-d2/info.svg");
-  --md-admonition-icon--note:url("../assets/icons-d2/notebook-pen.svg");
-  --md-admonition-icon--question:url("../assets/icons-d2/circle-question-mark.svg");
-  --md-admonition-icon--quote:url("../assets/icons-d2/quote.svg");
-  --md-admonition-icon--success:url("../assets/icons-d2/circle-check.svg");
-  --md-admonition-icon--tip:url("../assets/icons-d2/lightbulb.svg");
-  --md-admonition-icon--warning:url("../assets/icons-d2/triangle-exclamation-point.svg");
-  --md-annotation-bg-icon:url("../assets/icons-d2/circle.svg");
-  --md-annotation-icon:url("../assets/icons-d2/circle-plus.svg");
-  --md-clipboard-icon:url("../assets/icons-d2/copy.svg");
-  --md-code-copy-icon:url("../assets/icons-d2/copy.svg");
-  --md-code-select-icon:url("../assets/icons-d2/scan.svg");
-  --md-details-icon:url("../assets/icons-d2/chevron-right.svg");
-  --md-footnotes-icon:url("../assets/icons-d2/arrow-left.svg");
-  --md-nav-icon--next:url("../assets/icons-d2/chevron-right.svg");
-  --md-nav-icon--prev:url("../assets/icons-d2/arrow-left.svg");
-  --md-path-icon:url("../assets/icons-d2/chevron-right.svg");
-  --md-post-pin-icon:url("../assets/icons-d2/pin.svg");
-  --md-search-result-icon:url("../assets/icons-d2/file-text.svg");
-  --md-source-forks-icon:url("../assets/icons-d2/git-fork.svg");
-  --md-source-repositories-icon:url("../assets/icons-d2/folder-open.svg");
-  --md-source-stars-icon:url("../assets/icons-d2/star.svg");
-  --md-source-version-icon:url("../assets/icons-d2/tag.svg");
-  --md-tabbed-icon--next:url("../assets/icons-d2/chevron-right.svg");
-  --md-tabbed-icon--prev:url("../assets/icons-d2/chevron-left.svg");
-  --md-tag-icon:url("../assets/icons-d2/tag.svg");
-  --md-tasklist-icon:url("../assets/icons-d2/square.svg");
-  --md-tasklist-icon--checked:url("../assets/icons-d2/square-check.svg");
-  --md-toc-icon:url("../assets/icons-d2/list.svg");
-  --md-typeset-table-sort-icon:url("../assets/icons-d2/chevrons-up-down.svg");
-  --md-typeset-table-sort-icon--asc:url("../assets/icons-d2/arrow-up.svg");
-  --md-typeset-table-sort-icon--desc:url("../assets/icons-d2/arrow-down.svg");
-  --md-version-icon:url("../assets/icons-d2/tag.svg");
+   Material consumes these mask variables inside /assets/stylesheets/*.css.
+   Use deployment-root paths to avoid resolving to /assets/assets/icons-d2. */
+:root, [data-md-color-scheme] {
+  --md-admonition-icon--abstract:url("/assets/icons-d2/list.svg");
+  --md-admonition-icon--bug:url("/assets/icons-d2/bug.svg");
+  --md-admonition-icon--danger:url("/assets/icons-d2/octagon-exclamation-point.svg");
+  --md-admonition-icon--example:url("/assets/icons-d2/flask-conical.svg");
+  --md-admonition-icon--failure:url("/assets/icons-d2/circle-x.svg");
+  --md-admonition-icon--info:url("/assets/icons-d2/info.svg");
+  --md-admonition-icon--note:url("/assets/icons-d2/notebook-pen.svg");
+  --md-admonition-icon--question:url("/assets/icons-d2/circle-question-mark.svg");
+  --md-admonition-icon--quote:url("/assets/icons-d2/quote.svg");
+  --md-admonition-icon--success:url("/assets/icons-d2/circle-check.svg");
+  --md-admonition-icon--tip:url("/assets/icons-d2/lightbulb.svg");
+  --md-admonition-icon--warning:url("/assets/icons-d2/triangle-exclamation-point.svg");
+  --md-annotation-bg-icon:url("/assets/icons-d2/circle.svg");
+  --md-annotation-icon:url("/assets/icons-d2/circle-plus.svg");
+  --md-clipboard-icon:url("/assets/icons-d2/copy.svg");
+  --md-code-copy-icon:url("/assets/icons-d2/copy.svg");
+  --md-code-select-icon:url("/assets/icons-d2/scan.svg");
+  --md-details-icon:url("/assets/icons-d2/chevron-right.svg");
+  --md-footnotes-icon:url("/assets/icons-d2/arrow-left.svg");
+  --md-nav-icon--next:url("/assets/icons-d2/chevron-right.svg");
+  --md-nav-icon--prev:url("/assets/icons-d2/arrow-left.svg");
+  --md-path-icon:url("/assets/icons-d2/chevron-right.svg");
+  --md-post-pin-icon:url("/assets/icons-d2/pin.svg");
+  --md-search-result-icon:url("/assets/icons-d2/file-text.svg");
+  --md-source-forks-icon:url("/assets/icons-d2/git-fork.svg");
+  --md-source-repositories-icon:url("/assets/icons-d2/folder-open.svg");
+  --md-source-stars-icon:url("/assets/icons-d2/star.svg");
+  --md-source-version-icon:url("/assets/icons-d2/tag.svg");
+  --md-tabbed-icon--next:url("/assets/icons-d2/chevron-right.svg");
+  --md-tabbed-icon--prev:url("/assets/icons-d2/chevron-left.svg");
+  --md-tag-icon:url("/assets/icons-d2/tag.svg");
+  --md-tasklist-icon:url("/assets/icons-d2/square.svg");
+  --md-tasklist-icon--checked:url("/assets/icons-d2/square-check.svg");
+  --md-toc-icon:url("/assets/icons-d2/list.svg");
+  --md-typeset-table-sort-icon:url("/assets/icons-d2/chevrons-up-down.svg");
+  --md-typeset-table-sort-icon--asc:url("/assets/icons-d2/arrow-up.svg");
+  --md-typeset-table-sort-icon--desc:url("/assets/icons-d2/arrow-down.svg");
+  --md-version-icon:url("/assets/icons-d2/tag.svg");
+}
+/* Keep the Material copy/select masks explicit on the verified control selectors.
+   Native clipboard behavior and success tooltip are left unchanged. */
+.md-typeset .md-clipboard::after,
+.md-typeset .md-code__button[data-md-type="copy"]::after {
+  -webkit-mask-image:url("/assets/icons-d2/copy.svg");
+  mask-image:url("/assets/icons-d2/copy.svg");
+}
+.md-typeset .md-code__button[data-md-type="select"]::after {
+  -webkit-mask-image:url("/assets/icons-d2/scan.svg");
+  mask-image:url("/assets/icons-d2/scan.svg");
 }
 .night-arrow {background:#1b2d42;display:grid;place-items:center;}
 .night-arrow svg {inline-size:.85rem;block-size:.85rem;}
