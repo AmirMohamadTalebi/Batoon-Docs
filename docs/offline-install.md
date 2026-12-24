@@ -28,7 +28,7 @@ sha256sum -- 'batoon-VERSION-offline.zip'
 
 اگر اسم پوشه فاصله دارد، مسیرش را در گیومه بگذارید. از پوشه‌ای تازه **بدون `.venv` قبلی** شروع کنید. pip ممکن است بسته‌های از قبل نصب‌شده را دوباره از فایل نصب نکند و هش آن‌ها را نسنجد؛ برای همین نصب با بررسی هش را در محیط مجازی تازه انجام دهید. اگر `.venv` وجود دارد، به‌جای استفادهٔ دوباره، ZIP را در پوشهٔ دیگری استخراج کنید.
 
-نمونه‌ها با Python 3.12 نوشته شده‌اند. **پیش از ساخت `.venv`** خروجی فرمان نسخه را بررسی کنید؛ فقط 3.11 تا 3.13 را برای این بسته به کار ببرید. اگر 3.11 یا 3.13 دارید، در هر دو خط اول همان نسخه را انتخاب کنید. نیازی به فعال‌کردن محیط مجازی نیست؛ در مراحل بعد مستقیم پایتونِ داخل `.venv` را اجرا می‌کنیم.
+نمونه‌ها با Python 3.12 نوشته شده‌اند. **پیش از ساخت `.venv`** خروجی فرمان نسخه را بررسی کنید؛ فقط 3.11 تا 3.13 را برای این بسته به کار ببرید. اگر 3.11 یا 3.13 دارید، در هر دو خط اول همان نسخه را انتخاب کنید. نیازی به فعال‌کردن محیط مجازی نیست؛ در مراحل بعد مستقیم پایتونِ داخل `.venv` را اجرا می‌کنیم. گزینهٔ `-I` برای دستورهای نصب و بررسی، PYTHONPATH و ماژول‌های پوشهٔ جاری را کنار می‌گذارد؛ آزمون پروژه از `-E` استفاده می‌کند تا بتواند فایل‌های نمونه را بخواند.
 
 خط آخرِ هر نمونه نصب را بدون توکن بررسی می‌کند. اگر نسخهٔ قدیمی Batoon گزینهٔ `--environment-only` ندارد، آن خط را اجرا نکنید؛ `pip check` و `--version` برای بررسی مقدماتی کافی‌اند.
 
@@ -36,12 +36,12 @@ sha256sum -- 'batoon-VERSION-offline.zip'
 
 ```powershell
 py -3.12 --version
-py -3.12 -m venv .venv
+py -3.12 -I -m venv .venv
 $env:PIP_CONFIG_FILE = 'nul'
-& '.\.venv\Scripts\python.exe' -m pip --isolated install --disable-pip-version-check --no-cache-dir --no-index --only-binary=:all: --require-hashes --find-links wheelhouse -r requirements-offline.txt
-.\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m batoon --version
-.\.venv\Scripts\python.exe -m batoon doctor --environment-only
+& '.\.venv\Scripts\python.exe' -I -m pip --isolated install --disable-pip-version-check --no-cache-dir --no-index --only-binary=:all: --require-hashes --find-links wheelhouse -r requirements-offline.txt
+.\.venv\Scripts\python.exe -I -m pip check
+.\.venv\Scripts\python.exe -I -m batoon --version
+.\.venv\Scripts\python.exe -I -m batoon doctor --environment-only
 ```
 
 اگر `py` پیدا نشد، اول با `python --version` مطمئن شوید همان نسخهٔ سازگار اجرا می‌شود؛ بعد در دو خط اول `py -3.12` را با `python` عوض کنید. `py -3` ممکن است نسخهٔ جدیدتری مثل 3.14 را انتخاب کند.
@@ -50,12 +50,12 @@ $env:PIP_CONFIG_FILE = 'nul'
 
 ```bash
 python3.12 --version
-python3.12 -m venv .venv
+python3.12 -I -m venv .venv
 export PIP_CONFIG_FILE=/dev/null
-./.venv/bin/python -m pip --isolated install --disable-pip-version-check --no-cache-dir --no-index --only-binary=:all: --require-hashes --find-links wheelhouse -r requirements-offline.txt
-./.venv/bin/python -m pip check
-./.venv/bin/python -m batoon --version
-./.venv/bin/python -m batoon doctor --environment-only
+./.venv/bin/python -I -m pip --isolated install --disable-pip-version-check --no-cache-dir --no-index --only-binary=:all: --require-hashes --find-links wheelhouse -r requirements-offline.txt
+./.venv/bin/python -I -m pip check
+./.venv/bin/python -I -m batoon --version
+./.venv/bin/python -I -m batoon doctor --environment-only
 ```
 
 اگر `python3.12` در دسترس نیست، `python3` را فقط پس از بررسی نسخهٔ آن در هر دو خط اول به کار ببرید.
@@ -76,15 +76,19 @@ export PIP_CONFIG_FILE=/dev/null
 **ویندوز (PowerShell)**
 
 ```powershell
-.\.venv\Scripts\python.exe -m batoon init "my first bot" --with-test
-.\.venv\Scripts\python.exe -m unittest discover -s "./my first bot" -p "test_bot.py" -v
+.\.venv\Scripts\python.exe -I -m batoon init "my first bot" --with-test
+.\.venv\Scripts\python.exe -E -m unittest discover -s "./my first bot" -p "test_bot.py" -v
 ```
 
 **لینوکس (Bash)**
 
 ```bash
-./.venv/bin/python -m batoon init "my first bot" --with-test
-./.venv/bin/python -m unittest discover -s "./my first bot" -p "test_bot.py" -v
+./.venv/bin/python -I -m batoon init "my first bot" --with-test
+./.venv/bin/python -E -m unittest discover -s "./my first bot" -p "test_bot.py" -v
 ```
 
 در پایان تست باید `OK` ببینید. نصب و این تمرین به PyPI، اینترنت عمومی یا حساب بله نیاز ندارند. **برای اجرای بازوی واقعی، رایانه یا میزبان باید بتواند به API بله وصل شود** و توکن بازو را داشته باشد؛ نصب آفلاین این نیاز را برطرف نمی‌کند. برای آن مرحله [تنظیم توکن](quickstart.md) و [چک‌لیست اجرای واقعی](operator-checklist.md) را بخوانید.
+
+### ساخت نخستین پروژه بدون اتصال
+
+از 0.2.7.13، راهنمای همراه ZIP بعد از نصب، ساخت پروژهٔ نمونه با init --with-test و اجرای آزمون ساختگی با همان Python محیط مجازی را توضیح می‌دهد. برای این تمرین نه اینترنت لازم است نه توکن.

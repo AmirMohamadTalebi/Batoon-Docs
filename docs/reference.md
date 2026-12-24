@@ -1,5 +1,9 @@
 # مدل‌ها و API عمومی
 
+<span hidden data-command-help-page="reference"></span>
+
+روی دکمهٔ «؟» کنار دستور، توضیح و نمونهٔ کوتاه آن را ببینید.
+
 مدل‌های معرفی‌شده در این صفحه از بستهٔ `batoon` قابل import هستند. برای فهرست کامل امضاها، پارامترهای کلیدی و خروجی هر متد، [مرجع امضای متدهای Bot](bot-api.md) را ببینید.
 
 <div class="reading-tabs" data-tab-label="مرجع توسعه‌دهندگان" data-tab-default="0" markdown="1">
@@ -65,9 +69,15 @@
 
 ## ارسال مستقیم متن
 
+| کمک‌تابع | کاربرد |
+| --- | --- |
+| `bt.split_text(text, *, max_chars, max_utf8_bytes=None, max_utf16_units=None)` | تقسیم متن ساده به tuple قطعات بدون حذف نویسه و با رعایت همهٔ سقف‌های داده‌شده (عدد صحیح مثبت). `max_chars` الزامی است؛ سقف بایت و واحد UTF-16 اختیاری‌اند. این‌ها حد سرویس نیستند و هیچ ارسال خودکاری وجود ندارد. |
+| `bt.measure_text(text)` | شمارش محلی در مدل تغییرناپذیر `TextMetrics`: تعداد code point، بایت UTF-8 و واحد UTF-16، بدون نگه‌داری متن یا ارسال آن. متن ورودی باید رشتهٔ ساده و معتبر UTF-8، حداکثر ۶۵۵۳۶ code point و ۲۵۶ KiB باشد. متن خالی سه شمارندهٔ صفر دارد. |
+| `TextMetrics.fits(*, max_codepoints=None, max_utf8_bytes=None, max_utf16_units=None)` | آیا همهٔ سقف‌های داده‌شده (شامل خود سقف) رعایت شده‌اند؟ دست‌کم یک سقف لازم است؛ هر سقف عدد صحیح نامنفی است، نه `bool`. این سقف‌ها را برنامه تعیین می‌کند؛ شمارش خوشهٔ نویسه‌ای، بررسی قالب پیام یا تأیید پذیرش در بله نیست. |
+
 `await bot.send_text(chat_id, text, **params)` برای یک درخواست `sendMessage`، مدل `Message` می‌دهد؛ مقصد معتبر، متن غیرخالی و شناسه‌های صحیح یا `None` برای پاسخ و تاپیک را پیش از ارسال بررسی می‌کند. `await bot.send_message(chat_id, text, **params)` همان نام درخواست را با خروجی دیکشنری می‌فرستد؛ آن را با `bot.call("sendMessage", ...)` که خروجی عمومی `result` دارد یکی نگیرید.
 
-داخل هندلر، `await message.answer(text)` پیام جداگانه می‌سازد و `await message.reply(text)` پیش‌فرض شناسهٔ همان پیام را اضافه می‌کند. هر دو تاپیک معتبر ورودی را پیش‌فرض به ارث می‌برند. اگر شناسهٔ تاپیکِ ورودی شکل نامعتبر داشته باشد یا برای حذف تاپیکِ موجود `message_thread_id=None` بدهید، پیش از ارسال خطا می‌گیرید؛ این خطا را با ارسال به گفت‌وگوی عمومی دور نزنید. گفتگوی پیام ورودی باید شناسهٔ عددی داشته باشد و متن ارسالی باید رشتهٔ غیرخالی با Unicode معتبر باشد؛ بررسی متن حتی پیش از فراخوانی کلاینت سفارشی انجام می‌شود. `answer()` و `reply()` نتیجهٔ برگشتی را فقط با شناسهٔ همان گفتگو می‌پذیرند؛ برای مقصد دیگری مثل `@username` از `bot.send_text()` استفاده کنید. در میان‌برهای متصل به پیام، دادن `chat_id` در گزینه‌ها مجاز نیست؛ حتی با کلاینت سفارشی پیش از درخواست رد می‌شود. اگر `reply()` قرار است به‌طور پیش‌فرض به همان پیام پاسخ دهد، شناسهٔ پیام مبدأ هم باید عدد صحیح باشد؛ تعیین صریح شناسهٔ پاسخ یا `None` برای بدون نقل پیام مانند قبل کار می‌کند. شناسه‌های صریح پاسخ و تاپیک در ارسال متن و رسانه، حتی با کلاینت سفارشی، پیش از فراخوانی باید از نوع عدد صحیح یا `None` باشند (تاپیک موجود را نمی‌توان حذف کرد). در `send_text()` و میان‌برهای تایپ‌دار متن، اگر تاپیک مشخصی خواسته‌اید، شناسهٔ تاپیکِ صریح و غیر null در پاسخ باید عدد صحیحِ برابر با شناسهٔ درخواستی باشد؛ در غیر این صورت `ResponseError` می‌گیرید. نبودن فیلد تاپیک یا مقدار null پذیرفته می‌شود، اما نه تأیید تاپیک است و نه تأیید دریافت از سوی کاربر. اگر کلاینت سفارشی مدل پایه را برگرداند و Batoon آن را به زیرکلاسِ پیام ورودی بازسازی کند، شناسهٔ گفت‌وگو و پیام در دادهٔ خام و مدل باید یکسان باشند. عدم انطباق بعد از درخواست `ResponseError` می‌دهد، نه تأیید «ارسال نشده». [نمونهٔ ارسال و ویرایش](client.md#send-text)
+داخل هندلر، `await message.answer(text)` پیام جداگانه می‌سازد و `await message.reply(text)` پیش‌فرض شناسهٔ همان پیام را اضافه می‌کند. هر دو تاپیک معتبر ورودی را پیش‌فرض به ارث می‌برند. اگر شناسهٔ تاپیکِ ورودی شکل نامعتبر داشته باشد یا برای حذف تاپیکِ موجود `message_thread_id=None` بدهید، پیش از ارسال خطا می‌گیرید؛ این خطا را با ارسال به گفت‌وگوی عمومی دور نزنید. گفتگوی پیام ورودی باید شناسهٔ عددی داشته باشد و متن ارسالی باید رشتهٔ غیرخالی با Unicode معتبر باشد؛ بررسی متن حتی پیش از فراخوانی کلاینت سفارشی انجام می‌شود. `answer()` و `reply()` نتیجهٔ برگشتی را فقط با شناسهٔ همان گفتگو می‌پذیرند؛ برای مقصد دیگری مثل `@username` از `bot.send_text()` استفاده کنید. در میان‌برهای متصل به پیام، دادن `chat_id` در گزینه‌ها مجاز نیست؛ حتی با کلاینت سفارشی پیش از درخواست رد می‌شود. اگر `reply()` قرار است به‌طور پیش‌فرض به همان پیام پاسخ دهد، شناسهٔ پیام مبدأ هم باید عدد صحیح باشد؛ تعیین صریح شناسهٔ پاسخ یا `None` برای بدون نقل پیام مانند قبل کار می‌کند. شناسه‌های صریح پاسخ و تاپیک در ارسال متن و رسانه، حتی با کلاینت سفارشی، پیش از فراخوانی باید از نوع عدد صحیح یا `None` باشند (تاپیک موجود را نمی‌توان حذف کرد). در `send_text()` و میان‌برهای تایپ‌دار متن، اگر تاپیک مشخصی خواسته‌اید، شناسهٔ تاپیکِ صریح و غیر null در پاسخ باید عدد صحیحِ برابر با شناسهٔ درخواستی باشد؛ در غیر این صورت `ResponseError` می‌گیرید. نبودن فیلد تاپیک یا مقدار null پذیرفته می‌شود، اما نه تأیید تاپیک است و نه تأیید دریافت از سوی کاربر. اگر کلاینت سفارشی مدل پایه را برگرداند و Batoon آن را به زیرکلاسِ پیام ورودی بازسازی کند، شناسهٔ گفت‌وگو و پیام در دادهٔ خام و مدل باید یکسان باشند. پاسخ نوع‌دار `send_text()`، `forward_message()` و `send_invoice()` برای مقصد عدد یا رشتهٔ رقم‌های انگلیسی با منفی اختیاری بررسی می‌شود؛ مقصد نام‌دار قابل تطبیق عددی نیست. عدم انطباق بعد از درخواست `ResponseError` می‌دهد، نه تأیید «ارسال نشده». [نمونهٔ ارسال و ویرایش](client.md#send-text)
 
 در میان‌برهای `message.delete()`، `pin()`، `unpin()`، `forward_to()` و `copy_to()` هم شناسهٔ عددیِ پیام و گفتگوی مبدأ از خود پیام گرفته می‌شود؛ اگر مدل را دستی با شناسهٔ رشته‌ای یا بولی ساخته باشید، پیش از فراخوانی کلاینت خطا می‌گیرید. مقصدی که صریحاً به `forward_to()` یا `copy_to()` می‌دهید مستقل است و هنوز می‌تواند شناسهٔ عددی یا نام کاربری معتبر باشد.
 
@@ -131,11 +141,15 @@
 | `Document` | شناسه‌ها و نام، MIME و حجم اختیاری فایل. از طریق `message.document` در دسترس است |
 | `File` | خروجی `await bot.get_file(file_id)`، شامل `file_id`، `file_unique_id`، حجم، مسیر و پاسخ خام |
 | `Message` | `update_id: int \| None` (شناسهٔ رویداد ورودی، نه پیام)، `message_id`، `chat: Chat`، `text: str \| None`، `command_args: str`، `reply_to_message: Message \| None` و `raw`. متد `reply(text, **params)` ناهمگام است و مدل پیام ارسال‌شده را می‌دهد |
+| `Message.command_tokens()` | `CommandTokens` شامل `ok`، `tokens: tuple[str, ...] \| None` و `reason`؛ جدا کردن آرگومان‌های نقل‌قول‌دار، بدون اجرای کد یا بررسی مجوز. [راهنما](routing.md) |
+| `Message.command_int_arg(*, minimum=None, maximum=None)` | خواندن عددِ تنها بعد از فرمان، شامل ارقام فارسی؛ عدد معتبر در بازه یا `None`. [راهنما](routing.md) |
 | `CallbackQuery` | `update_id: int \| None` (شناسهٔ رویداد ورودی)، `id`، `data: str \| None` و `raw`. متد ناهمگام `answer(text=None, *, show_alert=False)` نتیجهٔ بولی را برمی‌گرداند. [حالت‌های پاسخ](callbacks.md) |
-| `Contact` | مدل کارت مخاطب؛ `phone_number`، `first_name`، `last_name` و `user_id` اختیاری از طریق `message.contact` |
+| `Contact` | مدل کارت مخاطب؛ `phone_number`، `first_name`، `last_name` و `user_id` اختیاری از طریق `message.contact`؛ در نامزد محلی، `contact.full_name` برای نمایش نام‌های موجود یا `None` (نه اثبات هویت فرستنده). |
 | `Location` | `latitude` و `longitude`؛ از طریق `message.location` |
 | `WebAppData` | `data: str` دادهٔ خام و غیرقابل‌اعتماد مینی‌اپ؛ از طریق `message.web_app_data` |
 | `Update` | `update_id`، شاخه‌های پیام تازه، ویرایش، callback و پیش‌پرداخت، و `raw`. ویژگی `kind` فقط شکل شاخهٔ محلی را دسته‌بندی می‌کند. |
+
+در نامزد توسعهٔ 0.2.8.18، `message.text_or_caption` متن موجود را در اولویت می‌گذارد وگرنه کپشن را می‌دهد. در 0.2.8.22، `message.sender_id` و `message.sender_chat_id` شناسهٔ صحیح فرستندهٔ فعلی یا `None` را بدون درخواست شبکه می‌دهند. فرستندهٔ کانالی با فرستندهٔ کاربر جایگزین نمی‌شود؛ مقصد پیام و اطلاعات فوروارد هم با شناسهٔ فرستنده اشتباه گرفته نمی‌شوند. این ویژگی‌ها به‌تنهایی مجوز کاربر را تعیین نمی‌کنند.
 
 ویژگی محلی `message.media_types` تاپل نام رسانه‌های شناخته‌شده را می‌دهد، نه شناسهٔ فایل: به‌ترتیب `photo`، `video`، `document`، `audio`، `voice`، `animation` و `sticker`. چند اندازهٔ عکس یک نوع است. فایل با شناسهٔ غایب، سفید یا ناسازگار، یا جای‌نگهدار آپلود، به‌عنوان رسانهٔ قابل دانلود شمرده نمی‌شود؛ دادهٔ اصلی هنوز در `raw` است. این بررسی بدون شبکه و دیسک است و در دسترس بودن فایل را تضمین نمی‌کند. با چند نوع رسانه، `download_media` حدس نمی‌زند؛ نوع موردنظر را صریح انتخاب کنید. [راهنمای رسانه](media.md)
 
@@ -156,7 +170,7 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 
 ## وضعیت موقت گفتگو
 
-`await bot.send_chat_action(chat_id, action)` یک `ChatAction` مثل `"typing"` می‌گیرد و نتیجهٔ بولی برمی‌گرداند. [مثال نمایش وضعیت پیش از گزارش](client.md)
+`await bot.send_chat_action(chat_id, action)` یک `ChatAction` مثل `"typing"` می‌گیرد و نتیجهٔ بولی برمی‌گرداند. برای پیامِ خارج از تاپیک، `await message.send_chat_action(action)` مقصد را از همان پیام می‌گیرد؛ `await message.typing()` میان‌برِ عمل `"typing"` است. این دو میان‌بر روی پیام تاپیک‌دار پیش از درخواست خطا می‌دهند. [مثال نمایش وضعیت پیش از گزارش](client.md#typing-before-report)
 
 ## تاپیک‌های گفتگوی خصوصی
 
@@ -182,6 +196,13 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 | `raw` | دیکشنری اصلی کاربر، شامل فیلدهای اضافه‌ای که بله فرستاده |
 
 جز `id`، فیلدی که در داده نباشد `None` می‌گیرد. چهار فیلد مربوط به تنظیمات بازو از پاسخ `getMe` می‌آیند. برای مدل‌کردن آن پاسخ می‌توانید از `bt.User.from_dict(await bot.get_me())` استفاده کنید. [ساختار User در بله](https://docs.bale.ai/#user)
+
+## انتخاب متن زبان
+
+| عضو | قرارداد |
+| --- | --- |
+| `LocaleCatalog(translations, *, default)` | متن‌های تعریف‌شدهٔ برنامه؛ زبان پیش‌فرض باید همهٔ کلیدها را داشته باشد. |
+| `LocaleCatalog.text(key, *, language_code=None)` | انتخاب متن دقیق، سپس زبان اصلی و بعد پیش‌فرض؛ بدون ترجمه، حدس هویت یا درخواست. [راهنما](routing.md) |
 
 ## فیلدهای ChatMember
 
@@ -222,15 +243,32 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 
 | نوع و متد | کاربرد |
 | --- | --- |
+| `FormField.integer(*, minimum, maximum, trim=False)` | قانون عدد با کران بسته، شامل ارقام فارسی. |
+| `FormField.text(*, min_length=1, max_length=4096, trim=False)` | قانون متن با طول محدود. |
+| `FormField.choice(choices, *, trim=False, persian_letters=False)` | انتخاب دقیق رشته به‌صورت پیش‌فرض. با `persian_letters=True` فقط `ي` با `ی` و `ك` با `ک` معادل می‌شوند؛ نتیجه همان گزینهٔ تعریف‌شده است. گزینه‌های مبهم که با این قاعده یکسان می‌شوند، رد می‌شوند. |
+| `FormField.iso_date(*, minimum=None, maximum=None, trim=False)` | تاریخ میلادی معتبر با قالب `YYYY-MM-DD` و خط تیرهٔ ASCII؛ ارقام ده‌دهی Unicode (از جمله فارسی) مجازند و خروجی رشتهٔ استاندارد ASCII است. حداقل و حداکثر اختیاری و شامل خود تاریخ‌اند؛ `trim` فقط روی ورودی اعمال می‌شود. سال ۰۰۰۱ تا ۹۹۹۹، بدون تبدیل تقویم. |
+| `FormField.fixed_decimal(*, scale, minimum, maximum, trim=False)` | عدد اعشاری با دقت ثابت ۱ تا ۶ رقم اعشار، کران‌های رشته‌ای اجباری و شامل خود کران؛ ارقام ده‌دهی Unicode و علامت ASCII اختیاری و نقطهٔ ASCII. خروجی رشتهٔ ASCII دقیق با تعداد اعشار تعیین‌شده، بدون گرد کردن یا float. |
+| `FormField.parse(value)` | نتیجهٔ محلی `FormResult` با `ok`، `value` و `reason`؛ بدون ثبت یا پاسخ خودکار. [راهنما](state-data.md) |
+| `FormSchema(fields)` | تعریف ۱ تا ۳۲ فیلد اجباری با قانون‌های FormField. |
+| `FormSchema.validate(values)` | نتیجهٔ `FormSchemaResult`؛ `values` تنها در صورت اعتبار کل فرم، مستقل و آمادهٔ بررسی برای ذخیره. [راهنما](state-data.md) |
+| `bt.validate_date_range(start, end, *, minimum_days=0, maximum_days=None)` | `DateRangeResult` محلی با `ok`، `reason` و تاریخ‌های ASCII و روزهای سپری‌شده فقط در موفقیت. کران‌های روز شامل خود مقدارند؛ تاریخ یکسان ۰ روز است. بدون تبدیل تقویم، ساعت یا ذخیرهٔ خودکار. [راهنما](state-data.md) |
 | `ConversationState` | نمای مستقل دارای `state` (مرحله) و `data` (دیکشنری JSON). |
 | `StateStore` | قرارداد async متدهای get، set و clear روی جفت شناسهٔ گفتگو و کاربر. |
+| `SQLiteStateStore.peek(chat_id, user_id)` | در نامزد توسعهٔ 0.3.4.1: خواندن وضعیت قبلی بدون ایجاد فایل یا جدول؛ غیاب به صورت `None`. |
 | `MemoryStateStore()` | حافظهٔ موقت در process؛ پیش‌فرض برای هر App جداگانه. |
 | `SQLiteStateStore(path, *, project_key)` | فضای پایدار با کلید پروژهٔ جدا؛ داده رمزنگاری نشده است. |
 | <code>App.state_for(message: Message &#124; CallbackQuery) -&gt; BoundState</code> | فقط اتصال محلی گفتگو/کاربر متعلق به همان شیء Bot: پیام باید فرستندهٔ کاربر (نه `sender_chat`) و شناسه‌های صحیح گفتگو، پیام و کاربر داشته باشد. callback باید شناسهٔ رشته‌ای، دادهٔ رشته‌ای یا `None`، پیام متصل معتبر و شناسهٔ صحیح کلیک‌کننده داشته باشد. کلید شامل تاپیک نیست. خواندن و نوشتن همچنان صریح است؛ بررسی مجوز انجام نمی‌شود. |
+| `BoundState.peek()` | در نامزد توسعهٔ 0.3.4.6: بررسی وضعیت قبلی بدون ایجاد فضای ذخیره؛ نیازمند قابلیت `InspectingStateStore`. |
+| `InspectingStateStore` | قرارداد جدا و اختیاری `peek`؛ حافظه و SQLite آن را دارند. |
+| `BoundState.current_stage() -> str or None` | در نامزد توسعهٔ 0.3.2.1، نام مرحلهٔ فعلی یا نبود رکورد در یک خواندن. |
 | `BoundState.is_stage(name) -> bool` | نام فعلی را در یک بار خواندن با نام داده‌شده مقایسه می‌کند؛ غیاب رکورد یا ناهماهنگی: `False`. مرحله را برای نوشتن بعدی رزرو نمی‌کند. |
+| `BoundState.is_any_stage(*names) -> bool` | در نامزد توسعهٔ 0.3.3.6: مقایسهٔ چند نام مرحله با یک snapshot؛ غیاب رکورد یا ناهماهنگی، `False`. |
 | `BoundState.data_value(key, *, default=None)` | مقدار یک کلید سطح اول؛ پیش‌فرض فقط برای کلید یا رکورد غایب است و مقدار ذخیره‌شدهٔ `None`، `False` یا صفر را عوض نمی‌کند. |
+| `BoundState.data_values(*keys)` | در نامزد توسعهٔ 0.3.2.6: چند کلید سطح اول از یک خواندن؛ کلیدهای غایب در دیکشنری نیستند. |
+| `BoundState.has_data_key(key) -> bool` | در نامزد توسعهٔ 0.3.0.3: بررسی یک‌بارهٔ وجود کلید سطح اول، حتی اگر مقدار آن `None` باشد. |
 | `BoundState.clear_if(expected) -> bool` | حذف اتمی همهٔ رکورد اگر نام فعلی عیناً همان `expected` باشد؛ در صورت حذف `True`، در غیر این صورت `False`. نام، شناسهٔ نوبت ورود به مرحله نیست. |
 | `ConditionalClearStateStore` | قرارداد جدا و اختیاری حذف مشروط؛ حافظه و SQLite آن را دارند. ذخیره‌ساز سفارشی بدون این قابلیت برای `clear_if` خطای `NotImplementedError` می‌دهد، نه حذف بدون شرط. |
+| `BoundState.start_if_missing(stage, *, data=None) -> bool` | در نامزد توسعهٔ 0.3.3.1: شروع اتمی گفتگو فقط در غیاب رکورد؛ بدون بازنشانی فرم موجود. |
 | `BoundState.transition(expected, new_state, *, data=None)` | [تغییر اتمی مرحله](app.md#atomic-state-transition)؛ فقط اگر نام فعلی برابر `expected` باشد نام و داده‌ها را جایگزین می‌کند. `None` یعنی انتظار نبودن رکورد. |
 | `TransitionStateStore` | قابلیت اختیاری تغییر اتمی مرحله برای ذخیره‌ساز سفارشی؛ قرارداد قبلی `StateStore` تغییری نکرده است. |
 | `BoundState.update_data(data, *, expected=None)` | [ادغام اتمی کلیدهای سطح اول](state-data.md) بدون تغییر نام مرحله. موفق: نمای مستقل `ConversationState`؛ رکورد غایب یا ناسازگاری مرحله: `None`. `expected=None` یعنی بدون شرط اضافه روی نامِ رکورد موجود، نه ایجاد رکورد غایب. |
@@ -252,6 +290,7 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 | `Router.command(name, *, aliases=(), filter=None, description=None)` | ثبت هندلر و نام‌های جایگزین با شرط و توضیح اختیاری؛ App همین امکانات را ارائه می‌دهد. |
 | `Router.command_menu()` یا `App.command_menu()` | پیش‌نمایش محلی `list[BotCommand]` از فرمان‌های اصلیِ دارای توضیح به ترتیب ثبت؛ بدون نام مستعار، بدون ارزیابی فیلتر، بدون انتشار. |
 | `Router.command_route_for(message, *, username=None)` یا همتای App | نمای `CommandRoute` شامل `name`، `alias_of` و `has_filter`، یا `None`. برای فرمان خطاب‌به یک بازو، نام کاربری منطبق لازم است؛ این متد فیلتر را اجرا و مجوز را تأیید نمی‌کند. |
+| `Router.explain_command_route(message, *, username=None, edited=False)` یا همتای App | `CommandRouteExplanation` با دلیل انتخاب اولیه، جزئیات فرمان ثبت‌شده یا `None`، شمار فیلترهای مسیر و وجود هندلر عمومی؛ بدون اجرای فیلتر. پیام App باید متعلق به بازوی خودش باشد. |
 | `Router.message_route_for(message, *, username=None, edited=False)` یا همتای App | `MessageRoute` با `kind` برابر `command`، `filtered` یا `fallback`، یا `None`. فیلترها واقعاً فراخوانی می‌شوند؛ هندلر اجرا نمی‌شود. `route.command` جزئیات فرمان و `route.filter_position` شمارهٔ فیلتر از ۱ را می‌دهد. App پیام متعلق به همان بازو را می‌خواهد. `edited=True` فقط مسیر ویرایش را بررسی می‌کند. |
 | `Router.on_message` | دکوراتور پیام عمومی با یک Message |
 | `Router.on_message(filter)` | دکوراتور پیام با [شرط متن یا رسانه](filters.md) |
@@ -266,6 +305,7 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 | `run_polling(bot, router, *, offset_store=None, timeout=20, on_error=None, max_rate_limit_wait=None)` | اجرای مستقل؛ همتای App: `app.run(...)` |
 | `await start_polling(bot, router, *, offset_store=None, timeout=20, on_error=None, max_rate_limit_wait=None)` | اجرا در حلقهٔ رویداد موجود؛ همتای App: `await app.start(...)` |
 | `max_rate_limit_wait` | `None` غیرفعال؛ عدد صحیح ۱ تا ۶۰، سقف انتظار **فقط هنگام دریافت polling** با ۴۲۹ و پیشنهاد عددی معتبر بله. تلاش‌های دریافت بودجهٔ مشترک دارند؛ این گزینه ارسال و خطای هندلر را دوباره اجرا نمی‌کند. [راهنمای اجرای پایدار](running-reliably.md) |
+| `bt.explain_polling_retry(error, *, failures, max_rate_limit_wait=None)` | تصمیم محلی `PollingRetryDecision` برای خطای `NetworkError` یا `APIError` هنگام `getUpdates`، با `reason`، `delay_seconds` و `will_retry`. `failures` تعداد تلاش‌های مجدد پیاپی است که قبلاً برنامه‌ریزی شده‌اند؛ این تابع وضعیت واقعی polling را نمی‌خواند و انتظار، درخواست یا اجرای مجددی انجام نمی‌دهد. [راهنما](updates.md) |
 | `on_error` | تابع ناهمگام اختیاری با ورودی `(update_id: int, error: Exception)`. [مثال ثبت خطا](updates.md) |
 | `OffsetStore` | پروتکل دارای `async load() -> int \| None` و `async save(offset: int) -> None` |
 | `AdvancingOffsetStore` | کلاس پایهٔ اختیاری برای ذخیره‌سازهای سفارشی با `async advance(next_offset)` اتمی و غیرکاهشی، علاوه بر `load/save`. [راهنما](updates.md) |
@@ -276,13 +316,18 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 
 در `RouteSummary`، `command_keys` هم نام اصلی و هم جایگزین را می‌شمارد؛ `command_aliases` زیرمجموعهٔ آن است، نه موردی برای جمع دوباره. `route_count` شمار جایگاه‌های ثبت مؤثر است، نه تعداد تابع‌ها یا Routerهای اضافه‌شده. مثلاً یک تابع ثبت‌شده با دو نام فرمان، دو جایگاه است. این شمارش اتصال به بله یا موفقیت اجرای بازو را نشان نمی‌دهد.
 
-هر دو پیش‌نمایش پیام، `command_route_for()` و `message_route_for()`، شیء `Message` می‌خواهند؛ دیکشنری خام `TypeError` می‌دهد. شناسهٔ نادرست گفتگو یا پیام، یا متن مدل که نه رشته است نه `None`، `ValueError` می‌دهد **پیش از اجرای هر فیلتر**؛ `None` نتیجهٔ «مسیر پیدا نشد» برای ورودی معتبر است، نه علامت خرابی ورودی.
+پیش‌نمایش‌های پیام، `command_route_for()`، `explain_command_route()` و `message_route_for()`، شیء `Message` می‌خواهند؛ دیکشنری خام `TypeError` می‌دهد. شناسهٔ نادرست گفتگو یا پیام، یا متن مدل که نه رشته است نه `None`، `ValueError` می‌دهد **پیش از اجرای هر فیلتر**؛ `None` نتیجهٔ «مسیر پیدا نشد» برای ورودی معتبر است، نه علامت خرابی ورودی.
 
 در گزارش ترکیب، `RouterIncludeConflict.kind` نوع تعارض و `count` تعداد آن است. مثلاً یک نام مستعار فرمان و دو کلید دقیق callback مشترک، دو مورد `command` با تعداد ۱ و `callback` با تعداد ۲ می‌دهند. نام فرمان‌های متداخل فقط با `include_command_names=True` در `command_names` می‌آید؛ داده یا نام گروه callback هیچ‌وقت در این گزارش نیست. در مقابل، `message_route_for()` انتخاب برای **یک پیام** را با ارزیابی فیلترهای موجود بررسی می‌کند؛ اگر فیلتر سفارشی اثر جانبی داشته باشد یا خطا بدهد، پیش‌نمایش آن را خنثی یا پنهان نمی‌کند. [راهنمای ترکیب، فیلتر و پیش‌نمایش](routing.md)
 
 ### ترکیب فیلترهای ورودی
 
 `bt.filters.any_of(*conditions)` با دست‌کم یک تطبیق و `bt.filters.all_of(*conditions)` فقط با تطبیق همهٔ شرط‌ها موفق می‌شود. `any_of()` خالی هیچ پیامی را نمی‌پذیرد ولی `all_of()` خالی برای جلوگیری از پذیرش ناخواسته خطا می‌دهد. `bt.filters.regex(pattern, *, flags=0)` یا `bt.filters.Regex(pattern, *, flags=0)` الگوی مورداعتماد برنامه‌نویس را روی متن پیام جست‌وجو می‌کند، نه کپشن آن. [راهنمای فیلترها](filters.md)
+
+| فیلتر | کاربرد |
+| --- | --- |
+| `bt.filters.persian_text(expected)` | تطبیق کامل متن پس از معادل‌سازی فقط ي/ی و ك/ک؛ بدون تغییر متن اصلی، کپشن یا تشخیص مجوز. |
+| `bt.filters.sender_language(tag, *, primary=False)` | تطبیق زبان اعلام‌شدهٔ فرستندهٔ فعلی؛ پیش‌فرض کامل، حالت primary فقط بخش اصلی زبان را مقایسه می‌کند. |
 
 ### کنترل هویت پیش از polling
 
@@ -303,6 +348,10 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 | `InlineButton.callback(text, data, *, style=None)` | دکمهٔ callback |
 | `InlineButton.callback_group(text, namespace, value, *, style=None)` | دکمه با `namespace:value` و مقدار رشته یا عدد صحیح، با سقف ۶۴ بایت UTF-8. فقط داده را می‌سازد و مسیر ثبت نمی‌کند. |
 | `callback_value(data, *, namespace)` از `batoon.keyboard` | پسوند دست‌نخورده برای نام گروه دقیق یا `None`؛ مثلاً `"items:17:detail"` برای گروه `items` مقدار `"17:detail"` می‌دهد. اعتبار دامنهٔ مقدار و حق کلیک جداست. |
+| `batoon.keyboard.callback_int(data, *, namespace, minimum, maximum)` | عدد صحیح استاندارد ASCII در محدودهٔ بسته یا `None`؛ مجوز و تازگی دکمه جداست. |
+| `CallbackRevision(namespace, *, revision, minimum, maximum)` | کدک انتخاب عددی با شمارهٔ بازبینی صریح و کران بسته. |
+| `CallbackRevision.encode(value)` | ساخت دادهٔ کامل دکمه؛ ثبت مسیر انجام نمی‌شود. |
+| `CallbackRevision.decode(data)` | `CallbackRevisionResult` با `ok`، `value`، `reason`؛ رد دادهٔ خراب، قدیمی یا خارج از محدوده، نه بررسی مجوز. [راهنما](keyboard.md) |
 | `InlineButton.link(text, url, *, style=None)` | دکمهٔ لینک |
 | `InlineButton.copy_text(text, value, *, style=None)` | کپی متن |
 | `InlineButton.web_app(text, url, *, style=None)` | باز کردن مینی‌اپ HTTPS |
@@ -315,6 +364,7 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 | `keyboard.row(*buttons)` | افزودن یک ردیف و برگرداندن همان کیبورد |
 | `keyboard.to_dict()` | قالب `reply_markup` برای وب‌سرویس بله |
 | `ReplyKeyboardMarkup(*rows)` | سازندهٔ [کیبورد پاسخ گفتگو](keyboard.md#reply-keyboard)؛ هر ردیف دنباله‌ای از رشته یا `KeyboardButton` است. |
+| `InlineKeyboard.copy()` / `ReplyKeyboardMarkup.copy()` | در نامزد توسعهٔ 0.3.5.1: کپی مستقل چیدمان برای افزودن ردیف بدون تغییر الگو. |
 | `ReplyKeyboardMarkup.from_buttons(buttons, *, columns=2)` | یک فهرست دکمهٔ پاسخ را به ردیف‌ها می‌چیند. |
 | `reply_keyboard.row(*buttons)` | افزودن یک ردیف غیرخالی و برگرداندن همان کیبورد |
 | `KeyboardButton(text, ...)` | دکمهٔ تایپ‌دار کیبورد پاسخ؛ سازنده‌های `.contact()`، `.location()` و `.web_app()` برای رفتار ویژه |
@@ -364,11 +414,11 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 
 ## دانلود رسانه
 
-`await bot.download_file(file_id, destination, max_size=...)` فایل را بدون درخواست تکه‌ای دریافت می‌کند، طول انتقال را در صورت امکان بررسی می‌کند و بدون جایگزینی مقصد موجود، مسیر مطلق `Path` را برمی‌گرداند؛ این بررسی به‌تنهایی تضمین سلامت محتوای فایل نیست. `max_size` اختیاری و برحسب بایت است. متدهای `download_photo`، `download_video`، `download_document`، `download_audio`، `download_voice`، `download_animation` و `download_sticker` روی `Message` همان سقف را می‌پذیرند. `download_media(destination, *, max_size=None)` بدون تشخیص حدسی فقط وقتی ادامه می‌دهد که پیام یک نوع رسانهٔ قابل دانلود داشته باشد؛ با نبود رسانه یا وجود چند نوع، پیش از دانلود `ValueError` می‌دهد. برای عکس، دانلود عمومی از بهترین عکس پیام استفاده می‌کند. در `download_photo` می‌توانید `max_width=` و `max_height=` اختیاری را برحسب پیکسل بدهید تا نسخهٔ مناسب از همان پیام انتخاب شود؛ `message.choose_photo(...)` همین انتخاب را محلی و بدون دانلود انجام می‌دهد و در نبود نسخهٔ مناسب `None` می‌دهد. [مثال‌های دانلود](media.md)
+`await bot.download_file(file_id, destination, max_size=...)` فایل را بدون درخواست تکه‌ای دریافت می‌کند، طول انتقال را در صورت امکان بررسی می‌کند و بدون جایگزینی مقصد موجود، مسیر مطلق `Path` را برمی‌گرداند؛ این بررسی به‌تنهایی تضمین سلامت محتوای فایل نیست. `max_size` اختیاری و برحسب بایت است. متدهای `download_photo`، `download_video`، `download_document`، `download_audio`، `download_voice`، `download_animation` و `download_sticker` روی `Message` همان سقف را می‌پذیرند. `download_media(destination, *, max_size=None)` به‌صورت پیش‌فرض فقط برای یک نوع رسانهٔ قابل دانلود ادامه می‌دهد؛ با نبود رسانه یا وجود چند نوع، پیش از دانلود `ValueError` می‌دهد. در نامزد توسعهٔ 0.2.8.13، `kind=` اختیاری فقط همان نوع انتخابی را دانلود می‌کند؛ برای مثال `kind="document"`. برای عکس، دانلود عمومی از بهترین عکس پیام استفاده می‌کند. در `download_photo` می‌توانید `max_width=` و `max_height=` اختیاری را برحسب پیکسل بدهید تا نسخهٔ مناسب از همان پیام انتخاب شود؛ `message.choose_photo(...)` همین انتخاب را محلی و بدون دانلود انجام می‌دهد و در نبود نسخهٔ مناسب `None` می‌دهد. [مثال‌های دانلود](media.md)
 
 ## ابزار خط فرمان
 
-`python -m batoon init PATH --with-test --with-sqlite --env SUPPORT_BOT_TOKEN` پوشهٔ شروع را بدون تغییر پوشهٔ موجود می‌سازد. `python -m batoon project-check PATH --with-test` فقط فایل‌های لازم را بررسی می‌کند و کد را اجرا نمی‌کند. مقدار محرمانهٔ توکن را در فرمان وارد نکنید.
+`python -m batoon init PATH --with-test --with-sqlite --env SUPPORT_BOT_TOKEN` پوشهٔ شروع را بدون تغییر پوشهٔ موجود می‌سازد. `python -m batoon project-check PATH --with-test` فقط فایل‌های لازم را بررسی می‌کند و کد را اجرا نمی‌کند. مقدار محرمانهٔ توکن را در فرمان وارد نکنید. گزینهٔ اختیاری `project-check --check-import-shadowing` فقط دو نام ثابت هم‌نام کتابخانه را در پوشهٔ پروژه بررسی می‌کند؛ از `-I` و پایتون همان محیط مجازی استفاده کنید. [راهنما](starter-tools.md)
 
 `python -m batoon doctor --environment-only [--json]` نسخهٔ پایتون، وضعیت محیط مجازی و فرادادهٔ نصب `batoon` و `httpx` را گزارش می‌دهد. توکن و حتی وضعیت متغیر آن را نمی‌خواند، با `--env` ترکیب نمی‌شود و به شبکه وصل نمی‌شود. کد صفر فقط یعنی پایتون حداقل لازم را دارد و فرادادهٔ هر دو بسته قابل خواندن و معتبر است؛ برای بررسی سازگاری وابستگی‌ها `pip check` را جدا اجرا کنید. [فرمان‌ها و خروجی‌ها](starter-tools.md)
 

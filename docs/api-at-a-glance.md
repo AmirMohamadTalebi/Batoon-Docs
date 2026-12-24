@@ -1,5 +1,9 @@
 # خلاصهٔ دستورها
 
+<span hidden data-command-help-page="glance"></span>
+
+روی دکمهٔ «؟» کنار دستور، توضیح و نمونهٔ کوتاه آن را ببینید.
+
 کاری را که می‌خواهید انجام دهید در جدول پیدا کنید. پیوند هر گروه، مثال و جزئیات ورودی و خروجی را نشان می‌دهد. در نمونه‌ها، `bt` نام کوتاه بستهٔ `batoon` است.
 
 اگر هنوز نمی‌دانید **کدام** دستور مناسب است، از این راه‌ها شروع کنید:
@@ -19,6 +23,7 @@
 | تغییر صریح منوی قابل مشاهده در بله | `await app.publish_command_menu()`؛ منوی خالی به‌طور پیش‌فرض تغییری نمی‌دهد. برای پاک‌کردن عمدیِ منوی خالی‌شده `clear_if_empty=True` بدهید. |
 | شمارش مسیرهای ثبت‌شده بدون نام و payload | `app.route_summary().to_dict()`؛ یک تابع با دو نام فرمان، دو جایگاه ثبت است. |
 | دیدن نام فرمان احتمالی، بدون اجرای شرط | `app.command_route_for(message, username="my_bot")`؛ وجود مسیر به‌معنی مجوز اجرا نیست. |
+| توضیح دلیل انتخاب اولیهٔ فرمان بدون اجرای فیلتر | `app.explain_command_route(message, username="my_bot")`؛ نام نامعتبر، مقصد متفاوت یا ثبت‌نشده را مشخص می‌کند. |
 | پیش‌نمایش انتخاب هندلر با ارزیابی فیلتر | `app.message_route_for(message, username="my_bot")`؛ پیام نامعتبر پیش از فیلتر `ValueError` می‌دهد. روی پیام معتبر هندلر اجرا نمی‌شود، ولی فیلتر سفارشی ممکن است اثر جانبی داشته باشد. |
 | بررسی تداخل قبل از ترکیب دو Router | `app.include_conflicts(support_router)`؛ نتیجهٔ خالی یعنی تعارض ساختاری پیدا نشد، نه اینکه شرط‌ها حتماً هیچ هم‌پوشانی ندارند. |
 | ساخت کلاینت با توکن | `bot = bt.Bot(token)`؛ خود توکنِ رشته‌ای، نه URL کامل. |
@@ -42,6 +47,7 @@
 | ثبت خطای آپدیت همراه شناسهٔ آن | `bt.run_polling(bot, router, on_error=log_update_error)` |
 | اجرا در برنامهٔ async | `await bt.start_polling(bot, router)` |
 | انتظار محدود اختیاری برای ۴۲۹ هنگام دریافت | `app.run(max_rate_limit_wait=10)`؛ فقط دریافت و زمان معتبر در سقف، نه ارسال یا اجرای دوبارهٔ هندلر. |
+| توضیح محلی تصمیم تلاش مجدد دریافت | `error = bt.APIError(429, 429, "synthetic", retry_after=8)`؛ `bt.explain_polling_retry(error, failures=0, max_rate_limit_wait=5)` تصمیم عدم انتظار را می‌دهد. [راهنما](updates.md) |
 | دیدن موقعیت ذخیره‌شده بدون شروع دریافت | `checkpoint = await stores.offsets.inspect_checkpoint()` و بررسی `checkpoint.status` و `checkpoint.next_offset`؛ [موقعیت دریافت](updates.md) |
 | شمردن رسیدهای وب‌هوک همان پروژه | `report = await stores.receipts.counts()`؛ `report.uncertain` تعداد موارد نامشخص است، نه فهرست موارد مجاز برای تکرار. |
 | ثبت URL وب‌هوک | `await bot.set_webhook("https://example.com/bale")` |
@@ -55,12 +61,17 @@
 | محدود کردن اجرای فرمان به یک شرط | `@router.command("settings", filter=private_admin)` |
 | محدود کردن فرمان به گفتگوی مشخص | `@router.command("pin", filter=bt.filters.chat_id(group_id))` |
 | خواندن متن بعد از فرمان | `message.command_args`؛ هندلر فرمان فقط خود `message` را می‌گیرد، نه یک آرگومان جدا برای متن. |
+| خواندن چند آرگومان با گیومه | `parsed = message.command_tokens()`؛ عبارت `/search "آموزش پایتون" تهران` را به دو مقدار جدا می‌کند. ابتدا `parsed.ok` را بررسی کنید. |
+| گرفتن عدد فارسی یا لاتین بعد از فرمان | `message.command_int_arg(minimum=1, maximum=100)`؛ عدد معتبر یا `None`. [راهنما](routing.md) |
+| انتخاب زبان از متن‌های آماده | `catalog = bt.LocaleCatalog({"fa": {"hello": "سلام"}, "en": {"hello": "Hello"}}, default="fa")`؛ `catalog.text("hello", language_code="en-US")`. [راهنما](routing.md) |
 | گرفتن پیام عمومی | `@router.on_message` |
 | دیدن نوع رویداد در دادهٔ آزمایشی | `update.kind`؛ مثلاً `edited_message`، `unknown` یا `invalid`. این مقدار مجوز یا اصالت ورودی را ثابت نمی‌کند. |
 | دریافت [ویرایش پیام](routing.md#edited-messages) | `@app.on_edited_message` یا `@router.on_edited_message(bt.filters.text)` |
 | شرط فهرستی و الگوی متن | `bt.filters.any_of(*conditions)`، `bt.filters.all_of(*conditions)` یا `bt.filters.regex(r"^کد [0-9]+$")` |
 | شرط منشنِ علامت‌گذاری‌شده در کپشن | `bt.filters.entity("mention", text="@example", caption=True)`؛ نوع‌های دیگر فقط در صورت حضور در دادهٔ ورودی |
 | گرفتن متن دقیق یا عکس | `@router.on_message(bt.filters.text("سلام"))` یا `@router.on_message(bt.filters.photo)` |
+| پذیرش دو شکل ی و ک در یک برچسب | `bt.filters.persian_text("کیک")`؛ «كيك» هم منطبق می‌شود، اما فاصله یا نویسهٔ اضافه نه. |
+| شرط زبان اعلام‌شدهٔ فرستنده | `bt.filters.sender_language("fa", primary=True)`؛ زبان‌های منطقه‌ای فارسی را می‌پذیرد، زبان ناشناخته نه. |
 | ترکیب شرط‌های پیام | `(f.photo \| f.video) & f.chat_type("private")` یا `f.text & ~f.sender_id(admin_id)` با `f = bt.filters` |
 
 [اجرای ربات و وب‌هوک](updates.md) · [ترتیب هندلرها و فیلترها](filters.md)
@@ -71,12 +82,20 @@
 | --- | --- |
 | ساخت پوشهٔ شروع با توکنِ نام‌گذاری‌شده و SQLite اختیاری | `python -m batoon init support-bot --with-test --with-sqlite --env SUPPORT_BOT_TOKEN`؛ مقدار توکن را در فرمان نگذارید. |
 | کارکردن با پروژهٔ ساخته‌شده | `python -m batoon project-check support-bot --with-test` فقط چیدمان را بررسی می‌کند؛ نه کد، توکن یا اتصال به بله. |
+| بررسی اختیاری فایل محلی هم‌نام `batoon` | `python -I -m batoon project-check support-bot --check-import-shadowing` با پایتون همان محیط مجازی؛ فقط دو نام ثابت، نه اجرای پروژه. [راهنما](starter-tools.md) |
 | گرفتن وضعیت همان گفتگو و همان کاربر | `state = app.state_for(message)` یا `app.state_for(callback)`؛ شناسه‌ها و تعلق به همان Bot بررسی می‌شوند؛ کلید شامل تاپیک نیست. |
 | خواندن یک مرحله یا مقدار وضعیت | `await state.is_stage("waiting")` یا `await state.data_value("count", default=1)`؛ صفرِ ذخیره‌شده با پیش‌فرض ۱ جایگزین نمی‌شود. |
 | پاک کردن کل وضعیت فقط اگر هنوز در مرحلهٔ مشخص است | `await state.clear_if("waiting")`؛ حذف موفق: `True`، نبود رکورد یا ناهماهنگی: `False`. [جزئیات وضعیت](state-data.md) |
 | تغییر مرحله در صورت انطباق مرحلهٔ فعلی | `await state.transition("collecting", "ready", data={"topic": "ارسال"})` |
 | نگه‌داشتن مرحله و ادغام داده | `await state.update_data({"priority": "urgent"}, expected="ticket_open")` |
 | پاک کردن فیلد موقت بدون حذف مرحله | `await state.remove_data("temporary_phone", expected="ticket_open")`؛ بقیهٔ کلیدها می‌مانند. اگر مرحله عوض شده باشد، `None` و بدون تغییر. |
+| اعتبارسنجی عدد یک مرحله | `field = bt.FormField.integer(minimum=1, maximum=10, trim=True)`؛ `field.parse("۷")` نتیجهٔ محلی می‌دهد. [راهنما](state-data.md) |
+| اعتبارسنجی متن یا انتخاب دقیق | `bt.FormField.text(min_length=1, max_length=80).parse("نمونه")` یا `bt.FormField.choice(["فنی", "مالی"]).parse("فنی")`؛ نتیجهٔ محلی. [راهنما](state-data.md) |
+| انتخاب با شکل عربی ی و ک (اختیاری) | `bt.FormField.choice(["کیک", "چای"], persian_letters=True).parse("كيك")`؛ نتیجهٔ موفق گزینهٔ تعریف‌شده `کیک` را می‌دهد. [راهنما](state-data.md) |
+| اعتبارسنجی تاریخ میلادی با ارقام فارسی | `bt.FormField.iso_date().parse("۲۰۲۶-۱۲-۲۴")`؛ نتیجهٔ موفق رشتهٔ `2026-12-24` را می‌دهد، نه تبدیل شمسی. [راهنما](state-data.md) |
+| اعتبارسنجی وزن اعشاری دقیق | `bt.FormField.fixed_decimal(scale=2, minimum="0", maximum="100").parse("۱۲.۵")`؛ نتیجهٔ موفق رشتهٔ `12.50` است، بدون گرد کردن. [راهنما](state-data.md) |
+| بررسی فاصلهٔ دو تاریخ میلادی | `result = bt.validate_date_range("۲۰۲۶-۱۲-۲۴", "2026-12-26", minimum_days=1, maximum_days=7)`؛ در موفقیت `result.days` برابر ۲ روز سپری‌شده است، نه شمارش دو سر بازه. [راهنما](state-data.md) |
+| اعتبارسنجی همهٔ فیلدهای فرم | `form = bt.FormSchema({"quantity": bt.FormField.integer(minimum=1, maximum=10)})`؛ `result = form.validate({"quantity": "۷"})`؛ تنها اگر `result.ok` است، `result.values` را بخوانید. [راهنما](state-data.md) |
 | دیدن محیط نصب بدون خواندن توکن | `python -m batoon doctor --environment-only`؛ پایتون، محیط و فرادادهٔ نصب، نه آزمون واقعی بله. |
 
 [ابزار شروع پروژه](starter-tools.md) · [وضعیت و ادغام داده](state-data.md) · [پایش و توقف دریافت](monitoring.md)
@@ -108,6 +127,9 @@
 | گرفتن فهرست مدیران گفتگو | `await bot.get_chat_administrators(chat_id)` |
 | گرفتن تعداد اعضای گفتگو | `await bot.get_chat_members_count(chat_id)` |
 | ارسال به گفتگوی مشخص و گرفتن مدل قابل ویرایش | `await bot.send_text(chat_id, "سلام")` |
+| تقسیم متن بلند بدون ارسال | `parts = bt.split_text("سلام😀", max_chars=5, max_utf8_bytes=8, max_utf16_units=5)` نتیجهٔ `("سلام", "😀")` را می‌دهد؛ پیوستن قطعات متن اصلی را برمی‌گرداند. سقف‌های بایت و UTF-16 اختیاری‌اند. |
+| شمارش طول متن بدون ارسال | `metrics = bt.measure_text("سلام😀")`؛ `metrics.codepoints` برابر ۵، `metrics.utf8_bytes` برابر ۱۲ و `metrics.utf16_units` برابر ۶ است. |
+| بررسی سقف دلخواه برنامه | `metrics.fits(max_codepoints=5, max_utf8_bytes=12)` برابر `True` و `metrics.fits(max_utf16_units=5)` برابر `False` است؛ این بررسی پذیرش متن در بله را تضمین نمی‌کند. |
 | ارسال متن و گرفتن دیکشنری خام | `await bot.send_message(chat_id, "سلام")` |
 | صدا زدن متد مستقیم بله | `await bot.call("getChat", chat_id=chat_id)` |
 
@@ -143,6 +165,8 @@
 | چیدن فهرست سادهٔ دکمه‌های پاسخ | `bt.ReplyKeyboardMarkup.from_buttons(["راهنما", "پشتیبانی"], columns=2)` |
 | رسیدگی به دکمهٔ مشخص | `@router.callback("help")` |
 | ساخت دکمهٔ گروهی و خواندن مقدار آن | `bt.InlineButton.callback_group("کالا", "catalog-item", 17)` برای `catalog-item:17`؛ برای خواندن مستقل از `batoon.keyboard.callback_value(data, namespace="catalog-item")` استفاده کنید. |
+| خواندن مقدار عددی دکمهٔ گروهی | `from batoon.keyboard import callback_int`؛ `callback_int("catalog:17", namespace="catalog", minimum=1, maximum=100)`؛ عدد ASCII استاندارد یا `None`. [راهنما](keyboard.md) |
+| تشخیص دکمهٔ منوی قدیمی | `codec = bt.CallbackRevision("catalog", revision=2, minimum=1, maximum=3)`؛ `codec.encode(2)`، سپس `codec.decode(callback.data)`. مجوز جداست. [راهنما](keyboard.md) |
 | رسیدگی به گروه دکمه‌ها | `@router.callback_group("catalog-item")` روی تابع ناهمگام دوآرگومانی `choose(callback, value)`؛ در مسیر دقیق یا عمومی فقط `callback` می‌آید. |
 | رسیدگی به callback بدون مسیر اختصاصی | `@router.on_callback` |
 | دیدن مسیر احتمالیِ دکمه، بدون اجرا | `app.callback_route_for("catalog-page:2")`؛ فقط نوع مسیر را می‌دهد، نه اجازهٔ کلیک. |

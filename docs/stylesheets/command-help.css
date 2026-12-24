@@ -1,0 +1,35 @@
+.batoon-command-help {
+  display:inline-grid; place-items:center; inline-size:1.05rem; block-size:1.05rem;
+  margin-inline-start:.26rem; border:1px solid rgba(152,188,240,.48);
+  border-radius:50%; padding:0; vertical-align:middle; line-height:1;
+  background:rgba(95,143,225,.13); color:var(--md-typeset-a-color);
+  font-size:.65rem; font-weight:700; cursor:pointer;
+}
+.batoon-command-help:hover,.batoon-command-help:focus-visible {
+  outline:2px solid #91c2ff; outline-offset:2px; background:rgba(132,180,255,.25);
+}
+.batoon-command-inline { display:inline-block; white-space:nowrap; }
+.batoon-command-dialog {
+  box-sizing:border-box; position:fixed; inset:0; margin:auto; overflow:auto;
+  inline-size:min(37rem, calc(100vw - 1.5rem)); max-block-size:calc(100dvh - 2rem);
+  border:1px solid rgba(156,187,240,.46); border-radius:1rem;
+  padding:1rem 1.15rem; color:#e7edf9; background:#172132;
+  box-shadow:0 12px 50px #010611ad;
+  font:inherit; font-size:.78rem;
+}
+.batoon-command-dialog::backdrop { background:rgba(4,8,19,.68); backdrop-filter:blur(4px); }
+.batoon-command-dialog h2 { font-size:1.05rem; margin:.25rem 0 .65rem; overflow-wrap:anywhere; }
+.batoon-command-dialog p { margin:.7rem 0; line-height:1.75; overflow-wrap:anywhere; }
+.batoon-command-dialog pre {
+  padding:.7rem; border-radius:.55rem; background:#0b1528; border:1px solid #526783;
+  margin:.6rem 0; max-inline-size:100%; overflow-wrap:anywhere; white-space:pre-wrap;
+  direction:ltr; text-align:left; font-size:.72rem;
+}
+.batoon-command-dialog code { font-family:monospace; color:#d5e7ff; white-space:inherit; }
+.batoon-command-close {
+  display:block; margin-inline-start:auto; margin-block-end:.5rem;
+  border:1px solid #758eb6; border-radius:.55rem; background:#213756;
+  color:#edf5ff; padding:.25rem .65rem; cursor:pointer;
+}
+.batoon-command-close:focus-visible { outline:2px solid #91c2ff; outline-offset:3px; }
+.batoon-command-note { color:#b5c9e8; font-size:.64rem; }

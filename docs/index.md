@@ -16,7 +16,7 @@ hide:
 
 [شروع یادگیری](quickstart.md){ .landing-button .landing-primary } [مرجع API](api-at-a-glance.md){ .landing-button }
 
-<span class="landing-meta">پیش‌نمایش مستندات 0.2.7.3 · بستهٔ PyPI منتشر نشده است</span>
+<span class="landing-meta">راهنمای فارسی Batoon · Python 3.11+</span>
 
 </div>
 
