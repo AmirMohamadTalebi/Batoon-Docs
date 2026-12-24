@@ -6,8 +6,20 @@ site_description: مستندات فارسی کتابخانهٔ پایتون با
 theme:
   name: material
   custom_dir: overrides
-  logo: assets/batoon.svg
-  favicon: assets/batoon.svg
+  logo: assets/icons-d2/sticker-avatar-robot.svg
+  favicon: assets/icons-d2/sticker-avatar-robot.svg
+  icon:
+    menu: d2/menu
+    alternate: d2/languages
+    search: d2/search
+    share: d2/share
+    close: d2/x
+    top: d2/arrow-up
+    edit: d2/square-pen
+    view: d2/file-code
+    repo: d2/github
+    previous: d2/arrow-left
+    next: d2/arrow-right
   language: fa
   direction: rtl
   font: false

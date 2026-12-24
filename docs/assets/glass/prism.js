@@ -30,13 +30,23 @@ function setFilter(element,index) {
  const box=element.getBoundingClientRect();if(box.width<20||box.height<20)return;
  const id="prism-lens-"+index;document.getElementById(id)?.remove();
  const filter=document.createElementNS(ns,"filter");filter.id=id;filter.setAttribute("x","0%");filter.setAttribute("y","0%");filter.setAttribute("width","100%");filter.setAttribute("height","100%");filter.setAttribute("color-interpolation-filters","sRGB");
- const img=document.createElementNS(ns,"feImage");img.setAttribute("href",mapURL(box.width,box.height,element.matches(".landing-button,.md-tabs__list,.night-footer-link")?box.height/2:element.matches(".md-header")?22:30));img.setAttribute("preserveAspectRatio","none");img.setAttribute("result","lensMap");filter.append(img);
+ const img=document.createElementNS(ns,"feImage");img.setAttribute("href",mapURL(box.width,box.height,element.matches(".landing-button,.md-tabs__list,.night-footer-link")?box.height/2:element.matches(".md-header")?22:element.matches(".batoon-command-dialog")?27:30));img.setAttribute("preserveAspectRatio","none");img.setAttribute("result","lensMap");filter.append(img);
  const displacement=document.createElementNS(ns,"feDisplacementMap");displacement.setAttribute("in","SourceGraphic");displacement.setAttribute("in2","lensMap");displacement.setAttribute("scale","48");displacement.setAttribute("xChannelSelector","R");displacement.setAttribute("yChannelSelector","G");filter.append(displacement);defs.append(filter);
  element.style.setProperty("--prism-filter", "url(#"+id+")");
  element.classList.add("prism-optical");
 }
 const queue=new Map();const observer=new ResizeObserver(entries=>{for(const entry of entries){const e=entry.target;clearTimeout(queue.get(e));queue.set(e,setTimeout(()=>setFilter(e,surfaces.indexOf(e)),100));}});
 surfaces.forEach((element,index)=>{setFilter(element,index);observer.observe(element);});
+// Native dialog enters the top layer only when opened; its measured dimensions
+// are delivered by ResizeObserver. Reuse the same optical rim, not a second canvas.
+function bindCommandDialog(){
+ const element=document.getElementById("batoon-command-dialog");
+ if(!element||surfaces.includes(element))return;
+ surfaces.push(element);observer.observe(element);setFilter(element,surfaces.length-1);
+}
+if(document.readyState!=="complete")document.addEventListener("DOMContentLoaded",bindCommandDialog,{once:true});
+bindCommandDialog();
+
 /** Preserve deep links when an article places advanced material inside disclosures. */
 function revealHash() {
  if(!location.hash)return;

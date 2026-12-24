@@ -1,35 +1,74 @@
+/* Compact optical dialog, matched to the dark lunar-tide glass system. */
 .batoon-command-help {
-  display:inline-grid; place-items:center; inline-size:1.05rem; block-size:1.05rem;
-  margin-inline-start:.26rem; border:1px solid rgba(152,188,240,.48);
+  display:inline-grid; place-items:center; inline-size:1.10rem; block-size:1.10rem;
+  margin-inline-start:.26rem; border:1px solid rgba(152,188,240,.42);
   border-radius:50%; padding:0; vertical-align:middle; line-height:1;
-  background:rgba(95,143,225,.13); color:var(--md-typeset-a-color);
-  font-size:.65rem; font-weight:700; cursor:pointer;
+  background:linear-gradient(145deg,rgba(132,195,247,.22),rgba(40,66,103,.17));
+  color:#bcdfff; font-size:0; cursor:pointer;
+}
+.batoon-command-help::before,.batoon-command-close::before {
+  content:""; display:block; inline-size:.78rem; block-size:.78rem;
+  background:currentColor;
+  mask:url("../assets/icons-d2/circle-question-mark.svg") center/contain no-repeat;
+  -webkit-mask:url("../assets/icons-d2/circle-question-mark.svg") center/contain no-repeat;
 }
 .batoon-command-help:hover,.batoon-command-help:focus-visible {
-  outline:2px solid #91c2ff; outline-offset:2px; background:rgba(132,180,255,.25);
+  outline:2px solid #91c2ff; outline-offset:2px;
+  background:rgba(132,180,255,.25);
 }
 .batoon-command-inline { display:inline-block; white-space:nowrap; }
 .batoon-command-dialog {
   box-sizing:border-box; position:fixed; inset:0; margin:auto; overflow:auto;
-  inline-size:min(37rem, calc(100vw - 1.5rem)); max-block-size:calc(100dvh - 2rem);
-  border:1px solid rgba(156,187,240,.46); border-radius:1rem;
-  padding:1rem 1.15rem; color:#e7edf9; background:#172132;
-  box-shadow:0 12px 50px #010611ad;
-  font:inherit; font-size:.78rem;
+  inline-size:min(34rem,calc(100vw - 1.5rem)); max-block-size:calc(100dvh - 2rem);
+  border:1px solid rgba(202,235,255,.46); border-radius:1.35rem;
+  padding:1.2rem 1.3rem; color:#f1f7ff;
+  background:
+    radial-gradient(ellipse at 4% 0%,rgba(161,221,255,.25),transparent 47%),
+    radial-gradient(ellipse at 98% 100%,rgba(162,137,255,.16),transparent 53%),
+    linear-gradient(132deg,rgba(31,51,74,.64),rgba(13,25,42,.61) 48%,rgba(25,34,60,.68));
+  box-shadow:inset 0 1px 0 rgba(230,250,255,.48),inset 0 -1px 0 rgba(173,200,248,.22),
+    0 18px 62px rgba(0,5,20,.62),0 0 26px rgba(117,181,246,.11);
+  backdrop-filter:blur(16px) saturate(135%);
+  -webkit-backdrop-filter:blur(16px) saturate(135%);
+  font:inherit; font-size:.84rem;
 }
-.batoon-command-dialog::backdrop { background:rgba(4,8,19,.68); backdrop-filter:blur(4px); }
-.batoon-command-dialog h2 { font-size:1.05rem; margin:.25rem 0 .65rem; overflow-wrap:anywhere; }
-.batoon-command-dialog p { margin:.7rem 0; line-height:1.75; overflow-wrap:anywhere; }
+html .batoon-command-dialog.prism-optical,
+html:not([data-batoon-glass="webgl2"]) .batoon-command-dialog.prism-optical {
+  backdrop-filter:var(--prism-filter,blur(16px)) blur(2px) saturate(135%);
+}
+.batoon-command-dialog::backdrop {
+  background:rgba(4,8,19,.33); backdrop-filter:blur(1.5px);
+}
+.batoon-command-dialog[open] {animation:batoon-dialog-enter .20s cubic-bezier(.2,.8,.2,1) both;}
+@keyframes batoon-dialog-enter {
+  from {opacity:0;transform:translateY(7px) scale(.985);}
+  to {opacity:1;transform:translateY(0) scale(1);}
+}
+.batoon-command-dialog h2 {
+  font-size:1.05rem; margin:.1rem 0 .85rem; min-block-size:1.7rem;
+  padding-left:2.4rem; overflow-wrap:anywhere; color:#f7fbff;
+}
+.batoon-command-dialog p { margin:.75rem 0; line-height:1.85; overflow-wrap:anywhere; }
 .batoon-command-dialog pre {
-  padding:.7rem; border-radius:.55rem; background:#0b1528; border:1px solid #526783;
-  margin:.6rem 0; max-inline-size:100%; overflow-wrap:anywhere; white-space:pre-wrap;
-  direction:ltr; text-align:left; font-size:.72rem;
+  padding:.75rem; border-radius:.72rem;
+  background:linear-gradient(145deg,rgba(9,18,33,.79),rgba(14,26,44,.64));
+  border:1px solid rgba(149,190,228,.32); box-shadow:inset 0 1px 0 rgba(223,241,255,.11);
+  margin:.72rem 0; max-inline-size:100%; overflow-wrap:anywhere; white-space:pre-wrap;
+  direction:ltr; text-align:left; font-size:.73rem;
 }
 .batoon-command-dialog code { font-family:monospace; color:#d5e7ff; white-space:inherit; }
 .batoon-command-close {
-  display:block; margin-inline-start:auto; margin-block-end:.5rem;
-  border:1px solid #758eb6; border-radius:.55rem; background:#213756;
-  color:#edf5ff; padding:.25rem .65rem; cursor:pointer;
+  position:absolute; inset-block-start:.7rem; left:.7rem; display:grid;place-items:center;
+  inline-size:1.9rem;block-size:1.9rem; border:1px solid rgba(191,224,255,.45);
+  border-radius:50%; color:#f7fbff; background:linear-gradient(145deg,rgba(162,215,255,.24),rgba(36,57,88,.23));
+  padding:0; font-size:0; cursor:pointer; box-shadow:inset 0 1px 0 #ddecff2b;
 }
-.batoon-command-close:focus-visible { outline:2px solid #91c2ff; outline-offset:3px; }
-.batoon-command-note { color:#b5c9e8; font-size:.64rem; }
+.batoon-command-close::before {
+  inline-size:1.05rem;block-size:1.05rem;
+  mask-image:url("../assets/icons-d2/x.svg");-webkit-mask-image:url("../assets/icons-d2/x.svg");
+}
+.batoon-command-close:hover,.batoon-command-close:focus-visible {outline:2px solid #91c2ff;outline-offset:3px;}
+.batoon-command-note {color:#cedff4;font-size:.68rem;}
+body.prism-disabled .batoon-command-dialog {backdrop-filter:none;-webkit-backdrop-filter:none;background:#172132;}
+@media (max-width:480px) {.batoon-command-dialog {padding:1rem;} .batoon-command-dialog h2{padding-left:2rem;} }
+@media (prefers-reduced-motion:reduce) {.batoon-command-dialog[open]{animation:none;}}

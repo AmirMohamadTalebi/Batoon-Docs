@@ -17,7 +17,7 @@
     heading.id = 'batoon-command-title';
     const close = document.createElement('button');
     close.type = 'button'; close.className = 'batoon-command-close';
-    close.textContent = 'بستن ×'; close.autofocus = true;
+    close.setAttribute('aria-label', 'بستن'); close.autofocus = true;
     const description = document.createElement('p');
     const pre = document.createElement('pre');
     pre.dir = 'ltr'; const code = document.createElement('code');
@@ -29,6 +29,19 @@
     document.body.append(dialog);
     let opener;
     close.addEventListener('click', () => dialog.close());
+    let pointerOutside = null;
+    function outside(event) {
+      const rect = dialog.getBoundingClientRect();
+      return event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom);
+    }
+    dialog.addEventListener('pointerdown', event => { pointerOutside = outside(event) ? event.pointerId : null; });
+    dialog.addEventListener('pointerup', event => {
+      const dismiss = pointerOutside === event.pointerId && outside(event);
+      pointerOutside = null;
+      if (dismiss) dialog.close();
+    });
+    dialog.addEventListener('pointercancel', () => { pointerOutside = null; });
     dialog.addEventListener('close', () => { if (opener?.isConnected) opener.focus({preventScroll:true}); opener = null; });
     function button(container, title, explanation, example) {
       const control = document.createElement('button');
@@ -50,51 +63,68 @@
       });
       container.append(control);
     }
-    function entry(value) {
-      const s = value.trim();
-      const m = s.match(/\b(\w+(?:\.\w+)*)\s*(?:\(|$)/);
+    function lookup(key) {
+      return Object.hasOwn(catalog, key) ? catalog[key] : null;
+    }
+    function entry(value, mode) {
+      const s = value.trim().replace(/^\w+\s*=\s*(?=await\s+|\w+\.)/, '');
+      const m = s.match(/^(?:await\s+|@)?(\w+(?:\.\w+)*)(?:\s*\(|\s*=|$)/);
       if (!m) return null;
       const path = m[1];
-      const key = path.split('.').pop();
-      const qualified = path.replace(/^bt\./,'').replace(/^Router\./,'router.');
-      const lookup = name => Object.hasOwn(catalog, name) ? catalog[name] : null;
-      // Do not confuse a model property with a same-named filter or method.
-      if (!s.includes('(') && path.includes('.')) return lookup(qualified);
-      return lookup(qualified) || lookup(key);
+      const normalized = path.replace(/^bt\./,'').replace(/^Bot\./,'bot.')
+        .replace(/^Message\./,'message.').replace(/^CallbackQuery\./,'callback.')
+        .replace(/^App\./,'app.').replace(/^Router\./,'router.');
+      // A few explicitly named methods in compound coverage cells have a known owner.
+      if (mode === 'coverage') {
+        const owners = {counts:'SQLiteWebhookReceiptStore.counts', get_chat_members_count:'message.get_chat_members_count',
+          get_sender_member:'message.get_sender_member', get_chat_info:'message.get_chat_info',
+          message_route_for:'app.message_route_for', export_chat_invite_link:'bot.export_chat_invite_link',
+          revoke_chat_invite_link:'bot.revoke_chat_invite_link'};
+        if (Object.hasOwn(owners, path)) return lookup(owners[path]);
+      }
+      return lookup(path) || lookup(normalized);
     }
-    function concise(value) {
-      const clean = value.trim().replace(/\s+/g,' ');
-      const match = clean.match(/^.{1,190}?[.!؟](?:\s|$)/u);
-      return match ? match[0].trim() : clean.length <= 190 ? clean : '';
+    function descriptionText(element) {
+      const copy = element.cloneNode(true);
+      copy.querySelectorAll('code, a').forEach(el => el.remove());
+      return copy.textContent.trim().replace(/^[\s؛،.]+/, '').replace(/\s+/g,' ');
     }
     article.querySelectorAll('table tbody tr').forEach(row => {
       const cells = row.querySelectorAll(':scope > td');
       if (cells.length < 2) return;
       const title = cells[0].textContent.trim();
       if (mode === 'glance') {
-        // This page already contains short, curated fragments. Keep the row's
-        // actual syntax, don't transform it into invented executable code.
-        const examples = Array.from(cells[1].querySelectorAll('code'))
+        const fragments = Array.from(cells[1].querySelectorAll('code'))
           .map(c => c.textContent.trim()).filter(Boolean);
-        if (!examples.length) return;
-        const description = cells[1].cloneNode(true);
-        description.querySelectorAll('code, a').forEach(el => el.remove());
-        const detail = concise(description.textContent.replace(/^[\s؛،.]+/, ''));
-        button(cells[0], title, detail && detail.length > 12 ? title + '؛ ' + detail : title, examples.slice(0,4).join('\n'));
+        if (!fragments.length) return;
+        const entries = [];
+        for (const fragment of fragments) {
+          const found = entry(fragment, mode);
+          if (found && !entries.some(item => item[0] === found[0])) entries.push(found);
+        }
+        const specific = lookup('glance:' + title);
+        if (specific) { button(cells[0], title, specific[0], specific[1]); return; }
+        const detail = descriptionText(cells[1]);
+        const catalogDetail = entries.slice(0, 2).map(item => item[0]).join('\n');
+        const explanation = [catalogDetail, detail].filter(Boolean).join('\n') || cells[1].textContent.trim();
+        // Always show the actual row syntax; a generic catalog example can have different effects.
+        const example = fragments.slice(0,2).join('\n');
+        if (explanation) button(cells[0], title, explanation, example);
         return;
       }
       if (mode === 'bot') {
         const syntax = cells[1].querySelector('code');
-        if (!syntax) return;
-        const found = catalog[title] || entry(syntax.textContent);
-        if (found) button(cells[0], title === '—' ? syntax.textContent.split('(')[0] : title, found[0], found[1]);
+        if (title !== '—') {
+          const wire = lookup(title);
+          if (wire) button(cells[0], title, wire[0], wire[1]);
+        }
+        const found = syntax && entry(syntax.textContent, mode);
+        if (found) button(cells[1], syntax.textContent.split('(')[0], found[0], found[1]);
         return;
       }
-      // Reference and coverage may group many operations per row. Attach
-      // controls only to an operation with a verified usage example.
-      const source = mode === 'reference' ? cells[0] : cells[1];
-      source.querySelectorAll('code').forEach(element => {
-        const found = entry(element.textContent);
+      const sources = mode === 'reference' ? [cells[0]] : [cells[1], cells[0]];
+      for (const source of sources) source.querySelectorAll('code').forEach(element => {
+        const found = entry(element.textContent, mode);
         if (!found) return;
         const span = document.createElement('span');
         span.className = 'batoon-command-inline';

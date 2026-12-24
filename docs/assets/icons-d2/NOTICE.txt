@@ -1,0 +1,5 @@
+Selected unmodified SVG artwork from @icons-d2/svg 0.1.0
+https://icons.d2studio.dev/icons
+https://github.com/godwin159/icons-d2
+UI: Vadivam by Praveen Juge (MIT); illustrations: withicons Sticker, Evergrow (MIT); GitHub icon: Pixelarticons by Gerrit Halfmann (MIT). Full package artwork notices in LICENSE-ICONS.txt. No Solar artwork used.
+Package integrity: sha512-iHLfnMniPJTVvFVDltfjpIQP8iPXeARA3JNbFHjXcJkcDR0kE7f9pavn6vVr7D93WLkY9aOhZPikJPGbXURayQ==

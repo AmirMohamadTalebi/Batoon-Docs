@@ -20,29 +20,29 @@ window.batoonCommandHelp = {
   "command_int_arg": ["خواندن آرگومان عددی فرمان با رقم‌های ده‌دهی؛ انتخاب مسیر و مجوز جداست", "number = message.command_int_arg(minimum=1, maximum=10)"],
   "callback_int": ["خواندن عدد صحیح استاندارد ASCII از دادهٔ کامل دکمه، در بازهٔ تعیین‌شده", "from batoon.keyboard import callback_int\npage = callback_int(callback.data, namespace=\"pages\", minimum=1, maximum=5)"],
   "batoon.keyboard.callback_int": ["خواندن عدد صحیح استاندارد ASCII از دادهٔ کامل دکمه، در بازهٔ تعیین‌شده", "from batoon.keyboard import callback_int\npage = callback_int(callback.data, namespace=\"pages\", minimum=1, maximum=5)"],
-  "LocaleCatalog": ["ساخت کاتالوگ متن‌های از پیش نوشته‌شده با زبان پیش‌فرض؛ بدون ترجمه", "catalog = bt.LocaleCatalog({\"fa\": {\"hello\": \"سلام\"}, \"en\": {\"hello\": \"Hello\"}}, default=\"fa\")"],
-  "LocaleCatalog.text": ["انتخاب متنِ کلید از زبان دقیق، زبان اصلی یا پیش‌فرض؛ زبان را خودتان بدهید", "text = catalog.text(\"hello\", language_code=\"en-US\")"],
-  "FormField.integer": ["تعریف عدد صحیح در بازهٔ بسته؛ رقم فارسی/لاتین مجاز و trim اختیاری", "quantity = bt.FormField.integer(minimum=1, maximum=10, trim=True)"],
-  "FormField.text": ["تعریف طول متن برحسب نویسه؛ حذف فاصله‌های دو سر فقط با trim=True", "note = bt.FormField.text(min_length=1, max_length=100, trim=True)"],
-  "FormField.choice": ["انتخاب دقیق؛ با persian_letters فقط شکل عربی ی و ک هم معادل است و نتیجه همان گزینهٔ تعریف‌شده است.", "field = bt.FormField.choice([\"کیک\", \"چای\"], persian_letters=True)\nfield.parse(\"كيك\").value  # \"کیک\""],
-  "FormField.iso_date": ["اعتبارسنجی تاریخ میلادی YYYY-MM-DD با ارقام فارسی و خروجی ASCII؛ بدون تبدیل تقویم.", "field = bt.FormField.iso_date()\nfield.parse(\"۲۰۲۶-۱۲-۲۴\").value  # 2026-12-24"],
-  "FormField.fixed_decimal": ["عدد اعشاری دقیق با کران بسته و تعداد اعشار ثابت؛ بدون گرد کردن یا float.", "field = bt.FormField.fixed_decimal(scale=2, minimum=\"0\", maximum=\"100\")\nfield.parse(\"۱۲.۵\").value  # \"12.50\""],
+  "LocaleCatalog": ["متن‌های از پیش نوشته‌شده را برای زبان‌های مشخص و یک زبان پیش‌فرض تعریف می‌کند. LocaleCatalog محلی می‌دهد؛ خودش ترجمه یا ارسال پیام نمی‌کند.", "catalog = bt.LocaleCatalog({\"fa\":{\"hello\":\"سلام\"}, \"en\":{\"hello\":\"Hello\"}}, default=\"fa\")"],
+  "LocaleCatalog.text": ["متن کلید تعریف‌شده را بر اساس کد دقیق زبان، زبان اصلی یا زبان پیش‌فرض انتخاب می‌کند. رشتهٔ str نتیجه است؛ انتخاب زبان هویت یا مجوز کاربر را تأیید نمی‌کند.", "text = catalog.text(\"hello\", language_code=\"en-US\")"],
+  "FormField.integer": ["قانون محلی برای عدد صحیح با حداقل و حداکثر شامل خود کران‌ها می‌سازد. رقم‌های فارسی هم مجازند؛ نتیجه FormField است و parse در صورت موفقیت int می‌دهد.", "field = bt.FormField.integer(minimum=1, maximum=10)\nresult = field.parse(\"۷\")"],
+  "FormField.text": ["قانون اعتبارسنجی متن با حداقل و حداکثر تعداد نویسه می‌سازد. trim=True فقط فاصله‌های دو سر را حذف می‌کند؛ نتیجه FormField است و اعتبار ورودی بعداً با parse مشخص می‌شود.", "field = bt.FormField.text(min_length=1, max_length=100, trim=True)\nresult = field.parse(\"سلام\")"],
+  "FormField.choice": ["فهرست گزینه‌های مجاز را به قانون محلی تبدیل می‌کند؛ persian_letters=True فقط شکل عربی ی و ک را معادل می‌گیرد. FormField نتیجه است و parse همان گزینهٔ تعریف‌شده را در موفقیت می‌دهد.", "field = bt.FormField.choice([\"کیک\", \"چای\"], persian_letters=True)\nresult = field.parse(\"كيك\")"],
+  "FormField.iso_date": ["قانون تاریخ میلادی معتبر YYYY-MM-DD را با حداقل و حداکثر اختیاری می‌سازد. parse تاریخ را در صورت موفقیت به رشتهٔ ASCII تبدیل می‌کند؛ رقم فارسی به معنی تقویم شمسی نیست.", "field = bt.FormField.iso_date()\nresult = field.parse(\"۲۰۲۶-۱۲-۲۴\")"],
+  "FormField.fixed_decimal": ["قانون عدد اعشاری دقیق با تعداد رقم scale و کران‌های رشته‌ای مشخص تعریف می‌کند. parse رشتهٔ ASCII با تعداد اعشار ثابت می‌دهد، بدون گرد کردن یا float.", "field = bt.FormField.fixed_decimal(scale=2, minimum=\"0\", maximum=\"100\")\nresult = field.parse(\"۱۲.۵\")"],
   "bt.validate_date_range": ["بررسی محلی ترتیب دو تاریخ میلادی و فاصلهٔ سپری‌شده با کران بسته؛ بدون رزرو یا تبدیل تقویم.", "result = bt.validate_date_range(\"۲۰۲۶-۱۲-۲۴\", \"2026-12-26\", minimum_days=1, maximum_days=7)\n# result.ok is True; result.days == 2"],
   "validate_date_range": ["بررسی محلی ترتیب دو تاریخ میلادی و فاصلهٔ سپری‌شده با کران بسته؛ بدون رزرو یا تبدیل تقویم.", "result = bt.validate_date_range(\"۲۰۲۶-۱۲-۲۴\", \"2026-12-26\", minimum_days=1, maximum_days=7)\n# result.ok is True; result.days == 2"],
-  "FormField.parse": ["بررسی یک متن ورودی؛ در صورت موفقیت value و در غیر این صورت reason", "result = quantity.parse(message.text)\nif result.ok:\n    value = result.value"],
-  "FormSchema": ["تعریف مجموعهٔ فیلدهای الزامی؛ بدون ذخیره یا اجرای خودکار مراحل فرم", "schema = bt.FormSchema({\"quantity\": bt.FormField.integer(minimum=1, maximum=10)})"],
-  "FormSchema.validate": ["بررسی همهٔ فیلدها؛ values فقط پس از اعتبار کامل در دسترس است", "result = schema.validate({\"quantity\": \"۲\"})\nif result.ok:\n    values = result.values"],
-  "CallbackRevision": ["تعریف نسخه و بازهٔ شناسهٔ منو به انتخاب برنامه؛ نه مجوز یا امضای دکمه", "menu = bt.CallbackRevision(\"catalog\", revision=7, minimum=1, maximum=10)"],
-  "CallbackRevision.encode": ["ساخت دادهٔ کامل دکمه شامل نام گروه، نسخه و شناسه", "button = bt.InlineButton.callback(\"کالا\", menu.encode(3))"],
-  "CallbackRevision.decode": ["تفکیک دادهٔ بدشکل، نسخهٔ متفاوت و شناسهٔ خارج از بازه؛ مجوز جداست", "result = menu.decode(callback.data)\nif result.ok:\n    item_id = result.value"],
-  "App.from_env": ["ساخت App از متغیر محیطی", "app = bt.App.from_env()"],
-  "message.answer": ["ارسال پیام جداگانه به همان گفتگو", "await message.answer(\"سلام\")"],
-  "callback.answer": ["پاسخ کوتاه به کلیک کاربر", "await callback.answer(\"راهنما\")"],
-  "message.chat_id": ["شناسهٔ گفتگوی همین پیام", "chat_id = message.chat_id"],
-  "InlineKeyboard.from_buttons": ["ساخت چند ردیف دکمهٔ اینلاین", "bt.InlineKeyboard.from_buttons([button1, button2], columns=2)"],
-  "message.send_chat_action": ["نمایش وضعیت در گفتگوی بدون تاپیک", "await message.send_chat_action(\"typing\")"],
-  "SQLiteStateStore.peek": ["خواندن وضعیت موجود بدون ایجاد فایل یا جدول", "previous = await store.peek(chat_id, user_id)"],
-  "message.message_thread_id": ["شناسهٔ تاپیک یا None", "topic_id = message.message_thread_id"],
+  "FormField.parse": ["ورودی را با همان قانون تعریف‌شده بررسی می‌کند. FormResult دارای ok و value در موفقیت یا reason در خطاست؛ هیچ پیام یا ذخیره‌ای خودکار انجام نمی‌شود.", "result = field.parse(message.text)\nif result.ok: value = result.value"],
+  "FormSchema": ["چند قانون FormField ضروری را در یک فرم با نام فیلدهای مشخص جمع می‌کند. نتیجه FormSchema محلی است؛ تعریف فرم خودش چیزی دریافت یا ذخیره نمی‌کند.", "form = bt.FormSchema({\"quantity\": bt.FormField.integer(minimum=1, maximum=10)})"],
+  "FormSchema.validate": ["همهٔ فیلدهای دریافتی را در برابر قانون‌های تعریف‌شده بررسی می‌کند و FormSchemaResult می‌دهد. فقط وقتی ok=True است values را بخوانید؛ کلید غایب، نامعتبر یا اضافه مانع موفقیت است.", "result = form.validate({\"quantity\": \"۲\"})\nif result.ok: values = result.values"],
+  "CallbackRevision": ["فضای نام، نسخهٔ منوی فعال و بازهٔ عددی را به انتخاب توسعه‌دهنده تعریف می‌کند. نتیجه CallbackRevision محلی است؛ شمارهٔ نسخه یا شناسه به‌تنهایی مجوز و امضا نیست.", "codec = bt.CallbackRevision(\"catalog\", revision=2, minimum=1, maximum=3)"],
+  "CallbackRevision.encode": ["عدد صحیح در بازهٔ تعیین‌شده را به دادهٔ کامل شامل فضای نام، نسخه و مقدار تبدیل می‌کند. نتیجه str است؛ آن را به InlineButton.callback بدهید، نه اینکه اجرای هندلر را تضمین‌شده فرض کنید.", "data = codec.encode(2)\nbutton = bt.InlineButton.callback(\"کالا\", data)"],
+  "CallbackRevision.decode": ["دادهٔ دکمه را از نظر شکل، نسخه و بازهٔ مقدار بررسی می‌کند. CallbackRevisionResult با ok و value یا reason می‌دهد؛ بازپخش و مجوز کاربر را خودش تأیید نمی‌کند.", "result = codec.decode(callback.data)\nif result.ok: item_id = result.value"],
+  "App.from_env": ["توکن را از محیط می‌خواند و App با Bot و Router آماده می‌سازد. App برای ثبت هندلر و مسیرهای دریافت است؛ این فراخوانی polling را شروع نمی‌کند.", "app = bt.App.from_env()"],
+  "message.answer": ["دقیقاً یک پیام جدید جداگانه در گفتگو و تاپیک معتبر همان پیام می‌فرستد، بدون ارجاع پاسخ پیش‌فرض. مدل Message نتیجه می‌دهد؛ برای ارجاع به پیام اصلی از reply استفاده کنید.", "sent = await message.answer(\"سلام\")"],
+  "callback.answer": ["به خود کلیک callback پاسخ کوتاه می‌دهد، نه یک پیام تازه در گفتگو. خروجی bool پذیرش درخواست است؛ show_alert=True درخواست نمایش هشدار می‌کند.", "await callback.answer(\"راهنما\", show_alert=True)"],
+  "message.chat_id": ["شناسهٔ عددی گفتگوی مقصد پیام را از خود مدل می‌خواند. مقدار int یا None است؛ شناسهٔ فرستنده، پیام یا تاپیک نیست و به شبکه درخواست نمی‌زند.", "chat_id = message.chat_id"],
+  "InlineKeyboard.from_buttons": ["فهرست غیرخالی از InlineButtonها را به ردیف‌های مرتب با تعداد columns می‌چیند. نتیجه InlineKeyboard است؛ فقط کیبورد محلی ساخته می‌شود و هنوز به بله ارسال نشده است.", "keyboard = bt.InlineKeyboard.from_buttons([button1, button2], columns=2)"],
+  "message.send_chat_action": ["وضعیت موقت مثل typing را برای گفتگوی همین پیام درخواست می‌کند. bool می‌دهد؛ پیام تازه نمی‌سازد و روی پیام دارای تاپیک ارسال نمی‌شود.", "await message.send_chat_action(\"typing\")"],
+  "SQLiteStateStore.peek": ["برای chat_id و user_id وضعیت ذخیره‌شده را بدون ایجاد فایل یا جدولِ غایب می‌خواند. ConversationState یا None می‌دهد؛ خطای دسترسی یا دادهٔ خراب به معنی نبود رکورد نیست.", "previous = await store.peek(chat_id, user_id)"],
+  "message.message_thread_id": ["شناسهٔ تاپیک گزارش‌شده در پیام را محلی می‌خواند. int یا None است؛ مقدار None ممکن است غایب یا بدشکل باشد، پس برای تصمیم مجوز تاپیک را جداگانه بررسی کنید.", "topic_id = message.message_thread_id"],
   "from_env": [
     "ساخت Bot از متغیر محیطی؛ بدون نوشتن توکن در کد",
     "bot = bt.Bot.from_env()"
@@ -55,14 +55,8 @@ window.batoonCommandHelp = {
     "ثبت فرمان با تابع ناهمگام",
     "@app.command(\"help\")\nasync def help_message(message):\n    await message.reply(\"راهنما\")"
   ],
-  "command_menu": [
-    "دیدن فرمان‌های توضیح‌دار بدون انتشار",
-    "menu = app.command_menu()"
-  ],
-  "publish_command_menu": [
-    "تغییر صریح منوی قابل مشاهده در بله",
-    "await app.publish_command_menu()"
-  ],
+  "command_menu": ["فهرست محلی فرمان‌های اصلیِ دارای توضیح را از Router می‌خواند. list[BotCommand] می‌دهد، فیلترها را اجرا نمی‌کند و منو را در بله منتشر نمی‌کند.", "menu = app.command_menu()"],
+  "publish_command_menu": ["فهرست فرمان‌های محلی دارای توضیح را عمداً در بله جایگزین می‌کند. نتیجه bool است؛ برای پاک کردن منوی خالی‌شده باید clear_if_empty=True بدهید.", "ok = await app.publish_command_menu()"],
   "route_summary": [
     "شمارش مسیرهای ثبت‌شده بدون نام و payload",
     "app.route_summary().to_dict()"
@@ -83,70 +77,22 @@ window.batoonCommandHelp = {
     "بررسی تداخل قبل از ترکیب دو Router",
     "app.include_conflicts(support_router)"
   ],
-  "Bot": [
-    "ساخت کلاینت با توکن",
-    "bot = bt.Bot(token)"
-  ],
-  "get_me_user": [
-    "گرفتن هویت خودِ بازو",
-    "profile = await bot.get_me_user()"
-  ],
-  "get_me": [
-    "گرفتن هویت خودِ بازو",
-    "await bot.get_me()"
-  ],
-  "set_my_name": [
-    "تنظیم و خواندن نام نمایشی بازو",
-    "await bot.set_my_name(\"آمار گروه\")"
-  ],
-  "get_my_name": [
-    "تنظیم و خواندن نام نمایشی بازو",
-    "await bot.get_my_name()"
-  ],
-  "set_my_profile_photo": [
-    "تنظیم عکس پروفایل از روی فایل",
-    "await bot.set_my_profile_photo(Path(\"logo.jpg\"))"
-  ],
-  "remove_my_profile_photo": [
-    "پاک کردن عکس پروفایل بازو",
-    "await bot.remove_my_profile_photo()"
-  ],
-  "set_my_settings": [
-    "اجازهٔ عضویت در گروه و فعال‌کردن تاپیک خصوصی",
-    "await bot.set_my_settings(can_join_groups=True, has_topics_enabled=True)"
-  ],
-  "create_forum_topic": [
-    "ساخت تاپیک در گفتگوی خصوصی",
-    "await bot.create_forum_topic(chat_id, \"پشتیبانی\")"
-  ],
-  "chat_id": [
-    "محدود کردن هندلر به تاپیک یک گفتگو",
-    "f.chat_id(chat_id) & f.thread_id(topic_id)"
-  ],
-  "edit_forum_topic": [
-    "تغییر نام تاپیک موجود",
-    "await bot.edit_forum_topic(chat_id, thread_id, \"پشتیبانی · حل شد\")"
-  ],
-  "delete_forum_topic": [
-    "حذف تاپیک در گفتگوی خصوصی",
-    "await bot.delete_forum_topic(chat_id, thread_id)"
-  ],
-  "set_my_description": [
-    "تنظیم و خواندن متن معرفی بازو",
-    "await bot.set_my_description(\"سلام!\")"
-  ],
-  "get_my_description": [
-    "تنظیم و خواندن متن معرفی بازو",
-    "await bot.get_my_description()"
-  ],
-  "set_my_short_description": [
-    "تنظیم و خواندن معرفی کوتاه پروفایل",
-    "await bot.set_my_short_description(\"نمایش آمار گروه\")"
-  ],
-  "get_my_short_description": [
-    "تنظیم و خواندن معرفی کوتاه پروفایل",
-    "await bot.get_my_short_description()"
-  ],
+  "Bot": ["کلاینت API بله را با توکن ایجاد می‌کند؛ برای نگهداری رازها از Bot.from_env استفاده کنید. مدل Bot آمادهٔ فراخوانی است، اما ساخت آن به معنی اعتبار توکن یا شروع polling نیست.", "bot = bt.Bot.from_env()"],
+  "get_me_user": ["هویت همین بازو را با درخواست getMe می‌خواند و خروجی را به مدل User تبدیل می‌کند. می‌توانید id یا username را از ویژگی‌های مدل بخوانید؛ برخلاف get_me دیکشنری خام نیست.", "me = await bot.get_me_user()"],
+  "get_me": ["درخواست getMe را بدون پارامتر می‌فرستد تا هویت بازو را دریافت کنید. دیکشنری خام نتیجه می‌دهد؛ مثلاً username را از دیکشنری بخوانید، نه از توکن.", "raw = await bot.get_me()"],
+  "set_my_name": ["نام نمایشی بازو را با رشتهٔ name تغییر می‌دهد. نتیجه bool است؛ نام کاربری یا توکن بازو را تعیین نمی‌کند.", "await bot.set_my_name(\"آمار گروه\")"],
+  "get_my_name": ["نام نمایشی فعلی بازو را از بله می‌خواند. نتیجه str است و برخلاف setMyName تغییری ایجاد نمی‌کند.", "await bot.get_my_name()"],
+  "set_my_profile_photo": ["عکس پروفایل بازو را از فایل محلی Path آپلود و تنظیم می‌کند. نتیجه bool است؛ این درخواست فایل و تغییر واقعی پروفایل دارد.", "await bot.set_my_profile_photo(Path(\"logo.jpg\"))"],
+  "remove_my_profile_photo": ["عکس پروفایل همین بازو را حذف می‌کند و پارامتر لازم ندارد. نتیجه bool است؛ عکس گفتگوی دیگر حذف نمی‌شود.", "await bot.remove_my_profile_photo()"],
+  "set_my_settings": ["گزینه‌های تنظیمی مانند امکان عضویت در گروه یا تاپیک خصوصی را صریح تعیین می‌کند. خروجی bool است؛ این درخواست تنظیمات بازو را تغییر می‌دهد.", "await bot.set_my_settings(can_join_groups=True, has_topics_enabled=True)"],
+  "create_forum_topic": ["تاپیک تازه با name در گفتگوی خصوصی پشتیبانی‌شدهٔ chat_id می‌سازد. نتیجه مدل ForumTopic با شناسهٔ تاپیک است؛ مجوز و قابلیت گفتگو لازم است.", "await bot.create_forum_topic(chat_id, \"پشتیبانی\")"],
+  "chat_id": ["شناسهٔ دقیق گفتگوی مقصد پیام را بررسی می‌کند. MessageFilter می‌دهد؛ این با شناسهٔ تاپیک یا فرستنده فرق دارد.", "condition = bt.filters.chat_id(-42)"],
+  "edit_forum_topic": ["نام تاپیک موجود را با chat_id و message_thread_id و name عوض می‌کند. نتیجه bool است؛ شناسهٔ تاپیک با شناسهٔ پیام متفاوت است.", "await bot.edit_forum_topic(chat_id, thread_id, \"پشتیبانی · حل شد\")"],
+  "delete_forum_topic": ["تاپیک مشخص در گفتگوی خصوصی را با chat_id و message_thread_id حذف می‌کند. خروجی bool است؛ حذف اثر واقعی دارد و صرفاً مخفی کردن نیست.", "await bot.delete_forum_topic(chat_id, thread_id)"],
+  "set_my_description": ["متن معرفی کامل بازو را به description تغییر می‌دهد. نتیجه bool است؛ این متن با معرفی کوتاه پروفایل تفاوت دارد.", "await bot.set_my_description(\"سلام!\")"],
+  "get_my_description": ["متن معرفی کامل بازو را می‌خواند. نتیجه str است؛ هیچ چیزی در پروفایل تغییر نمی‌کند.", "await bot.get_my_description()"],
+  "set_my_short_description": ["معرفی کوتاه پروفایل را با short_description جایگزین می‌کند. خروجی bool است؛ برای توضیح کامل از setMyDescription استفاده کنید.", "await bot.set_my_short_description(\"نمایش آمار گروه\")"],
+  "get_my_short_description": ["معرفی کوتاه فعلی پروفایل را می‌خواند. خروجی str است؛ نام یا معرفی کامل بازو را تغییر نمی‌دهد.", "await bot.get_my_short_description()"],
   "run_polling": [
     "اجرای مستقل",
     "bt.run_polling(bot, router)"
@@ -157,222 +103,75 @@ window.batoonCommandHelp = {
     "اجرا در برنامهٔ async",
     "await bt.start_polling(bot, router)"
   ],
-  "inspect_checkpoint": [
-    "دیدن موقعیت ذخیره‌شده بدون شروع دریافت",
-    "checkpoint = await stores.offsets.inspect_checkpoint()"
-  ],
-  "counts": [
-    "شمردن رسیدهای وب‌هوک همان پروژه",
-    "report = await stores.receipts.counts()"
-  ],
-  "set_webhook": [
-    "ثبت URL وب‌هوک",
-    "await bot.set_webhook(\"https://example.com/bale\")"
-  ],
-  "get_webhook_info": [
-    "بررسی وضعیت وب‌هوک",
-    "(await bot.get_webhook_info()).is_active"
-  ],
-  "delete_webhook": [
-    "غیرفعال کردن صریح وب‌هوک",
-    "await bot.delete_webhook()"
-  ],
+  "inspect_checkpoint": ["موقعیت ذخیره‌شدهٔ پروژه در SQLite را بدون تغییر موقعیت یا دریافت صف بله بررسی می‌کند. گزارش محلی می‌دهد؛ وجود فایل یا مقدار، سلامت صف زنده را ثابت نمی‌کند.", "info = await store.inspect_checkpoint()"],
+  "counts": ["شمارنده‌های رسیدهای همان پروژه را محلی از SQLite می‌خواند. گزارش تعدادها می‌دهد؛ صفر یا تعداد مثبت صحت مسیر، تحویل پیام یا اثر خارجی دقیقاً یک‌بار را ثابت نمی‌کند.", "counts = await store.counts()"],
+  "set_webhook": ["نشانی HTTPS میزبان آمادهٔ دریافت رویداد را در بله ثبت می‌کند. خروجی bool پذیرش درخواست است؛ آمادگی سرور یا اصالت درخواست ورودی را تأیید نمی‌کند.", "await bot.set_webhook(\"https://example.com/bale\")"],
+  "get_webhook_info": ["اطلاعات تنظیم فعلی وب‌هوک را می‌خواند، بدون تغییر دادن آن. مدل WebhookInfo می‌دهد؛ وضعیت فعال بودن، تضمین رسیدن هر رویداد نیست.", "(await bot.get_webhook_info()).is_active"],
+  "delete_webhook": ["ثبت وب‌هوک همان بازو را حذف می‌کند تا ارسال رویداد به آن نشانی متوقف شود. پارامتر لازم ندارد و bool می‌دهد؛ خودش polling را شروع نمی‌کند.", "await bot.delete_webhook()"],
   "dispatch": [
     "پردازش آپدیت وب‌هوک پس از احراز درخواست در میزبان",
     "await router.dispatch(bot, payload)"
   ],
-  "set_my_commands": [
-    "جایگزینی و خواندن منوی فرمان‌ها",
-    "await bot.set_my_commands([{\"command\": \"stats\", \"description\": \"تعداد اعضا\"}])"
-  ],
-  "get_my_commands": [
-    "جایگزینی و خواندن منوی فرمان‌ها",
-    "await bot.get_my_commands()"
-  ],
-  "delete_my_commands": [
-    "پاک کردن پیشنهادهای منوی فرمان",
-    "await bot.delete_my_commands()"
-  ],
+  "set_my_commands": ["فهرست کامل پیشنهادهای فرمان بازو را با نام command و description جایگزین می‌کند. نتیجه bool است؛ ثبت هندلرهای محلی Router را تغییر نمی‌دهد.", "await bot.set_my_commands([{\"command\": \"stats\", \"description\": \"تعداد اعضا\"}])"],
+  "get_my_commands": ["پیشنهادهای فرمان ثبت‌شده در بله را می‌خواند. نتیجه list[BotCommand] است، نه مسیرهای محلی Router یا مجوز کاربران.", "await bot.get_my_commands()"],
+  "delete_my_commands": ["منوی پیشنهاد فرمان همین بازو را در بله پاک می‌کند. خروجی bool است؛ توابع و فرمان‌های ثبت‌شدهٔ محلی حذف نمی‌شوند.", "await bot.delete_my_commands()"],
   "on_edited_message": [
     "ثبت هندلر مستقل برای پیام ویرایش‌شده",
     "@router.on_edited_message\nasync def edited(message):\n    pass"
   ],
-  "any_of": [
-    "شرط فهرستی و الگوی متن",
-    "bt.filters.any_of(*conditions)"
-  ],
-  "all_of": [
-    "شرط فهرستی و الگوی متن",
-    "bt.filters.all_of(*conditions)"
-  ],
-  "regex": [
-    "شرط فهرستی و الگوی متن",
-    "bt.filters.regex(r\"^کد [0-9]+$\")"
-  ],
-  "entity": [
-    "شرط منشنِ علامت‌گذاری‌شده در کپشن",
-    "bt.filters.entity(\"mention\", text=\"@example\", caption=True)"
-  ],
+  "any_of": ["هرکدام از چند فیلتر را جدا ارزیابی می‌کند؛ اگر دست‌کم یکی منطبق باشد پیام پذیرفته می‌شود. از MessageFilterهای آماده یا ساخته‌شده استفاده کنید؛ نتیجه فیلتر محلی است.", "condition = bt.filters.any_of(bt.filters.photo, bt.filters.video)"],
+  "all_of": ["فقط اگر همهٔ شرط‌ها منطبق باشند پیام پذیرفته می‌شود. نتیجه MessageFilter محلی است و به شبکه درخواست نمی‌زند.", "condition = bt.filters.all_of(bt.filters.private, bt.filters.text)"],
+  "regex": ["الگوی متنی تعریف‌شدهٔ توسعه‌دهنده را با متن پیام تطبیق می‌دهد؛ پیش‌فرض جست‌وجوی بخش منطبق است. نتیجه MessageFilter است؛ با fullmatch=True تطبیق کامل را درخواست کنید.", "condition = bt.filters.regex(r\"[۰-۹]+\", fullmatch=True)"],
+  "entity": ["وجود بخش علامت‌گذاری‌شدهٔ متن مانند mention را بررسی می‌کند. MessageFilter محلی می‌دهد؛ وجود قطعه هویت یا مقصد فرمان را تأیید نمی‌کند.", "condition = bt.filters.entity(\"mention\")"],
   "on_message": [
     "ثبت هندلر عمومی پیام",
     "@router.on_message\nasync def echo(message):\n    if message.text:\n        await message.reply(message.text)"
   ],
-  "chat_type": [
-    "ترکیب شرط‌های پیام",
-    "(f.photo | f.video) & f.chat_type(\"private\")"
-  ],
-  "sender_id": [
-    "ترکیب شرط‌های پیام",
-    "f.text & ~f.sender_id(admin_id)"
-  ],
+  "chat_type": ["نوع گفتگوی پیام، مانند private، group یا channel را تطبیق می‌دهد. نتیجه MessageFilter محلی است؛ خصوصی بودن به‌تنهایی مجوز کاربر نیست.", "condition = bt.filters.chat_type(\"private\")"],
+  "sender_id": ["شناسهٔ کاربر فرستندهٔ فعلی را با مقدار داده‌شده تطبیق می‌دهد. نتیجه MessageFilter محلی است و فرستندهٔ چت یا مبدأ فوروارد را جای کاربر نمی‌گیرد.", "condition = bt.filters.sender_id(123)"],
   "state_for": [
     "اتصال محلی وضعیت به همان گفتگو و کاربر",
     "state = app.state_for(message)"
   ],
-  "is_stage": [
-    "خواندن یک مرحله یا مقدار وضعیت",
-    "await state.is_stage(\"waiting\")"
-  ],
-  "data_value": [
-    "خواندن یک مرحله یا مقدار وضعیت",
-    "await state.data_value(\"count\", default=1)"
-  ],
-  "clear_if": [
-    "پاک کردن کل وضعیت فقط اگر هنوز در مرحلهٔ مشخص است",
-    "await state.clear_if(\"waiting\")"
-  ],
-  "transition": [
-    "تغییر مرحله در صورت انطباق مرحلهٔ فعلی",
-    "await state.transition(\"collecting\", \"ready\", data={\"topic\": \"ارسال\"})"
-  ],
-  "update_data": [
-    "نگه‌داشتن مرحله و ادغام داده",
-    "await state.update_data({\"priority\": \"urgent\"}, expected=\"ticket_open\")"
-  ],
-  "remove_data": [
-    "پاک کردن فیلد موقت بدون حذف مرحله",
-    "await state.remove_data(\"temporary_phone\", expected=\"ticket_open\")"
-  ],
-  "entity_texts": [
-    "گرفتن منشنِ مشخص‌شده در متن یا کپشن",
-    "message.entity_texts(\"mention\")"
-  ],
-  "entity_types": [
-    "دیدن نوع قطعه‌های معتبر",
-    "message.entity_types()"
-  ],
-  "get_sender_member": [
-    "وضعیت فرستندهٔ همین پیام در گفتگو",
-    "await message.get_sender_member()"
-  ],
-  "get_chat_info": [
-    "عنوان جاری یا تعداد اعضای کل گفتگو",
-    "await message.get_chat_info()"
-  ],
-  "get_chat_members_count": [
-    "عنوان جاری یا تعداد اعضای کل گفتگو",
-    "await message.get_chat_members_count()"
-  ],
-  "reply": [
-    "پاسخ به پیام ورودی",
-    "await message.reply(\"سلام\")"
-  ],
+  "is_stage": ["مرحلهٔ فعلی همین گفتگو و کاربر را با نام دقیق مقایسه می‌کند. bool می‌دهد؛ مرحله را رزرو یا قفل نمی‌کند.", "ready = await state.is_stage(\"waiting\")"],
+  "data_value": ["یک کلید از دادهٔ محلی وضعیت را می‌خواند. اگر رکورد یا کلید غایب باشد default برمی‌گردد؛ صفر، False یا None ذخیره‌شده جایگزین نمی‌شوند.", "priority = await state.data_value(\"priority\", default=\"normal\")"],
+  "clear_if": ["فقط وقتی نام مرحلهٔ جاری همان expected باشد رکورد را اتمی پاک می‌کند. bool نتیجه است؛ برابری نام مرحله شمارهٔ نسخه یا تضمین جلوگیری از بازپخش نیست.", "removed = await state.clear_if(\"waiting\")"],
+  "transition": ["از مرحلهٔ مورد انتظار به مرحلهٔ متفاوت می‌رود و داده را جایگزین می‌کند. bool تطبیق و تغییر اتمی را نشان می‌دهد؛ ارسال پیام تراکنش جداگانه است.", "ok = await state.transition(\"waiting\", \"review\", data={\"priority\":\"normal\"})"],
+  "update_data": ["کلیدهای سطح اول داده را در همان مرحله ادغام می‌کند. ConversationState جداشده یا None می‌دهد؛ expected شرط اتمی اسم مرحله است.", "current = await state.update_data({\"priority\":\"normal\"}, expected=\"waiting\")"],
+  "remove_data": ["کلیدهای مشخص دادهٔ وضعیت را بدون عوض کردن مرحله حذف می‌کند. ConversationState یا None می‌دهد و expected را می‌توان برای شرط اتمی تعیین کرد.", "current = await state.remove_data(\"temporary_phone\", expected=\"review\")"],
+  "entity_texts": ["متن قطعه‌های معتبر علامت‌گذاری‌شده را از متن یا کپشن محلی استخراج می‌کند. tuple رشته‌ها می‌دهد؛ چیزی ارسال یا قالب پیام ارسالی را تولید نمی‌کند.", "mentions = message.entity_texts(\"mention\")"],
+  "entity_types": ["نوع قطعه‌های معتبر پیام دریافتی را محلی فهرست می‌کند. tuple رشته‌های نوع نتیجه است؛ به شبکه متصل نمی‌شود.", "kinds = message.entity_types()"],
+  "get_sender_member": ["فقط مشخصات عضویت فرستنده‌ای را می‌خواند که صریحاً بازو نیست (is_bot=False) و شناسهٔ معتبر دارد. ChatMember یا None می‌دهد؛ مجوز اقدام را خود برنامه تعیین می‌کند.", "member = await message.get_sender_member()"],
+  "get_chat_info": ["اطلاعات جاری گفتگوی همین پیام را از بله می‌گیرد. مدل ChatFullInfo می‌دهد؛ مثلاً عنوان و نوع گفتگو را می‌توان از ویژگی‌های موجود خواند.", "chat = await message.get_chat_info()"],
+  "get_chat_members_count": ["تعداد اعضای گفتگوی همین پیام را از بله می‌پرسد؛ لازم نیست chat_id را دوباره بدهید. عدد صحیح int می‌دهد و هیچ تنظیمی را عوض نمی‌کند.", "count = await message.get_chat_members_count()"],
+  "reply": ["متن جدیدی در همان گفتگو و تاپیک معتبر می‌فرستد و پیش‌فرض به همان پیام ارجاع می‌دهد. خروجی Message جدید است؛ اگر فقط پیام جداگانه می‌خواهید answer را به‌کار ببرید.", "sent = await message.reply(\"سلام\")"],
   "send_chat_action": [
     "نمایش وضعیت موقت تایپ در گفتگو",
     "await bot.send_chat_action(chat_id, \"typing\")"
   ],
-  "copy_to": [
-    "کپی پیام به گفتگوی دیگر",
-    "await message.copy_to(chat_id)"
-  ],
-  "forward_to": [
-    "فوروارد پیام به گفتگوی دیگر",
-    "await message.forward_to(chat_id)"
-  ],
-  "delete": [
-    "حذف پیام در صورت داشتن مجوز",
-    "await message.delete()"
-  ],
-  "pin": [
-    "سنجاق یا برداشتن سنجاق همان پیام",
-    "await message.pin()"
-  ],
-  "unpin": [
-    "سنجاق یا برداشتن سنجاق همان پیام",
-    "await message.unpin()"
-  ],
-  "unpin_latest_chat_message": [
-    "برداشتن یکی از سنجاق‌ها بر اساس زمان اولیهٔ ارسال",
-    "await bot.unpin_latest_chat_message(chat_id)"
-  ],
-  "get_chat_member": [
-    "بررسی نقش و مجوز یک عضو",
-    "await bot.get_chat_member(chat_id, user_id)"
-  ],
-  "get_chat": [
-    "گرفتن عنوان و نوع گفتگو",
-    "await bot.get_chat(chat_id)"
-  ],
-  "get_chat_administrators": [
-    "گرفتن فهرست مدیران گفتگو",
-    "await bot.get_chat_administrators(chat_id)"
-  ],
-  "send_text": [
-    "ارسال به گفتگوی مشخص و گرفتن مدل قابل ویرایش",
-    "await bot.send_text(chat_id, \"سلام\")"
-  ],
-  "send_message": [
-    "ارسال متن و گرفتن دیکشنری خام",
-    "await bot.send_message(chat_id, \"سلام\")"
-  ],
-  "call": [
-    "صدا زدن متد مستقیم بله",
-    "await bot.call(\"getChat\", chat_id=chat_id)"
-  ],
-  "set_chat_title": [
-    "تغییر عنوان یا توضیحات",
-    "await bot.set_chat_title(chat_id, title)"
-  ],
-  "set_chat_description": [
-    "تغییر عنوان یا توضیحات",
-    "await bot.set_chat_description(chat_id, description)"
-  ],
-  "delete_chat_photo": [
-    "حذف عکس گفتگو",
-    "await bot.delete_chat_photo(chat_id)"
-  ],
-  "unpin_all_chat_messages": [
-    "برداشتن همهٔ پین‌ها بدون حذف پیام",
-    "await bot.unpin_all_chat_messages(chat_id)"
-  ],
-  "ban_chat_member": [
-    "مسدود کردن عضو یا رفع مسدودیت",
-    "await bot.ban_chat_member(chat_id, user_id)"
-  ],
-  "unban_chat_member": [
-    "مسدود کردن عضو یا رفع مسدودیت",
-    "await bot.unban_chat_member(chat_id, user_id)"
-  ],
-  "promote_chat_member": [
-    "تعیین صریح مجوز مدیر",
-    "await bot.promote_chat_member(chat_id, user_id, can_delete_messages=True)"
-  ],
-  "create_chat_invite_link": [
-    "ساخت لینک دعوت",
-    "await bot.create_chat_invite_link(chat_id)"
-  ],
-  "revoke_chat_invite_link": [
-    "ابطال لینک مشخص یا تعویض لینک فعلی",
-    "await bot.revoke_chat_invite_link(chat_id, invite_link)"
-  ],
-  "export_chat_invite_link": [
-    "ابطال لینک مشخص یا تعویض لینک فعلی",
-    "await bot.export_chat_invite_link(chat_id)"
-  ],
-  "leave_chat": [
-    "خروج بازو از گفتگو",
-    "await bot.leave_chat(chat_id)"
-  ],
+  "copy_to": ["از همین پیام نسخه‌ای در مقصد داده‌شده ایجاد می‌کند. شناسهٔ int پیام تازه را می‌دهد، نه مدل کامل Message.", "new_id = await message.copy_to(chat_id)"],
+  "forward_to": ["همین پیام را به گفتگوی مجاز دیگر فوروارد می‌کند. مدل Message حاصل را می‌دهد؛ قبل از ارسال محتوا به مقصد دیگر مجوز را بررسی کنید.", "sent = await message.forward_to(chat_id)"],
+  "delete": ["همین پیام را با شناسهٔ خودش حذف می‌کند. bool نتیجه است؛ حذف اثر واقعی دارد و نیازمند مجوز است.", "await message.delete()"],
+  "pin": ["همین پیام را در گفتگوی خودش سنجاق می‌کند. نتیجه bool است و نیاز به مجوز کافی دارد؛ پیام تازه نمی‌سازد.", "await message.pin()"],
+  "unpin": ["سنجاق همین پیام را برمی‌دارد، بدون حذف پیام. نتیجه bool است؛ با برداشتن همهٔ سنجاق‌ها فرق دارد.", "await message.unpin()"],
+  "unpin_latest_chat_message": ["آخرین پیام سنجاق‌شده را در chat_id از حالت سنجاق خارج می‌کند. نتیجه bool است؛ این درخواست همان unpinChatMessage بدون شناسهٔ پیام است.", "await bot.unpin_latest_chat_message(chat_id)"],
+  "get_chat_member": ["عضو مشخص user_id را در chat_id بررسی می‌کند. مدل ChatMember حاوی وضعیت و داده‌های موجود اوست؛ مجوز شخص درخواست‌کننده را خود برنامه تعیین می‌کند.", "await bot.get_chat_member(chat_id, user_id)"],
+  "get_chat": ["اطلاعات جاری گفتگوی دارای chat_id مانند عنوان و نوع را می‌خواند. نتیجه ChatFullInfo است؛ فیلدهای اختیاری ممکن است در پاسخ نباشند.", "await bot.get_chat(chat_id)"],
+  "get_chat_administrators": ["فهرست مدیران فعلی گفتگوی دارای chat_id را می‌خواند. نتیجه list[ChatMember] است؛ اجرای عمل مدیریتی را تأیید یا انجام نمی‌دهد.", "await bot.get_chat_administrators(chat_id)"],
+  "send_text": ["متن را به chat_id می‌فرستد و نتیجه را به مدل Message تبدیل می‌کند. می‌توانید روی پیام برگشتی متد edit_text را صدا بزنید؛ این کمک‌تابع همان sendMessage است، نه API جداگانه.", "sent = await bot.send_text(chat_id, \"سلام\")"],
+  "send_message": ["این متد نام‌دار پایتون، درخواست sendMessage را برای chat_id و text می‌فرستد. دیکشنری خام نتیجه برمی‌گردد؛ برای مدل قابل ویرایش از send_text استفاده کنید.", "raw = await bot.send_message(chat_id, \"سلام\")"],
+  "call": ["راه عمومی فراخوانی نام رسمی API بله است؛ نام متد و پارامترهای JSON را صریح می‌دهید. مقدار خام result برمی‌گردد و مدل یا بررسی اختصاصی پارامترها و آپلود multipart را اعمال نمی‌کند.", "raw = await bot.call(\"sendMessage\", chat_id=chat_id, text=\"سلام\")"],
+  "set_chat_title": ["عنوان گفتگوی مشخص را با title جایگزین می‌کند. متد پایتون مقدار خام result می‌دهد؛ تنظیمات واقعی فقط با اختیار تغییر داده شوند.", "await bot.set_chat_title(chat_id, title)"],
+  "set_chat_description": ["توضیحات گفتگوی دارای chat_id را به description تغییر می‌دهد، نه عنوان آن را. متد نام‌دار نتیجهٔ خام بله را برمی‌گرداند.", "await bot.set_chat_description(chat_id, description)"],
+  "delete_chat_photo": ["عکس فعلی گفتگوی مشخص را حذف می‌کند. خروجی متد result خام بله است؛ این عمل تغییردهنده نیاز به اختیار کافی دارد.", "await bot.delete_chat_photo(chat_id)"],
+  "unpin_all_chat_messages": ["همهٔ سنجاق‌های chat_id را برمی‌دارد، بدون حذف پیام‌ها. نتیجه bool است و با برداشتن تنها یک سنجاق فرق دارد.", "await bot.unpin_all_chat_messages(chat_id)"],
+  "ban_chat_member": ["کاربر user_id را در chat_id مسدود می‌کند. نتیجه bool است؛ پیش از تغییر نقش یا دسترسی عضو، مجوز و هویت هدف را بررسی کنید.", "await bot.ban_chat_member(chat_id, user_id)"],
+  "unban_chat_member": ["ممنوعیت عضو مشخص در گفتگو را برمی‌دارد؛ only_if_banned پیش‌فرض True است. خروجی bool است و ورود خودکار کاربر را تضمین نمی‌کند.", "await bot.unban_chat_member(chat_id, user_id)"],
+  "promote_chat_member": ["اختیارات مدیریتی مشخص برای user_id در chat_id را تنظیم می‌کند. گزینه‌های مجوز را صریح بدهید؛ خروجی bool است و مجوز خود درخواست‌کننده باید بررسی شود.", "await bot.promote_chat_member(chat_id, user_id, can_delete_messages=True)"],
+  "create_chat_invite_link": ["برای chat_id لینک دعوت تازه می‌سازد. نتیجهٔ خام بله را تحویل می‌دهد؛ لینک برای دسترسی دیگران است، پس مقصد و مجوز را بررسی کنید.", "await bot.create_chat_invite_link(chat_id)"],
+  "revoke_chat_invite_link": ["لینک invite_link مشخص متعلق به chat_id را باطل و جایگزین می‌کند. نتیجهٔ خام بله است؛ صرفاً خواندن لینک نیست.", "await bot.revoke_chat_invite_link(chat_id, invite_link)"],
+  "export_chat_invite_link": ["لینک دعوت اصلی همان گفتگو را تعویض می‌کند و نتیجهٔ خام بله می‌دهد. این درخواست لینک قبلی را تغییر می‌دهد، بنابراین برای مشاهدهٔ صرف استفاده نکنید.", "await bot.export_chat_invite_link(chat_id)"],
+  "leave_chat": ["بازو را از chat_id خارج می‌کند. خروجی bool است؛ این دستور خواندنی نیست و می‌تواند دسترسی بازو به گروه را قطع کند.", "await bot.leave_chat(chat_id)"],
   "callback": [
     "ساخت دکمه، با ثبت هندلر جداگانه",
     "bt.InlineButton.callback(\"راهنما\", \"help\")"
@@ -393,10 +192,7 @@ window.batoonCommandHelp = {
     "دکمهٔ غیرفعال",
     "bt.InlineButton.disabled(\"ظرفیت تکمیل است\")"
   ],
-  "InlineKeyboard": [
-    "ساخت کیبورد اینلاین",
-    "keyboard = bt.InlineKeyboard(row)"
-  ],
+  "InlineKeyboard": ["کیبورد اینلاین برای دکمه‌های زیر پیام می‌سازد؛ row یا from_buttons را برای چیدن ردیف‌ها به کار ببرید. مدل InlineKeyboard فقط دادهٔ محلی است و با ارسال یا ویرایش پیام نمایش داده می‌شود.", "keyboard = bt.InlineKeyboard().row(button1, button2)"],
   "paginate": [
     "نمایش یک صفحه از دکمه‌های اینلاین",
     "bt.InlineKeyboard.paginate(items, namespace=\"catalog-page\", page=2)"
@@ -409,10 +205,7 @@ window.batoonCommandHelp = {
     "ساخت دکمه با دادهٔ گروهی؛ هندلر گروه جداگانه ثبت می‌شود",
     "bt.InlineButton.callback_group(\"کالا\", \"catalog-item\", 17)"
   ],
-  "callback_value": [
-    "ساخت دکمهٔ گروهی و خواندن مقدار آن",
-    "batoon.keyboard.callback_value(data, namespace=\"catalog-item\")"
-  ],
+  "callback_value": ["مقدار را از دادهٔ کامل گروه callback با namespace مشخص جدا می‌کند. رشته یا None می‌دهد؛ اصالت و مجوز دکمه را برنامه باید جدا بررسی کند.", "from batoon.keyboard import callback_value\nvalue = callback_value(callback.data, namespace=\"items\")"],
   "choose": [
     "رسیدگی به گروه دکمه‌ها",
     "choose(callback, value)"
@@ -425,178 +218,52 @@ window.batoonCommandHelp = {
     "پاسخ به انتخاب کاربر",
     "await callback.answer(\"راهنما\")"
   ],
-  "edit_text": [
-    "ویرایش متن پیام مجاز و قابل ویرایش",
-    "await message.edit_text(\"متن تازه\")"
-  ],
-  "edit_reply_markup": [
-    "حذف کیبورد اینلاینِ همان پیام",
-    "await message.edit_reply_markup(None)"
-  ],
-  "send_contact": [
-    "ارسال کارت مخاطب",
-    "await bot.send_contact(chat_id, phone_number, \"نام مخاطب\")"
-  ],
-  "send_location": [
-    "ارسال نقطهٔ ثابت روی نقشه",
-    "await bot.send_location(chat_id, latitude, longitude)"
-  ],
-  "send_photo": [
-    "آپلود عکس، ویدیو یا سند از روی سیستم",
-    "await bot.send_photo(chat_id, Path(\"cover.jpg\"))"
-  ],
-  "send_media_group": [
-    "ارسال گروهی عکس و ویدیو",
-    "await bot.send_media_group(chat_id, [bt.AlbumPhoto(file_id), bt.AlbumVideo(video_id)])"
-  ],
-  "answer_photo": [
-    "ارسال رسانه یا کارت به مقصد همان پیام؛ محدودیت هر نوع در جدول مرجع",
-    "await message.answer_photo(file_id)"
-  ],
-  "reply_photo": [
-    "ارسال رسانه یا کارت به مقصد همان پیام؛ محدودیت هر نوع در جدول مرجع",
-    "await message.reply_photo(file_id)"
-  ],
-  "reply_media_group": [
-    "ارسال رسانه یا کارت به مقصد همان پیام؛ محدودیت هر نوع در جدول مرجع",
-    "await message.reply_media_group(items)"
-  ],
-  "answer_sticker": [
-    "ارسال رسانه یا کارت به مقصد همان پیام؛ محدودیت هر نوع در جدول مرجع",
-    "await message.answer_sticker(sticker_id)"
-  ],
-  "send_audio": [
-    "ارسال فایل صوتی، پیام صوتی یا انیمیشن",
-    "await bot.send_audio(chat_id, audio)"
-  ],
-  "send_voice": [
-    "ارسال فایل صوتی، پیام صوتی یا انیمیشن",
-    "await bot.send_voice(chat_id, voice)"
-  ],
-  "send_animation": [
-    "ارسال فایل صوتی، پیام صوتی یا انیمیشن",
-    "await bot.send_animation(chat_id, animation)"
-  ],
-  "send_sticker": [
-    "ارسال استیکر",
-    "await bot.send_sticker(chat_id, sticker)"
-  ],
-  "choose_photo": [
-    "انتخاب نسخهٔ بزرگ‌تر عکس یا نسخهٔ متناسب با ابعاد",
-    "message.choose_photo(max_width=320, max_height=240)"
-  ],
-  "edit_caption": [
-    "ویرایش کپشن رسانهٔ ارسال‌شده",
-    "await message.edit_caption(\"منقضی شد\", reply_markup=None)"
-  ],
-  "download_file": [
-    "ذخیرهٔ فایل با شناسه‌اش",
-    "await bot.download_file(file_id, \"downloads/file.pdf\")"
-  ],
-  "get_file": [
-    "بررسی حجم پیش از دانلود",
-    "info = await bot.get_file(file_id)"
-  ],
+  "edit_text": ["متن یک پیام موجود و قابل‌ویرایش را عوض می‌کند. میان‌بر message.edit_text از شناسه‌های همان مدل استفاده می‌کند و dict یا bool برمی‌گرداند؛ ارسال پیام تازه نیست.", "await message.edit_text(\"متن تازه\")"],
+  "edit_reply_markup": ["فقط کیبورد اینلاین پیام موجود را عوض می‌کند؛ با None آن را حذف کنید. میان‌بر message.edit_reply_markup نتیجهٔ dict یا bool می‌دهد و متن پیام را دست نمی‌زند.", "await message.edit_reply_markup(None)"],
+  "send_contact": ["کارت مخاطب از phone_number و first_name می‌سازد و به گفتگو می‌فرستد. مدل Message می‌دهد؛ مالکیت شماره را اثبات نمی‌کند، فقط با اجازه از دادهٔ شخصی استفاده کنید.", "await bot.send_contact(chat_id, phone_number, \"نام مخاطب\")"],
+  "send_location": ["نقطهٔ ثابت را با latitude و longitude به گفتگو می‌فرستد. مدل Message می‌دهد؛ موقعیت جاری کاربر را نمی‌خواند و ارسال دادهٔ خصوصی نیاز به رضایت دارد.", "await bot.send_location(chat_id, latitude, longitude)"],
+  "send_photo": ["عکس را به chat_id ارسال می‌کند؛ Path برای فایل محلی و رشته برای شناسه یا URL مجاز است. مدل Message می‌دهد و می‌توانید کپشن مجاز هم تعیین کنید.", "await bot.send_photo(chat_id, Path(\"cover.jpg\"))"],
+  "send_media_group": ["آلبومی از مدل‌های AlbumPhoto و AlbumVideo در همان مقصد می‌فرستد. فهرست Message نتیجه است؛ این رابط آلبوم صوتی یا سند نمی‌سازد.", "await bot.send_media_group(chat_id, [bt.AlbumPhoto(file_id), bt.AlbumVideo(video_id)])"],
+  "answer_photo": ["عکس را بدون ارجاع پاسخ پیش‌فرض به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.answer_photo(photo_id)"],
+  "reply_photo": ["عکس را در پاسخ به همین پیام به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.reply_photo(photo_id)"],
+  "reply_media_group": ["آلبوم عکس و ویدیو را در پاسخ به پیام ورودی در همان مقصد می‌فرستد. فهرست Message نتیجه است؛ برای ارسال دادهٔ شخصی یا رسانه اختیار و مقصد را بررسی کنید.", "sent = await message.reply_media_group(items)"],
+  "answer_sticker": ["استیکر را بدون ارجاع پاسخ پیش‌فرض به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.answer_sticker(sticker_id)"],
+  "send_audio": ["فایل صوتی را مانند آهنگ یا فایل صوتی معمولی به گفتگو ارسال می‌کند، نه پیام صوتی. Path یا رشتهٔ شناسه/URL مجاز و کپشن اختیاری می‌پذیرد و Message می‌دهد.", "await bot.send_audio(chat_id, audio)"],
+  "send_voice": ["پیام صوتی را به گفتگو می‌فرستد؛ voice فایل محلی یا شناسه/URL مجاز رسانه است. خروجی Message است؛ با sendAudio که فایل صوتی معمولی می‌فرستد فرق دارد.", "await bot.send_voice(chat_id, voice)"],
+  "send_animation": ["انیمیشن را به گفتگو می‌فرستد؛ animation فایل محلی یا شناسه/URL مجاز رسانه است. متد نام‌دار Message می‌دهد و در این رابط آرگومان caption ندارد.", "await bot.send_animation(chat_id, animation)"],
+  "send_sticker": ["استیکر را به chat_id می‌فرستد؛ Path یا رشتهٔ شناسه/URL مجاز رسانه بدهید. مدل Message پیام استیکر نتیجه است، نه بستهٔ استیکر.", "await bot.send_sticker(chat_id, sticker)"],
+  "choose_photo": ["از اندازه‌های عکس دریافتی، بزرگ‌ترین مساحت را در حدود max_width و max_height و max_size انتخاب می‌کند. PhotoSize یا None برمی‌گردد؛ فایل دانلود نمی‌شود و اندازهٔ اعلامی جای سقف دانلود واقعی نیست.", "photo = message.choose_photo(max_width=800, max_size=1048576)"],
+  "edit_caption": ["کپشن رسانهٔ موجود را تغییر می‌دهد؛ در صورت نیاز reply_markup را هم تعیین کنید. متد message.edit_caption نتیجهٔ dict یا bool می‌دهد؛ فایل رسانه را تغییر نمی‌دهد.", "await message.edit_caption(\"منقضی شد\", reply_markup=None)"],
+  "download_file": ["فایل دارای file_id را در destination محلی دریافت می‌کند. Path فایل نهایی را می‌دهد؛ با max_size می‌توانید سقف حجم بگذارید و موفقیت فقط به دریافت معتبر بستگی دارد.", "path = await bot.download_file(file_id, \"download.bin\", max_size=1048576)"],
+  "get_file": ["فرادادهٔ فایل دارای file_id را می‌خواند و مدل File از جمله اندازه یا مسیر قابل‌دسترسی را می‌دهد. خود فایل را دانلود نمی‌کند؛ برای دریافت از download_file استفاده کنید.", "info = await bot.get_file(file_id)"],
   "download_media": [
     "ذخیرهٔ تنها رسانهٔ قابل دانلودِ پیام",
     "await message.download_media(path, max_size=2_000_000)"
   ],
-  "download_photo": [
-    "ذخیرهٔ رسانهٔ یک نوع مشخص",
-    "await message.download_photo(path)"
-  ],
-  "get_updates": [
-    "دریافت یک دسته رویداد؛ نه هم‌زمان با polling همان بازو",
-    "updates = await bot.get_updates(limit=10)"
-  ],
-  "forward_message": [
-    "فوروارد پیام موجود به گفتگوی مجاز",
-    "await bot.forward_message(chat_id, from_chat_id, message_id)"
-  ],
-  "copy_message": [
-    "کپی پیام موجود؛ شناسهٔ پیام تازه را برمی‌گرداند",
-    "new_id = await bot.copy_message(chat_id, from_chat_id, message_id)"
-  ],
-  "delete_message": [
-    "حذف پیام مشخص با مجوز کافی",
-    "await bot.delete_message(chat_id, message_id)"
-  ],
-  "pin_chat_message": [
-    "سنجاق پیام مشخص در گفتگو",
-    "await bot.pin_chat_message(chat_id, message_id)"
-  ],
-  "unpin_chat_message": [
-    "برداشتن سنجاق یک پیام مشخص",
-    "await bot.unpin_chat_message(chat_id, message_id)"
-  ],
-  "ask_review": [
-    "درخواست نمایش فرم ثبت نظر؛ نه ثبت خود نظر",
-    "await bot.ask_review(user_id, delay_seconds=10)"
-  ],
-  "send_video": [
-    "ارسال ویدیو با فایل محلی یا شناسهٔ معتبر",
-    "await bot.send_video(chat_id, video_id)"
-  ],
-  "send_document": [
-    "ارسال سند با فایل محلی یا شناسهٔ معتبر",
-    "await bot.send_document(chat_id, file_id)"
-  ],
-  "upload_sticker_file": [
-    "آپلود فایل محلی برای بستهٔ استیکر؛ خروجی خام",
-    "await bot.upload_sticker_file(user_id, Path(\"sticker.webp\"))"
-  ],
-  "create_new_sticker_set": [
-    "ساخت بسته با فهرست InputSticker معتبر و مقادیر تأییدشده",
-    "await bot.create_new_sticker_set(user_id, name, title, stickers)"
-  ],
-  "add_sticker_to_set": [
-    "افزودن InputSticker معتبر به بسته",
-    "await bot.add_sticker_to_set(user_id, name, sticker)"
-  ],
-  "send_invoice": [
-    "ارسال صورتحساب با داده‌های پرداخت تأییدشده",
-    "await bot.send_invoice(chat_id, title=title, description=description, payload=payload, provider_token=provider_token, prices=prices)"
-  ],
-  "create_invoice_link": [
-    "ساخت لینک صورتحساب با داده‌های تأییدشده",
-    "await bot.create_invoice_link(title=title, description=description, payload=payload, provider_token=provider_token, prices=prices)"
-  ],
-  "answer_pre_checkout_query": [
-    "اعلام تصمیم صریح برنامه؛ رد پرداخت به عنوان نمونه",
-    "await bot.answer_pre_checkout_query(query_id, ok=False, error_message=\"سفارش موجود نیست\")"
-  ],
-  "inquire_transaction": [
-    "استعلام خواندنی تراکنش",
-    "transaction = await bot.inquire_transaction(transaction_id)"
-  ],
-  "aclose": [
-    "بستن کلاینت HTTP متعلق به Bot",
-    "await bot.aclose()"
-  ],
-  "peek": [
-    "خواندن وضعیت موجود بدون ایجاد فایل یا جدول",
-    "previous = await state.peek()"
-  ],
-  "current_stage": [
-    "خواندن نام مرحلهٔ ذخیره‌شده یا None",
-    "stage = await state.current_stage()"
-  ],
-  "is_any_stage": [
-    "مقایسهٔ مرحله با چند نام",
-    "if await state.is_any_stage(\"waiting\", \"ready\"): ..."
-  ],
-  "data_values": [
-    "خواندن چند کلید سطح اول در یک نوبت",
-    "values = await state.data_values(\"count\", \"topic\")"
-  ],
-  "has_data_key": [
-    "بررسی وجود کلید حتی اگر مقدار آن None باشد",
-    "found = await state.has_data_key(\"count\")"
-  ],
-  "start_if_missing": [
-    "شروع اتمی گفتگو فقط اگر رکورد وجود نداشته باشد",
-    "created = await state.start_if_missing(\"waiting\")"
-  ],
+  "download_photo": ["بزرگ‌ترین نسخهٔ عکس موجود در حدود ابعاد اختیاری را به destination دریافت می‌کند. نتیجه Path فایل است؛ max_size سقف دانلود است، نه انتخاب اندازهٔ کوچک‌تر بر اساس حجم.", "path = await message.download_photo(\"photo.jpg\", max_width=800, max_size=1048576)"],
+  "get_updates": ["دسته‌ای از رویدادهای آماده را دریافت می‌کند، با limit تعداد و با offset موقعیت دریافت را تعیین کنید. متد پایتون فهرست Update می‌دهد اما هندلر اجرا نمی‌کند؛ با polling همان بازو هم‌زمان استفاده نکنید.", "updates = await bot.get_updates(limit=10)"],
+  "forward_message": ["پیام موجود را از from_chat_id با message_id به chat_id مقصد فوروارد می‌کند. متد نام‌دار مدل Message پیام ارسال‌شده را می‌دهد؛ اجازهٔ جابه‌جایی پیام را جداگانه بررسی کنید.", "await bot.forward_message(chat_id, from_chat_id, message_id)"],
+  "copy_message": ["از پیام دارای message_id در گفتگوی مبدأ، نسخه‌ای در گفتگوی مقصد می‌سازد. خروجی int شناسهٔ پیام تازه است، نه مدل کامل Message.", "new_id = await bot.copy_message(chat_id, from_chat_id, message_id)"],
+  "delete_message": ["پیام مشخص در chat_id را با message_id حذف می‌کند. خروجی bool است؛ این درخواست اثر واقعی دارد و فقط با مجوز کافی استفاده شود.", "await bot.delete_message(chat_id, message_id)"],
+  "pin_chat_message": ["پیام دارای message_id را در chat_id سنجاق می‌کند. خروجی bool است؛ شناسه و اختیار تغییر گفتگو را پیش از درخواست بررسی کنید.", "await bot.pin_chat_message(chat_id, message_id)"],
+  "unpin_chat_message": ["سنجاق پیام مشخص در chat_id را برمی‌دارد، بدون حذف خود پیام. نتیجه bool است؛ برای آخرین سنجاق، میان‌بر جداگانهٔ unpin_latest_chat_message وجود دارد.", "await bot.unpin_chat_message(chat_id, message_id)"],
+  "ask_review": ["از بله می‌خواهد فرم نظر را برای user_id با delay_seconds نمایش دهد. خروجی bool فقط پذیرش درخواست است؛ متن، امتیاز یا ثبت نظر را برنمی‌گرداند.", "await bot.ask_review(user_id, delay_seconds=10)"],
+  "send_video": ["ویدیو را به chat_id ارسال می‌کند؛ فایل محلی Path یا شناسه/URL مجاز رسانه را بدهید. نتیجه مدل Message ویدیوی ارسال‌شده است.", "await bot.send_video(chat_id, video_id)"],
+  "send_document": ["سند را به chat_id می‌فرستد؛ Path فایل محلی یا file_id معتبر بدهید. نتیجه Message است؛ URL سند محدودیت قالب سرویس دارد و هر URL پذیرفته نیست.", "await bot.send_document(chat_id, file_id)"],
+  "upload_sticker_file": ["فایل محلی Path را برای user_id جهت ساخت بستهٔ استیکر آپلود می‌کند. مقدار خام result می‌دهد؛ به‌خودی‌خود بسته نمی‌سازد یا استیکر ارسال نمی‌کند.", "await bot.upload_sticker_file(user_id, Path(\"sticker.webp\"))"],
+  "create_new_sticker_set": ["بستهٔ تازه با نام داخلی name، عنوان title و فهرست InputSticker معتبر برای user_id می‌سازد. نتیجه bool است؛ پاسخ خام آپلود را جای InputSticker قرار ندهید.", "await bot.create_new_sticker_set(user_id, name, title, stickers)"],
+  "add_sticker_to_set": ["یک InputSticker معتبر را به بستهٔ دارای name برای user_id اضافه می‌کند. نتیجه bool است؛ بستهٔ تازه نمی‌سازد.", "await bot.add_sticker_to_set(user_id, name, sticker)"],
+  "send_invoice": ["صورتحسابی با عنوان، توضیح، payload، provider_token و قیمت‌های معتبر به chat_id می‌فرستد. نتیجه Message است؛ ارسال صورتحساب پرداخت یا تحویل سفارش را تأیید نمی‌کند.", "await bot.send_invoice(chat_id, title=title, description=description, payload=payload, provider_token=provider_token, prices=prices)"],
+  "create_invoice_link": ["با عنوان، توضیح، payload، provider_token و قیمت‌های معتبر شناسهٔ صورتحساب قابل پرداخت می‌سازد. خروجی str است؛ خود پرداخت را انجام نمی‌دهد.", "await bot.create_invoice_link(title=title, description=description, payload=payload, provider_token=provider_token, prices=prices)"],
+  "answer_pre_checkout_query": ["تصمیم صریح برنامه را برای pre_checkout_query_id با ok و در صورت رد error_message اعلام می‌کند. خروجی bool پذیرش درخواست است؛ تأیید هویت یا پرداخت واقعی جداست.", "await bot.answer_pre_checkout_query(query_id, ok=False, error_message=\"سفارش موجود نیست\")"],
+  "inquire_transaction": ["وضعیت تراکنش مشخص transaction_id را فقط می‌خواند. مدل Transaction نتیجه است؛ خودش پرداخت جدید یا تحویل سفارش ایجاد نمی‌کند.", "transaction = await bot.inquire_transaction(transaction_id)"],
+  "aclose": ["کلاینت HTTP متعلق به خود Bot را می‌بندد تا منابع آزاد شوند. خروجی None است؛ کلاینتی که خودتان تزریق کرده‌اید متعلق به شماست.", "await bot.aclose()"],
+  "peek": ["وضعیت موجود را بدون آماده‌سازی پایگاه SQLite بررسی می‌کند. ConversationState یا None می‌دهد؛ ذخیره‌ساز سفارشی باید از قابلیت بازرسی پشتیبانی کند.", "previous = await state.peek()"],
+  "current_stage": ["نام دقیق مرحلهٔ ذخیره‌شده را می‌خواند. str یا None می‌دهد و هیچ مرحلهٔ تازه‌ای ایجاد نمی‌کند.", "stage = await state.current_stage()"],
+  "is_any_stage": ["بررسی می‌کند مرحلهٔ فعلی یکی از نام‌های داده‌شده باشد. نتیجه bool است؛ برای نوشتن مشروط از انتقال اتمی استفاده کنید.", "ok = await state.is_any_stage(\"waiting\", \"review\")"],
+  "data_values": ["کلیدهای انتخاب‌شدهٔ دادهٔ گفتگو را در یک خواندن می‌گیرد. دیکشنری کلیدهای موجود می‌دهد؛ کلید ناموجود را اضافه نمی‌کند.", "fields = await state.data_values(\"topic\", \"priority\")"],
+  "has_data_key": ["وجود یک کلید را حتی با مقدار None یا صفر بررسی می‌کند. bool نتیجه است؛ مقدار را تغییر نمی‌دهد.", "exists = await state.has_data_key(\"priority\")"],
+  "start_if_missing": ["فقط وقتی رکورد وضعیت وجود ندارد، مرحلهٔ تازه آغاز می‌کند. bool نتیجه است؛ اگر کاربر در جریان قبلی باشد، آن را بازنویسی نمی‌کند.", "started = await state.start_if_missing(\"waiting\")"],
   "describe_routes": [
     "مشاهدهٔ ساختار مسیرها بدون اجرای آنها",
     "manifest = router.describe_routes()"
@@ -609,46 +276,19 @@ window.batoonCommandHelp = {
     "اعتبارسنجی محلی شکل آپدیت؛ نه احراز منشأ",
     "update = app.parse_update(payload)"
   ],
-  "ProjectStores.sqlite": [
-    "ساخت ذخیره‌سازهای صریح پروژه",
-    "stores = bt.ProjectStores.sqlite(\"support.db\", project_key=\"support\")"
-  ],
-  "MemoryStateStore": [
-    "ساخت حافظهٔ موقت وضعیت",
-    "store = bt.MemoryStateStore()"
-  ],
-  "SQLiteStateStore": [
-    "ساخت ذخیره‌ساز پایدار با کلید پروژه",
-    "store = bt.SQLiteStateStore(\"state.db\", project_key=\"support\")"
-  ],
-  "SQLiteOffsetStore": [
-    "ذخیرهٔ موقعیت دریافت polling",
-    "store = bt.SQLiteOffsetStore(\"updates.db\")"
-  ],
-  "InlineRow": [
-    "ساخت ردیف دکمهٔ اینلاین",
-    "row = bt.InlineRow(button1, button2)"
-  ],
-  "ReplyKeyboardMarkup": [
-    "ساخت کیبورد پاسخ",
-    "keyboard = bt.ReplyKeyboardMarkup().row(\"راهنما\")"
-  ],
-  "KeyboardButton": [
-    "ساخت دکمهٔ پاسخ متنی",
-    "button = bt.KeyboardButton(\"راهنما\")"
-  ],
-  "ReplyKeyboardRemove": [
-    "بازگرداندن صفحه‌کلید عادی",
-    "await message.reply(\"بسته شد\", reply_markup=bt.ReplyKeyboardRemove())"
-  ],
+  "ProjectStores.sqlite": ["ذخیره‌سازهای وضعیت، موقعیت دریافت و رسید را با یک مسیر و کلید پروژه آماده می‌کند. ProjectStores می‌دهد؛ polling یا webhook را خودکار فعال نمی‌کند.", "stores = bt.ProjectStores.sqlite(\"support.db\", project_key=\"support\")"],
+  "MemoryStateStore": ["ذخیره‌ساز وضعیت گفتگو و کاربر را در حافظهٔ همین فرایند می‌سازد. مدل MemoryStateStore با App قابل استفاده است؛ داده پس از توقف فرایند باقی نمی‌ماند.", "app = bt.App(bot, state_store=bt.MemoryStateStore())"],
+  "SQLiteStateStore": ["ذخیره‌ساز پایدار وضعیت محلی را با مسیر فایل و project_key مشخص می‌کند. مدل SQLiteStateStore می‌دهد؛ عملیات await خواندن و نوشتن جداست و داده رمزگذاری نمی‌شود.", "store = bt.SQLiteStateStore(\"support.db\", project_key=\"support\")"],
+  "SQLiteOffsetStore": ["ذخیره‌ساز موقعیت دریافت polling را با مسیر و کلید پروژهٔ مشخص می‌سازد. SQLiteOffsetStore نتیجه است؛ صرف ساخت آن صف بله را نمی‌خواند یا polling را شروع نمی‌کند.", "offsets = bt.SQLiteOffsetStore(\"support.db\", project_key=\"support\")"],
+  "InlineRow": ["یک ردیف دکمهٔ اینلاین را به ترتیبی که داده‌اید می‌سازد. InlineRow فقط بخشی از مدل کیبورد است، نه پیام قابل ارسال مستقل.", "row = bt.InlineRow(button1, button2)"],
+  "ReplyKeyboardMarkup": ["کیبورد پاسخ برای فرستادن متن یا دادهٔ اختیاری کاربر می‌سازد. مدل ReplyKeyboardMarkup را همراه پیام بفرستید؛ ساخت آن چیزی از گوشی دریافت نمی‌کند.", "keyboard = bt.ReplyKeyboardMarkup().row(\"راهنما\", \"پشتیبانی\")"],
+  "KeyboardButton": ["دکمهٔ کیبورد پاسخ با متن یا درخواست اختیاری مانند مخاطب می‌سازد. مدل KeyboardButton نتیجه است؛ کاربر برای فرستادن مخاطب خودش باید اقدام و تأیید کند.", "button = bt.KeyboardButton.contact(\"ارسال مخاطب\")"],
+  "ReplyKeyboardRemove": ["درخواست حذف کیبورد پاسخ را به شکل مدل محلی می‌سازد. آن را همراه پیام جدید بدهید؛ ساخت مدل به‌تنهایی کیبورد دستگاه را تغییر نمی‌دهد.", "await message.answer(\"پایان\", reply_markup=bt.ReplyKeyboardRemove())"],
   "copy": [
     "ساخت نسخهٔ مستقل کیبورد",
     "other = keyboard.copy()"
   ],
-  "InlineButton.to_dict": [
-    "تبدیل یک دکمهٔ اینلاین به دادهٔ قابل ارسال، بدون درخواست شبکه",
-    "button = bt.InlineButton.callback(\"راهنما\", \"help\")\ndata = button.to_dict()"
-  ],
+  "InlineButton.to_dict": ["دادهٔ همین دکمه را به دیکشنری مستقل مناسب JSON تبدیل می‌کند. نتیجه dict است؛ هنوز پیام، کیبورد یا مسیر callback ارسال و ثبت نمی‌شود.", "payload = button.to_dict()"],
   "to_dict": [
     "تبدیل کیبورد به دیکشنری مستقل",
     "data = keyboard.to_dict()"
@@ -657,274 +297,73 @@ window.batoonCommandHelp = {
     "خواندن فهرست محلی قابلیت‌های تعریف گردش‌کار",
     "info = bt.WorkflowSpec.capabilities()"
   ],
-  "ActionSpec": [
-    "تعریف پاسخ متنی پیشنهادی بدون ارسال",
-    "action = bt.ActionSpec.reply_text(\"سلام\")"
-  ],
-  "FilterSpec": [
-    "ساخت تعریف محلی شرط متن",
-    "condition = bt.FilterSpec.text_exact(\"سلام\")"
-  ],
-  "getUpdates": [
-    "دریافت یک دسته رویداد؛ نه هم‌زمان با polling همان بازو",
-    "updates = await bot.get_updates(limit=10)"
-  ],
-  "setWebhook": [
-    "ثبت نشانی HTTPS پس از آماده‌سازی سرویس وب",
-    "await bot.set_webhook(\"https://example.com/bale\")"
-  ],
-  "deleteWebhook": [
-    "غیرفعال کردن صریح وب‌هوک",
-    "await bot.delete_webhook()"
-  ],
-  "getWebhookInfo": [
-    "بررسی وضعیت وب‌هوک",
-    "(await bot.get_webhook_info()).is_active"
-  ],
-  "sendMessage": [
-    "ارسال متن و گرفتن دیکشنری خام",
-    "await bot.send_message(chat_id, \"سلام\")"
-  ],
-  "forwardMessage": [
-    "فوروارد پیام موجود به گفتگوی مجاز",
-    "await bot.forward_message(chat_id, from_chat_id, message_id)"
-  ],
-  "copyMessage": [
-    "کپی پیام موجود؛ شناسهٔ پیام تازه را برمی‌گرداند",
-    "new_id = await bot.copy_message(chat_id, from_chat_id, message_id)"
-  ],
-  "editMessageText": [
-    "ویرایش متن پیام مجاز و قابل ویرایش",
-    "await message.edit_text(\"متن تازه\")"
-  ],
-  "editMessageCaption": [
-    "ویرایش کپشن رسانهٔ ارسال‌شده",
-    "await message.edit_caption(\"منقضی شد\", reply_markup=None)"
-  ],
-  "editMessageReplyMarkup": [
-    "حذف کیبورد اینلاینِ همان پیام",
-    "await message.edit_reply_markup(None)"
-  ],
-  "deleteMessage": [
-    "حذف پیام مشخص با مجوز کافی",
-    "await bot.delete_message(chat_id, message_id)"
-  ],
-  "answerCallbackQuery": [
-    "پاسخ به کلیک کاربر",
-    "await callback.answer(\"راهنما\")"
-  ],
-  "sendChatAction": [
-    "نمایش وضعیت موقت تایپ در گفتگو",
-    "await bot.send_chat_action(chat_id, \"typing\")"
-  ],
-  "askReview": [
-    "درخواست نمایش فرم ثبت نظر؛ نه ثبت خود نظر",
-    "await bot.ask_review(user_id, delay_seconds=10)"
-  ],
-  "sendPhoto": [
-    "آپلود عکس، ویدیو یا سند از روی سیستم",
-    "await bot.send_photo(chat_id, Path(\"cover.jpg\"))"
-  ],
-  "sendVideo": [
-    "ارسال ویدیو با فایل محلی یا شناسهٔ معتبر",
-    "await bot.send_video(chat_id, video_id)"
-  ],
-  "sendDocument": [
-    "ارسال سند با فایل محلی یا شناسهٔ معتبر",
-    "await bot.send_document(chat_id, file_id)"
-  ],
-  "sendAudio": [
-    "ارسال فایل صوتی، پیام صوتی یا انیمیشن",
-    "await bot.send_audio(chat_id, audio)"
-  ],
-  "sendVoice": [
-    "ارسال فایل صوتی، پیام صوتی یا انیمیشن",
-    "await bot.send_voice(chat_id, voice)"
-  ],
-  "sendAnimation": [
-    "ارسال فایل صوتی، پیام صوتی یا انیمیشن",
-    "await bot.send_animation(chat_id, animation)"
-  ],
-  "sendMediaGroup": [
-    "ارسال گروهی عکس و ویدیو",
-    "await bot.send_media_group(chat_id, [bt.AlbumPhoto(file_id), bt.AlbumVideo(video_id)])"
-  ],
-  "sendLocation": [
-    "ارسال نقطهٔ ثابت روی نقشه",
-    "await bot.send_location(chat_id, latitude, longitude)"
-  ],
-  "sendContact": [
-    "ارسال کارت مخاطب",
-    "await bot.send_contact(chat_id, phone_number, \"نام مخاطب\")"
-  ],
-  "getFile": [
-    "بررسی حجم پیش از دانلود",
-    "info = await bot.get_file(file_id)"
-  ],
-  "getChat": [
-    "گرفتن عنوان و نوع گفتگو",
-    "await bot.get_chat(chat_id)"
-  ],
-  "getChatAdministrators": [
-    "گرفتن فهرست مدیران گفتگو",
-    "await bot.get_chat_administrators(chat_id)"
-  ],
-  "getChatMembersCount": [
-    "عنوان جاری یا تعداد اعضای کل گفتگو",
-    "await message.get_chat_members_count()"
-  ],
-  "getChatMember": [
-    "بررسی نقش و مجوز یک عضو",
-    "await bot.get_chat_member(chat_id, user_id)"
-  ],
-  "pinChatMessage": [
-    "سنجاق پیام مشخص در گفتگو",
-    "await bot.pin_chat_message(chat_id, message_id)"
-  ],
-  "unpinChatMessage": [
-    "برداشتن سنجاق یک پیام مشخص",
-    "await bot.unpin_chat_message(chat_id, message_id)"
-  ],
-  "unpinAllChatMessages": [
-    "برداشتن همهٔ پین‌ها بدون حذف پیام",
-    "await bot.unpin_all_chat_messages(chat_id)"
-  ],
-  "setChatTitle": [
-    "تغییر عنوان یا توضیحات",
-    "await bot.set_chat_title(chat_id, title)"
-  ],
-  "setChatDescription": [
-    "تغییر عنوان یا توضیحات",
-    "await bot.set_chat_description(chat_id, description)"
-  ],
-  "deleteChatPhoto": [
-    "حذف عکس گفتگو",
-    "await bot.delete_chat_photo(chat_id)"
-  ],
-  "createChatInviteLink": [
-    "ساخت لینک دعوت",
-    "await bot.create_chat_invite_link(chat_id)"
-  ],
-  "revokeChatInviteLink": [
-    "ابطال لینک مشخص یا تعویض لینک فعلی",
-    "await bot.revoke_chat_invite_link(chat_id, invite_link)"
-  ],
-  "exportChatInviteLink": [
-    "ابطال لینک مشخص یا تعویض لینک فعلی",
-    "await bot.export_chat_invite_link(chat_id)"
-  ],
-  "banChatMember": [
-    "مسدود کردن عضو یا رفع مسدودیت",
-    "await bot.ban_chat_member(chat_id, user_id)"
-  ],
-  "unbanChatMember": [
-    "مسدود کردن عضو یا رفع مسدودیت",
-    "await bot.unban_chat_member(chat_id, user_id)"
-  ],
-  "promoteChatMember": [
-    "تعیین صریح مجوز مدیر",
-    "await bot.promote_chat_member(chat_id, user_id, can_delete_messages=True)"
-  ],
-  "leaveChat": [
-    "خروج بازو از گفتگو",
-    "await bot.leave_chat(chat_id)"
-  ],
-  "getMe": [
-    "خواندن هویت بازو از بله؛ نتیجهٔ خام",
-    "profile = await bot.get_me()"
-  ],
-  "createForumTopic": [
-    "ساخت تاپیک در گفتگوی خصوصی",
-    "await bot.create_forum_topic(chat_id, \"پشتیبانی\")"
-  ],
-  "editForumTopic": [
-    "تغییر نام تاپیک موجود",
-    "await bot.edit_forum_topic(chat_id, thread_id, \"پشتیبانی · حل شد\")"
-  ],
-  "deleteForumTopic": [
-    "حذف تاپیک در گفتگوی خصوصی",
-    "await bot.delete_forum_topic(chat_id, thread_id)"
-  ],
-  "setMyCommands": [
-    "جایگزینی و خواندن منوی فرمان‌ها",
-    "await bot.set_my_commands([{\"command\": \"stats\", \"description\": \"تعداد اعضا\"}])"
-  ],
-  "getMyCommands": [
-    "جایگزینی و خواندن منوی فرمان‌ها",
-    "await bot.get_my_commands()"
-  ],
-  "deleteMyCommands": [
-    "پاک کردن پیشنهادهای منوی فرمان",
-    "await bot.delete_my_commands()"
-  ],
-  "setMySettings": [
-    "اجازهٔ عضویت در گروه و فعال‌کردن تاپیک خصوصی",
-    "await bot.set_my_settings(can_join_groups=True, has_topics_enabled=True)"
-  ],
-  "setMyName": [
-    "تنظیم و خواندن نام نمایشی بازو",
-    "await bot.set_my_name(\"آمار گروه\")"
-  ],
-  "getMyName": [
-    "تنظیم و خواندن نام نمایشی بازو",
-    "await bot.get_my_name()"
-  ],
-  "setMyDescription": [
-    "تنظیم و خواندن متن معرفی بازو",
-    "await bot.set_my_description(\"سلام!\")"
-  ],
-  "getMyDescription": [
-    "تنظیم و خواندن متن معرفی بازو",
-    "await bot.get_my_description()"
-  ],
-  "setMyShortDescription": [
-    "تنظیم و خواندن معرفی کوتاه پروفایل",
-    "await bot.set_my_short_description(\"نمایش آمار گروه\")"
-  ],
-  "getMyShortDescription": [
-    "تنظیم و خواندن معرفی کوتاه پروفایل",
-    "await bot.get_my_short_description()"
-  ],
-  "setMyProfilePhoto": [
-    "تنظیم عکس پروفایل از روی فایل",
-    "await bot.set_my_profile_photo(Path(\"logo.jpg\"))"
-  ],
-  "removeMyProfilePhoto": [
-    "پاک کردن عکس پروفایل بازو",
-    "await bot.remove_my_profile_photo()"
-  ],
-  "sendSticker": [
-    "ارسال استیکر",
-    "await bot.send_sticker(chat_id, sticker)"
-  ],
-  "uploadStickerFile": [
-    "آپلود فایل محلی برای بستهٔ استیکر؛ خروجی خام",
-    "await bot.upload_sticker_file(user_id, Path(\"sticker.webp\"))"
-  ],
-  "createNewStickerSet": [
-    "ساخت بسته با فهرست InputSticker معتبر و مقادیر تأییدشده",
-    "await bot.create_new_sticker_set(user_id, name, title, stickers)"
-  ],
-  "addStickerToSet": [
-    "افزودن InputSticker معتبر به بسته",
-    "await bot.add_sticker_to_set(user_id, name, sticker)"
-  ],
-  "sendInvoice": [
-    "ارسال صورتحساب با داده‌های پرداخت تأییدشده",
-    "await bot.send_invoice(chat_id, title=title, description=description, payload=payload, provider_token=provider_token, prices=prices)"
-  ],
-  "createInvoiceLink": [
-    "ساخت لینک صورتحساب با داده‌های تأییدشده",
-    "await bot.create_invoice_link(title=title, description=description, payload=payload, provider_token=provider_token, prices=prices)"
-  ],
-  "answerPreCheckoutQuery": [
-    "اعلام تصمیم صریح برنامه؛ رد پرداخت به عنوان نمونه",
-    "await bot.answer_pre_checkout_query(query_id, ok=False, error_message=\"سفارش موجود نیست\")"
-  ],
-  "inquireTransaction": [
-    "استعلام خواندنی تراکنش",
-    "transaction = await bot.inquire_transaction(transaction_id)"
-  ],
+  "ActionSpec": ["پاسخ پیشنهادی را به قالب دادهٔ محلی تبدیل می‌کند تا بتوانید قبل از ارسال آن را مرور کنید. مدل ActionSpec می‌دهد و خودش هیچ پیامی نمی‌فرستد.", "action = bt.ActionSpec.reply_text(\"سلام\")"],
+  "FilterSpec": ["تعریف قابل‌ذخیرهٔ شرط محدود مثل تطبیق متن را می‌سازد. مدل FilterSpec می‌دهد؛ ساختن آن هیچ هندلر یا کد دلخواه را اجرا نمی‌کند.", "condition = bt.FilterSpec.text_exact(\"سلام\")"],
+  "getUpdates": ["نام رسمی getUpdates در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: دسته‌ای از رویدادهای آماده را دریافت می‌کند، با limit تعداد و با offset موقعیت دریافت را تعیین کنید. متد پایتون فهرست Update می‌دهد اما هندلر اجرا نمی‌کند؛ با polling همان بازو هم‌زمان استفاده نکنید.", "raw = await bot.call(\"getUpdates\", limit=10)"],
+  "setWebhook": ["نام رسمی setWebhook در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: نشانی HTTPS میزبان آمادهٔ دریافت رویداد را در بله ثبت می‌کند. خروجی bool پذیرش درخواست است؛ آمادگی سرور یا اصالت درخواست ورودی را تأیید نمی‌کند.", "raw = await bot.call(\"setWebhook\", url=\"https://example.com/bale\")"],
+  "deleteWebhook": ["نام رسمی deleteWebhook در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: ثبت وب‌هوک همان بازو را حذف می‌کند تا ارسال رویداد به آن نشانی متوقف شود. پارامتر لازم ندارد و bool می‌دهد؛ خودش polling را شروع نمی‌کند.", "raw = await bot.call(\"deleteWebhook\")"],
+  "getWebhookInfo": ["نام رسمی getWebhookInfo در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: اطلاعات تنظیم فعلی وب‌هوک را می‌خواند، بدون تغییر دادن آن. مدل WebhookInfo می‌دهد؛ وضعیت فعال بودن، تضمین رسیدن هر رویداد نیست.", "raw = await bot.call(\"getWebhookInfo\")"],
+  "sendMessage": ["نام رسمی sendMessage در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: متن را به گفتگوی مشخص می‌فرستد؛ chat_id مقصد و text متن پیام است. bot.send_message دیکشنری خام نتیجه می‌دهد؛ برای مدل Message از bot.send_text استفاده کنید.", "raw = await bot.call(\"sendMessage\", chat_id=chat_id, text=\"سلام\")"],
+  "forwardMessage": ["نام رسمی forwardMessage در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: پیام موجود را از from_chat_id با message_id به chat_id مقصد فوروارد می‌کند. متد نام‌دار مدل Message پیام ارسال‌شده را می‌دهد؛ اجازهٔ جابه‌جایی پیام را جداگانه بررسی کنید.", "raw = await bot.call(\"forwardMessage\", chat_id=chat_id, from_chat_id=from_chat_id, message_id=message_id)"],
+  "copyMessage": ["نام رسمی درخواست کپی پیام است؛ chat_id مقصد و from_chat_id و message_id مبدأ را مشخص می‌کنند. نمونهٔ خام دیکشنری نتیجه با message_id می‌دهد؛ bot.copy_message فقط شناسهٔ صحیح پیام تازه را استخراج می‌کند.", "raw = await bot.call(\"copyMessage\", chat_id=chat_id, from_chat_id=from_chat_id, message_id=message_id)"],
+  "editMessageText": ["نام رسمی editMessageText در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: متن یک پیام موجود و قابل‌ویرایش را عوض می‌کند. میان‌بر message.edit_text از شناسه‌های همان مدل استفاده می‌کند و dict یا bool برمی‌گرداند؛ ارسال پیام تازه نیست.", "raw = await bot.call(\"editMessageText\", chat_id=chat_id, message_id=message_id, text=\"متن تازه\")"],
+  "editMessageCaption": ["نام رسمی editMessageCaption در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: کپشن رسانهٔ موجود را تغییر می‌دهد؛ در صورت نیاز reply_markup را هم تعیین کنید. متد message.edit_caption نتیجهٔ dict یا bool می‌دهد؛ فایل رسانه را تغییر نمی‌دهد.", "raw = await bot.call(\"editMessageCaption\", chat_id=chat_id, message_id=message_id, caption=\"کپشن تازه\")"],
+  "editMessageReplyMarkup": ["نام رسمی editMessageReplyMarkup در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: فقط کیبورد اینلاین پیام موجود را عوض می‌کند؛ با None آن را حذف کنید. میان‌بر message.edit_reply_markup نتیجهٔ dict یا bool می‌دهد و متن پیام را دست نمی‌زند.", "raw = await bot.call(\"editMessageReplyMarkup\", chat_id=chat_id, message_id=message_id, reply_markup={\"inline_keyboard\": []})"],
+  "deleteMessage": ["نام رسمی deleteMessage در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: پیام مشخص در chat_id را با message_id حذف می‌کند. خروجی bool است؛ این درخواست اثر واقعی دارد و فقط با مجوز کافی استفاده شود.", "raw = await bot.call(\"deleteMessage\", chat_id=chat_id, message_id=message_id)"],
+  "answerCallbackQuery": ["نام رسمی answerCallbackQuery در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: به کلیک callback فعلی پاسخ می‌دهد، با متن اختیاری و show_alert برای درخواست نمایش هشدار. خروجی bool پذیرش درخواست است، نه نمایش قطعی در دستگاه کاربر.", "raw = await bot.call(\"answerCallbackQuery\", callback_query_id=callback.id, text=\"راهنما\")"],
+  "sendChatAction": ["نام رسمی sendChatAction در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: وضعیت موقت مثل typing را برای chat_id می‌فرستد، نه متن یا پیام جدید. خروجی bool است و این عمل خودکار در پس‌زمینه تکرار نمی‌شود.", "raw = await bot.call(\"sendChatAction\", chat_id=chat_id, action=\"typing\")"],
+  "askReview": ["نام رسمی askReview در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: از بله می‌خواهد فرم نظر را برای user_id با delay_seconds نمایش دهد. خروجی bool فقط پذیرش درخواست است؛ متن، امتیاز یا ثبت نظر را برنمی‌گرداند.", "raw = await bot.call(\"askReview\", user_id=user_id, delay_seconds=10)"],
+  "sendPhoto": ["نام رسمی sendPhoto در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: عکس را به chat_id ارسال می‌کند؛ Path برای فایل محلی و رشته برای شناسه یا URL مجاز است. مدل Message می‌دهد و می‌توانید کپشن مجاز هم تعیین کنید.", "raw = await bot.call(\"sendPhoto\", chat_id=chat_id, photo=photo_id)"],
+  "sendVideo": ["نام رسمی sendVideo در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: ویدیو را به chat_id ارسال می‌کند؛ فایل محلی Path یا شناسه/URL مجاز رسانه را بدهید. نتیجه مدل Message ویدیوی ارسال‌شده است.", "raw = await bot.call(\"sendVideo\", chat_id=chat_id, video=video_id)"],
+  "sendDocument": ["نام رسمی sendDocument در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: سند را به chat_id می‌فرستد؛ Path فایل محلی یا file_id معتبر بدهید. نتیجه Message است؛ URL سند محدودیت قالب سرویس دارد و هر URL پذیرفته نیست.", "raw = await bot.call(\"sendDocument\", chat_id=chat_id, document=file_id)"],
+  "sendAudio": ["نام رسمی sendAudio در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: فایل صوتی را مانند آهنگ یا فایل صوتی معمولی به گفتگو ارسال می‌کند، نه پیام صوتی. Path یا رشتهٔ شناسه/URL مجاز و کپشن اختیاری می‌پذیرد و Message می‌دهد.", "raw = await bot.call(\"sendAudio\", chat_id=chat_id, audio=audio_id)"],
+  "sendVoice": ["نام رسمی sendVoice در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: پیام صوتی را به گفتگو می‌فرستد؛ voice فایل محلی یا شناسه/URL مجاز رسانه است. خروجی Message است؛ با sendAudio که فایل صوتی معمولی می‌فرستد فرق دارد.", "raw = await bot.call(\"sendVoice\", chat_id=chat_id, voice=voice_id)"],
+  "sendAnimation": ["نام رسمی sendAnimation در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: انیمیشن را به گفتگو می‌فرستد؛ animation فایل محلی یا شناسه/URL مجاز رسانه است. متد نام‌دار Message می‌دهد و در این رابط آرگومان caption ندارد.", "raw = await bot.call(\"sendAnimation\", chat_id=chat_id, animation=animation_id)"],
+  "sendMediaGroup": ["نام رسمی sendMediaGroup در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: آلبومی از مدل‌های AlbumPhoto و AlbumVideo در همان مقصد می‌فرستد. فهرست Message نتیجه است؛ این رابط آلبوم صوتی یا سند نمی‌سازد.", "raw = await bot.call(\"sendMediaGroup\", chat_id=chat_id, media=media_json)"],
+  "sendLocation": ["نام رسمی sendLocation در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: نقطهٔ ثابت را با latitude و longitude به گفتگو می‌فرستد. مدل Message می‌دهد؛ موقعیت جاری کاربر را نمی‌خواند و ارسال دادهٔ خصوصی نیاز به رضایت دارد.", "raw = await bot.call(\"sendLocation\", chat_id=chat_id, latitude=latitude, longitude=longitude)"],
+  "sendContact": ["نام رسمی sendContact در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: کارت مخاطب از phone_number و first_name می‌سازد و به گفتگو می‌فرستد. مدل Message می‌دهد؛ مالکیت شماره را اثبات نمی‌کند، فقط با اجازه از دادهٔ شخصی استفاده کنید.", "raw = await bot.call(\"sendContact\", chat_id=chat_id, phone_number=phone_number, first_name=\"نام مخاطب\")"],
+  "getFile": ["نام رسمی getFile در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: فرادادهٔ فایل دارای file_id را می‌خواند و مدل File از جمله اندازه یا مسیر قابل‌دسترسی را می‌دهد. خود فایل را دانلود نمی‌کند؛ برای دریافت از download_file استفاده کنید.", "raw = await bot.call(\"getFile\", file_id=file_id)"],
+  "getChat": ["نام رسمی getChat در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: اطلاعات جاری گفتگوی دارای chat_id مانند عنوان و نوع را می‌خواند. نتیجه ChatFullInfo است؛ فیلدهای اختیاری ممکن است در پاسخ نباشند.", "raw = await bot.call(\"getChat\", chat_id=chat_id)"],
+  "getChatAdministrators": ["نام رسمی getChatAdministrators در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: فهرست مدیران فعلی گفتگوی دارای chat_id را می‌خواند. نتیجه list[ChatMember] است؛ اجرای عمل مدیریتی را تأیید یا انجام نمی‌دهد.", "raw = await bot.call(\"getChatAdministrators\", chat_id=chat_id)"],
+  "getChatMembersCount": ["نام رسمی getChatMembersCount در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: تعداد اعضای chat_id را از بله می‌خواند. عدد صحیح int می‌دهد، نه فهرست اعضا یا اطلاعات هر فرد.", "raw = await bot.call(\"getChatMembersCount\", chat_id=chat_id)"],
+  "getChatMember": ["نام رسمی getChatMember در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: عضو مشخص user_id را در chat_id بررسی می‌کند. مدل ChatMember حاوی وضعیت و داده‌های موجود اوست؛ مجوز شخص درخواست‌کننده را خود برنامه تعیین می‌کند.", "raw = await bot.call(\"getChatMember\", chat_id=chat_id, user_id=user_id)"],
+  "pinChatMessage": ["نام رسمی pinChatMessage در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: پیام دارای message_id را در chat_id سنجاق می‌کند. خروجی bool است؛ شناسه و اختیار تغییر گفتگو را پیش از درخواست بررسی کنید.", "raw = await bot.call(\"pinChatMessage\", chat_id=chat_id, message_id=message_id)"],
+  "unpinChatMessage": ["نام رسمی unpinChatMessage در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: سنجاق پیام مشخص در chat_id را برمی‌دارد، بدون حذف خود پیام. نتیجه bool است؛ برای آخرین سنجاق، میان‌بر جداگانهٔ unpin_latest_chat_message وجود دارد.", "raw = await bot.call(\"unpinChatMessage\", chat_id=chat_id, message_id=message_id)"],
+  "unpinAllChatMessages": ["نام رسمی unpinAllChatMessages در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: همهٔ سنجاق‌های chat_id را برمی‌دارد، بدون حذف پیام‌ها. نتیجه bool است و با برداشتن تنها یک سنجاق فرق دارد.", "raw = await bot.call(\"unpinAllChatMessages\", chat_id=chat_id)"],
+  "setChatTitle": ["نام رسمی setChatTitle در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: عنوان گفتگوی مشخص را با title جایگزین می‌کند. متد پایتون مقدار خام result می‌دهد؛ تنظیمات واقعی فقط با اختیار تغییر داده شوند.", "raw = await bot.call(\"setChatTitle\", chat_id=chat_id, title=title)"],
+  "setChatDescription": ["نام رسمی setChatDescription در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: توضیحات گفتگوی دارای chat_id را به description تغییر می‌دهد، نه عنوان آن را. متد نام‌دار نتیجهٔ خام بله را برمی‌گرداند.", "raw = await bot.call(\"setChatDescription\", chat_id=chat_id, description=description)"],
+  "deleteChatPhoto": ["نام رسمی deleteChatPhoto در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: عکس فعلی گفتگوی مشخص را حذف می‌کند. خروجی متد result خام بله است؛ این عمل تغییردهنده نیاز به اختیار کافی دارد.", "raw = await bot.call(\"deleteChatPhoto\", chat_id=chat_id)"],
+  "createChatInviteLink": ["نام رسمی createChatInviteLink در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: برای chat_id لینک دعوت تازه می‌سازد. نتیجهٔ خام بله را تحویل می‌دهد؛ لینک برای دسترسی دیگران است، پس مقصد و مجوز را بررسی کنید.", "raw = await bot.call(\"createChatInviteLink\", chat_id=chat_id)"],
+  "revokeChatInviteLink": ["نام رسمی revokeChatInviteLink در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: لینک invite_link مشخص متعلق به chat_id را باطل و جایگزین می‌کند. نتیجهٔ خام بله است؛ صرفاً خواندن لینک نیست.", "raw = await bot.call(\"revokeChatInviteLink\", chat_id=chat_id, invite_link=invite_link)"],
+  "exportChatInviteLink": ["نام رسمی exportChatInviteLink در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: لینک دعوت اصلی همان گفتگو را تعویض می‌کند و نتیجهٔ خام بله می‌دهد. این درخواست لینک قبلی را تغییر می‌دهد، بنابراین برای مشاهدهٔ صرف استفاده نکنید.", "raw = await bot.call(\"exportChatInviteLink\", chat_id=chat_id)"],
+  "banChatMember": ["نام رسمی banChatMember در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: کاربر user_id را در chat_id مسدود می‌کند. نتیجه bool است؛ پیش از تغییر نقش یا دسترسی عضو، مجوز و هویت هدف را بررسی کنید.", "raw = await bot.call(\"banChatMember\", chat_id=chat_id, user_id=user_id)"],
+  "unbanChatMember": ["نام رسمی unbanChatMember در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: ممنوعیت عضو مشخص در گفتگو را برمی‌دارد؛ only_if_banned پیش‌فرض True است. خروجی bool است و ورود خودکار کاربر را تضمین نمی‌کند.", "raw = await bot.call(\"unbanChatMember\", chat_id=chat_id, user_id=user_id, only_if_banned=True)"],
+  "promoteChatMember": ["نام رسمی promoteChatMember در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: اختیارات مدیریتی مشخص برای user_id در chat_id را تنظیم می‌کند. گزینه‌های مجوز را صریح بدهید؛ خروجی bool است و مجوز خود درخواست‌کننده باید بررسی شود.", "raw = await bot.call(\"promoteChatMember\", chat_id=chat_id, user_id=user_id, can_delete_messages=True)"],
+  "leaveChat": ["نام رسمی leaveChat در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: بازو را از chat_id خارج می‌کند. خروجی bool است؛ این دستور خواندنی نیست و می‌تواند دسترسی بازو به گروه را قطع کند.", "raw = await bot.call(\"leaveChat\", chat_id=chat_id)"],
+  "getMe": ["نام رسمی getMe در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: هویت همین بازو را از بله می‌خواند، بدون پارامتر. bot.get_me دیکشنری خام نتیجه می‌دهد؛ برای مدل User از bot.get_me_user استفاده کنید.", "raw = await bot.call(\"getMe\")"],
+  "createForumTopic": ["نام رسمی createForumTopic در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: تاپیک تازه با name در گفتگوی خصوصی پشتیبانی‌شدهٔ chat_id می‌سازد. نتیجه مدل ForumTopic با شناسهٔ تاپیک است؛ مجوز و قابلیت گفتگو لازم است.", "raw = await bot.call(\"createForumTopic\", chat_id=chat_id, name=\"پشتیبانی\")"],
+  "editForumTopic": ["نام رسمی editForumTopic در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: نام تاپیک موجود را با chat_id و message_thread_id و name عوض می‌کند. نتیجه bool است؛ شناسهٔ تاپیک با شناسهٔ پیام متفاوت است.", "raw = await bot.call(\"editForumTopic\", chat_id=chat_id, message_thread_id=thread_id, name=\"حل شد\")"],
+  "deleteForumTopic": ["نام رسمی deleteForumTopic در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: تاپیک مشخص در گفتگوی خصوصی را با chat_id و message_thread_id حذف می‌کند. خروجی bool است؛ حذف اثر واقعی دارد و صرفاً مخفی کردن نیست.", "raw = await bot.call(\"deleteForumTopic\", chat_id=chat_id, message_thread_id=thread_id)"],
+  "setMyCommands": ["نام رسمی setMyCommands در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: فهرست کامل پیشنهادهای فرمان بازو را با نام command و description جایگزین می‌کند. نتیجه bool است؛ ثبت هندلرهای محلی Router را تغییر نمی‌دهد.", "raw = await bot.call(\"setMyCommands\", commands=[{\"command\":\"help\", \"description\":\"راهنما\"}])"],
+  "getMyCommands": ["نام رسمی getMyCommands در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: پیشنهادهای فرمان ثبت‌شده در بله را می‌خواند. نتیجه list[BotCommand] است، نه مسیرهای محلی Router یا مجوز کاربران.", "raw = await bot.call(\"getMyCommands\")"],
+  "deleteMyCommands": ["نام رسمی deleteMyCommands در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: منوی پیشنهاد فرمان همین بازو را در بله پاک می‌کند. خروجی bool است؛ توابع و فرمان‌های ثبت‌شدهٔ محلی حذف نمی‌شوند.", "raw = await bot.call(\"deleteMyCommands\")"],
+  "setMySettings": ["نام رسمی setMySettings در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: گزینه‌های تنظیمی مانند امکان عضویت در گروه یا تاپیک خصوصی را صریح تعیین می‌کند. خروجی bool است؛ این درخواست تنظیمات بازو را تغییر می‌دهد.", "raw = await bot.call(\"setMySettings\", can_join_groups=True)"],
+  "setMyName": ["نام رسمی setMyName در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: نام نمایشی بازو را با رشتهٔ name تغییر می‌دهد. نتیجه bool است؛ نام کاربری یا توکن بازو را تعیین نمی‌کند.", "raw = await bot.call(\"setMyName\", name=\"آمار گروه\")"],
+  "getMyName": ["نام رسمی getMyName در بله است؛ مقدار خام نتیجه دیکشنری دارای کلید name است. متد نام‌دار پایتون فقط رشتهٔ همان فیلد را استخراج می‌کند؛ خواندن تنظیمات چیزی تغییر نمی‌دهد.", "raw = await bot.call(\"getMyName\")"],
+  "setMyDescription": ["نام رسمی setMyDescription در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: متن معرفی کامل بازو را به description تغییر می‌دهد. نتیجه bool است؛ این متن با معرفی کوتاه پروفایل تفاوت دارد.", "raw = await bot.call(\"setMyDescription\", description=\"راهنمای بازو\")"],
+  "getMyDescription": ["نام رسمی getMyDescription در بله است؛ مقدار خام نتیجه دیکشنری دارای کلید description است. متد نام‌دار پایتون فقط رشتهٔ همان فیلد را استخراج می‌کند؛ خواندن تنظیمات چیزی تغییر نمی‌دهد.", "raw = await bot.call(\"getMyDescription\")"],
+  "setMyShortDescription": ["نام رسمی setMyShortDescription در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: معرفی کوتاه پروفایل را با short_description جایگزین می‌کند. خروجی bool است؛ برای توضیح کامل از setMyDescription استفاده کنید.", "raw = await bot.call(\"setMyShortDescription\", short_description=\"راهنما\")"],
+  "getMyShortDescription": ["نام رسمی getMyShortDescription در بله است؛ مقدار خام نتیجه دیکشنری دارای کلید short_description است. متد نام‌دار پایتون فقط رشتهٔ همان فیلد را استخراج می‌کند؛ خواندن تنظیمات چیزی تغییر نمی‌دهد.", "raw = await bot.call(\"getMyShortDescription\")"],
+  "setMyProfilePhoto": ["نام رسمی setMyProfilePhoto در بله است؛ برای آپلود فایل از wrapper نام‌دار استفاده کنید، چون bot.call آپلود multipart ندارد. عکس پروفایل بازو را از فایل محلی Path آپلود و تنظیم می‌کند. نتیجه bool است؛ این درخواست فایل و تغییر واقعی پروفایل دارد.", "await bot.set_my_profile_photo(Path(\"logo.jpg\"))"],
+  "removeMyProfilePhoto": ["نام رسمی removeMyProfilePhoto در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: عکس پروفایل همین بازو را حذف می‌کند و پارامتر لازم ندارد. نتیجه bool است؛ عکس گفتگوی دیگر حذف نمی‌شود.", "raw = await bot.call(\"removeMyProfilePhoto\")"],
+  "sendSticker": ["نام رسمی sendSticker در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: استیکر را به chat_id می‌فرستد؛ Path یا رشتهٔ شناسه/URL مجاز رسانه بدهید. مدل Message پیام استیکر نتیجه است، نه بستهٔ استیکر.", "raw = await bot.call(\"sendSticker\", chat_id=chat_id, sticker=sticker_id)"],
+  "uploadStickerFile": ["نام رسمی uploadStickerFile در بله است؛ برای آپلود فایل از wrapper نام‌دار استفاده کنید، چون bot.call آپلود multipart ندارد. فایل محلی Path را برای user_id جهت ساخت بستهٔ استیکر آپلود می‌کند. مقدار خام result می‌دهد؛ به‌خودی‌خود بسته نمی‌سازد یا استیکر ارسال نمی‌کند.", "await bot.upload_sticker_file(user_id, Path(\"sticker.webp\"))"],
+  "createNewStickerSet": ["نام رسمی createNewStickerSet در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: بستهٔ تازه با نام داخلی name، عنوان title و فهرست InputSticker معتبر برای user_id می‌سازد. نتیجه bool است؛ پاسخ خام آپلود را جای InputSticker قرار ندهید.", "raw = await bot.call(\"createNewStickerSet\", user_id=user_id, name=name, title=title, stickers=stickers_json)"],
+  "addStickerToSet": ["نام رسمی addStickerToSet در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: یک InputSticker معتبر را به بستهٔ دارای name برای user_id اضافه می‌کند. نتیجه bool است؛ بستهٔ تازه نمی‌سازد.", "raw = await bot.call(\"addStickerToSet\", user_id=user_id, name=name, sticker=sticker_json)"],
+  "sendInvoice": ["نام رسمی sendInvoice در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: صورتحسابی با عنوان، توضیح، payload، provider_token و قیمت‌های معتبر به chat_id می‌فرستد. نتیجه Message است؛ ارسال صورتحساب پرداخت یا تحویل سفارش را تأیید نمی‌کند.", "raw = await bot.call(\"sendInvoice\", chat_id=chat_id, **invoice_json)"],
+  "createInvoiceLink": ["نام رسمی createInvoiceLink در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: با عنوان، توضیح، payload، provider_token و قیمت‌های معتبر شناسهٔ صورتحساب قابل پرداخت می‌سازد. خروجی str است؛ خود پرداخت را انجام نمی‌دهد.", "raw = await bot.call(\"createInvoiceLink\", **invoice_json)"],
+  "answerPreCheckoutQuery": ["نام رسمی answerPreCheckoutQuery در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: تصمیم صریح برنامه را برای pre_checkout_query_id با ok و در صورت رد error_message اعلام می‌کند. خروجی bool پذیرش درخواست است؛ تأیید هویت یا پرداخت واقعی جداست.", "raw = await bot.call(\"answerPreCheckoutQuery\", pre_checkout_query_id=query_id, ok=False, error_message=\"سفارش موجود نیست\")"],
+  "inquireTransaction": ["نام رسمی inquireTransaction در بله است؛ نمونهٔ خام زیر result را بدون مدل اختصاصی می‌دهد. در رابط نام‌دار پایتون: وضعیت تراکنش مشخص transaction_id را فقط می‌خواند. مدل Transaction نتیجه است؛ خودش پرداخت جدید یا تحویل سفارش ایجاد نمی‌کند.", "raw = await bot.call(\"inquireTransaction\", transaction_id=transaction_id)"],
   "router.callback": [
     "ثبت هندلر دقیق کلیک",
     "@router.callback(\"help\")\nasync def help_click(callback):\n    await callback.answer(\"راهنما\")"
@@ -941,64 +380,292 @@ window.batoonCommandHelp = {
     "ساخت ذخیره‌سازهای صریح پروژه",
     "stores = bt.ProjectStores.sqlite(\"support.db\", project_key=\"support\")"
   ],
-  "answer_video": [
-    "ارسال رسانه یا کارت به مقصد همان پیام؛ محدودیت هر نوع در جدول مرجع",
-    "await message.answer_video(video_id)"
-  ],
-  "reply_video": [
-    "ارسال رسانه یا کارت به مقصد همان پیام؛ محدودیت هر نوع در جدول مرجع",
-    "await message.reply_video(video_id)"
-  ],
-  "answer_document": [
-    "ارسال رسانه یا کارت به مقصد همان پیام؛ محدودیت هر نوع در جدول مرجع",
-    "await message.answer_document(file_id)"
-  ],
-  "reply_document": [
-    "ارسال رسانه یا کارت به مقصد همان پیام؛ محدودیت هر نوع در جدول مرجع",
-    "await message.reply_document(file_id)"
-  ],
-  "answer_audio": [
-    "ارسال رسانه یا کارت به مقصد همان پیام؛ محدودیت هر نوع در جدول مرجع",
-    "await message.answer_audio(audio_id)"
-  ],
-  "reply_audio": [
-    "ارسال رسانه یا کارت به مقصد همان پیام؛ محدودیت هر نوع در جدول مرجع",
-    "await message.reply_audio(audio_id)"
-  ],
-  "answer_voice": [
-    "ارسال رسانه یا کارت به مقصد همان پیام؛ محدودیت هر نوع در جدول مرجع",
-    "await message.answer_voice(voice_id)"
-  ],
-  "reply_voice": [
-    "ارسال رسانه یا کارت به مقصد همان پیام؛ محدودیت هر نوع در جدول مرجع",
-    "await message.reply_voice(voice_id)"
-  ],
-  "answer_animation": [
-    "ارسال رسانه یا کارت به مقصد همان پیام؛ محدودیت هر نوع در جدول مرجع",
-    "await message.answer_animation(animation_id)"
-  ],
-  "reply_animation": [
-    "ارسال رسانه یا کارت به مقصد همان پیام؛ محدودیت هر نوع در جدول مرجع",
-    "await message.reply_animation(animation_id)"
-  ],
-  "answer_media_group": [
-    "ارسال رسانه یا کارت به مقصد همان پیام؛ محدودیت هر نوع در جدول مرجع",
-    "await message.answer_media_group(items)"
-  ],
-  "answer_contact": [
-    "ارسال رسانه یا کارت به مقصد همان پیام؛ محدودیت هر نوع در جدول مرجع",
-    "await message.answer_contact(phone_number, \"نام مخاطب\")"
-  ],
-  "reply_contact": [
-    "ارسال رسانه یا کارت به مقصد همان پیام؛ محدودیت هر نوع در جدول مرجع",
-    "await message.reply_contact(phone_number, \"نام مخاطب\")"
-  ],
-  "answer_location": [
-    "ارسال رسانه یا کارت به مقصد همان پیام؛ محدودیت هر نوع در جدول مرجع",
-    "await message.answer_location(latitude, longitude)"
-  ],
-  "reply_location": [
-    "ارسال رسانه یا کارت به مقصد همان پیام؛ محدودیت هر نوع در جدول مرجع",
-    "await message.reply_location(latitude, longitude)"
-  ]
+  "answer_video": ["ویدیو را بدون ارجاع پاسخ پیش‌فرض به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.answer_video(video_id)"],
+  "reply_video": ["ویدیو را در پاسخ به همین پیام به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.reply_video(video_id)"],
+  "answer_document": ["سند را بدون ارجاع پاسخ پیش‌فرض به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.answer_document(file_id)"],
+  "reply_document": ["سند را در پاسخ به همین پیام به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.reply_document(file_id)"],
+  "answer_audio": ["فایل صوتی را بدون ارجاع پاسخ پیش‌فرض به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.answer_audio(audio_id)"],
+  "reply_audio": ["فایل صوتی را در پاسخ به همین پیام به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.reply_audio(audio_id)"],
+  "answer_voice": ["پیام صوتی را بدون ارجاع پاسخ پیش‌فرض به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.answer_voice(voice_id)"],
+  "reply_voice": ["پیام صوتی را در پاسخ به همین پیام به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.reply_voice(voice_id)"],
+  "answer_animation": ["انیمیشن را بدون ارجاع پاسخ پیش‌فرض به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.answer_animation(animation_id)"],
+  "reply_animation": ["انیمیشن را در پاسخ به همین پیام به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.reply_animation(animation_id)"],
+  "answer_media_group": ["آلبوم عکس و ویدیو را بدون ارجاع پاسخ پیش‌فرض در همان مقصد می‌فرستد. فهرست Message نتیجه است؛ برای ارسال دادهٔ شخصی یا رسانه اختیار و مقصد را بررسی کنید.", "sent = await message.answer_media_group(items)"],
+  "answer_contact": ["کارت مخاطب را بدون ارجاع پاسخ پیش‌فرض در همان مقصد می‌فرستد. مدل Message نتیجه است؛ برای ارسال دادهٔ شخصی یا رسانه اختیار و مقصد را بررسی کنید.", "sent = await message.answer_contact(phone_number, \"نام مخاطب\")"],
+  "reply_contact": ["کارت مخاطب را در پاسخ به پیام ورودی در همان مقصد می‌فرستد. مدل Message نتیجه است؛ برای ارسال دادهٔ شخصی یا رسانه اختیار و مقصد را بررسی کنید.", "sent = await message.reply_contact(phone_number, \"نام مخاطب\")"],
+  "answer_location": ["موقعیت ثابت را بدون ارجاع پاسخ پیش‌فرض در همان مقصد می‌فرستد. مدل Message نتیجه است؛ برای ارسال دادهٔ شخصی یا رسانه اختیار و مقصد را بررسی کنید.", "sent = await message.answer_location(latitude, longitude)"],
+  "reply_location": ["موقعیت ثابت را در پاسخ به پیام ورودی در همان مقصد می‌فرستد. مدل Message نتیجه است؛ برای ارسال دادهٔ شخصی یا رسانه اختیار و مقصد را بررسی کنید.", "sent = await message.reply_location(latitude, longitude)"],
+  "bot.get_updates": ["دسته‌ای از رویدادهای آماده را دریافت می‌کند، با limit تعداد و با offset موقعیت دریافت را تعیین کنید. متد پایتون فهرست Update می‌دهد اما هندلر اجرا نمی‌کند؛ با polling همان بازو هم‌زمان استفاده نکنید.", "updates = await bot.get_updates(limit=10)"],
+  "bot.set_webhook": ["نشانی HTTPS میزبان آمادهٔ دریافت رویداد را در بله ثبت می‌کند. خروجی bool پذیرش درخواست است؛ آمادگی سرور یا اصالت درخواست ورودی را تأیید نمی‌کند.", "await bot.set_webhook(\"https://example.com/bale\")"],
+  "bot.delete_webhook": ["ثبت وب‌هوک همان بازو را حذف می‌کند تا ارسال رویداد به آن نشانی متوقف شود. پارامتر لازم ندارد و bool می‌دهد؛ خودش polling را شروع نمی‌کند.", "await bot.delete_webhook()"],
+  "bot.get_webhook_info": ["اطلاعات تنظیم فعلی وب‌هوک را می‌خواند، بدون تغییر دادن آن. مدل WebhookInfo می‌دهد؛ وضعیت فعال بودن، تضمین رسیدن هر رویداد نیست.", "(await bot.get_webhook_info()).is_active"],
+  "bot.send_message": ["این متد نام‌دار پایتون، درخواست sendMessage را برای chat_id و text می‌فرستد. دیکشنری خام نتیجه برمی‌گردد؛ برای مدل قابل ویرایش از send_text استفاده کنید.", "raw = await bot.send_message(chat_id, \"سلام\")"],
+  "bot.forward_message": ["پیام موجود را از from_chat_id با message_id به chat_id مقصد فوروارد می‌کند. متد نام‌دار مدل Message پیام ارسال‌شده را می‌دهد؛ اجازهٔ جابه‌جایی پیام را جداگانه بررسی کنید.", "await bot.forward_message(chat_id, from_chat_id, message_id)"],
+  "bot.copy_message": ["از پیام دارای message_id در گفتگوی مبدأ، نسخه‌ای در گفتگوی مقصد می‌سازد. خروجی int شناسهٔ پیام تازه است، نه مدل کامل Message.", "new_id = await bot.copy_message(chat_id, from_chat_id, message_id)"],
+  "message.edit_text": ["متن یک پیام موجود و قابل‌ویرایش را عوض می‌کند. میان‌بر message.edit_text از شناسه‌های همان مدل استفاده می‌کند و dict یا bool برمی‌گرداند؛ ارسال پیام تازه نیست.", "await message.edit_text(\"متن تازه\")"],
+  "message.edit_caption": ["کپشن رسانهٔ موجود را تغییر می‌دهد؛ در صورت نیاز reply_markup را هم تعیین کنید. متد message.edit_caption نتیجهٔ dict یا bool می‌دهد؛ فایل رسانه را تغییر نمی‌دهد.", "await message.edit_caption(\"منقضی شد\", reply_markup=None)"],
+  "message.edit_reply_markup": ["فقط کیبورد اینلاین پیام موجود را عوض می‌کند؛ با None آن را حذف کنید. میان‌بر message.edit_reply_markup نتیجهٔ dict یا bool می‌دهد و متن پیام را دست نمی‌زند.", "await message.edit_reply_markup(None)"],
+  "bot.delete_message": ["پیام مشخص در chat_id را با message_id حذف می‌کند. خروجی bool است؛ این درخواست اثر واقعی دارد و فقط با مجوز کافی استفاده شود.", "await bot.delete_message(chat_id, message_id)"],
+  "bot.send_chat_action": ["وضعیت موقت مثل typing را برای chat_id می‌فرستد، نه متن یا پیام جدید. خروجی bool است و این عمل خودکار در پس‌زمینه تکرار نمی‌شود.", "await bot.send_chat_action(chat_id, \"typing\")"],
+  "bot.ask_review": ["از بله می‌خواهد فرم نظر را برای user_id با delay_seconds نمایش دهد. خروجی bool فقط پذیرش درخواست است؛ متن، امتیاز یا ثبت نظر را برنمی‌گرداند.", "await bot.ask_review(user_id, delay_seconds=10)"],
+  "bot.send_photo": ["عکس را به chat_id ارسال می‌کند؛ Path برای فایل محلی و رشته برای شناسه یا URL مجاز است. مدل Message می‌دهد و می‌توانید کپشن مجاز هم تعیین کنید.", "await bot.send_photo(chat_id, Path(\"cover.jpg\"))"],
+  "bot.send_video": ["ویدیو را به chat_id ارسال می‌کند؛ فایل محلی Path یا شناسه/URL مجاز رسانه را بدهید. نتیجه مدل Message ویدیوی ارسال‌شده است.", "await bot.send_video(chat_id, video_id)"],
+  "bot.send_document": ["سند را به chat_id می‌فرستد؛ Path فایل محلی یا file_id معتبر بدهید. نتیجه Message است؛ URL سند محدودیت قالب سرویس دارد و هر URL پذیرفته نیست.", "await bot.send_document(chat_id, file_id)"],
+  "bot.send_audio": ["فایل صوتی را مانند آهنگ یا فایل صوتی معمولی به گفتگو ارسال می‌کند، نه پیام صوتی. Path یا رشتهٔ شناسه/URL مجاز و کپشن اختیاری می‌پذیرد و Message می‌دهد.", "await bot.send_audio(chat_id, audio)"],
+  "bot.send_voice": ["پیام صوتی را به گفتگو می‌فرستد؛ voice فایل محلی یا شناسه/URL مجاز رسانه است. خروجی Message است؛ با sendAudio که فایل صوتی معمولی می‌فرستد فرق دارد.", "await bot.send_voice(chat_id, voice)"],
+  "bot.send_animation": ["انیمیشن را به گفتگو می‌فرستد؛ animation فایل محلی یا شناسه/URL مجاز رسانه است. متد نام‌دار Message می‌دهد و در این رابط آرگومان caption ندارد.", "await bot.send_animation(chat_id, animation)"],
+  "bot.send_media_group": ["آلبومی از مدل‌های AlbumPhoto و AlbumVideo در همان مقصد می‌فرستد. فهرست Message نتیجه است؛ این رابط آلبوم صوتی یا سند نمی‌سازد.", "await bot.send_media_group(chat_id, [bt.AlbumPhoto(file_id), bt.AlbumVideo(video_id)])"],
+  "bot.send_location": ["نقطهٔ ثابت را با latitude و longitude به گفتگو می‌فرستد. مدل Message می‌دهد؛ موقعیت جاری کاربر را نمی‌خواند و ارسال دادهٔ خصوصی نیاز به رضایت دارد.", "await bot.send_location(chat_id, latitude, longitude)"],
+  "bot.send_contact": ["کارت مخاطب از phone_number و first_name می‌سازد و به گفتگو می‌فرستد. مدل Message می‌دهد؛ مالکیت شماره را اثبات نمی‌کند، فقط با اجازه از دادهٔ شخصی استفاده کنید.", "await bot.send_contact(chat_id, phone_number, \"نام مخاطب\")"],
+  "bot.get_file": ["فرادادهٔ فایل دارای file_id را می‌خواند و مدل File از جمله اندازه یا مسیر قابل‌دسترسی را می‌دهد. خود فایل را دانلود نمی‌کند؛ برای دریافت از download_file استفاده کنید.", "info = await bot.get_file(file_id)"],
+  "bot.get_chat": ["اطلاعات جاری گفتگوی دارای chat_id مانند عنوان و نوع را می‌خواند. نتیجه ChatFullInfo است؛ فیلدهای اختیاری ممکن است در پاسخ نباشند.", "await bot.get_chat(chat_id)"],
+  "bot.get_chat_administrators": ["فهرست مدیران فعلی گفتگوی دارای chat_id را می‌خواند. نتیجه list[ChatMember] است؛ اجرای عمل مدیریتی را تأیید یا انجام نمی‌دهد.", "await bot.get_chat_administrators(chat_id)"],
+  "bot.get_chat_members_count": ["تعداد اعضای chat_id را از بله می‌خواند. عدد صحیح int می‌دهد، نه فهرست اعضا یا اطلاعات هر فرد.", "count = await bot.get_chat_members_count(chat_id)"],
+  "bot.get_chat_member": ["عضو مشخص user_id را در chat_id بررسی می‌کند. مدل ChatMember حاوی وضعیت و داده‌های موجود اوست؛ مجوز شخص درخواست‌کننده را خود برنامه تعیین می‌کند.", "await bot.get_chat_member(chat_id, user_id)"],
+  "bot.pin_chat_message": ["پیام دارای message_id را در chat_id سنجاق می‌کند. خروجی bool است؛ شناسه و اختیار تغییر گفتگو را پیش از درخواست بررسی کنید.", "await bot.pin_chat_message(chat_id, message_id)"],
+  "bot.unpin_chat_message": ["سنجاق پیام مشخص در chat_id را برمی‌دارد، بدون حذف خود پیام. نتیجه bool است؛ برای آخرین سنجاق، میان‌بر جداگانهٔ unpin_latest_chat_message وجود دارد.", "await bot.unpin_chat_message(chat_id, message_id)"],
+  "bot.unpin_all_chat_messages": ["همهٔ سنجاق‌های chat_id را برمی‌دارد، بدون حذف پیام‌ها. نتیجه bool است و با برداشتن تنها یک سنجاق فرق دارد.", "await bot.unpin_all_chat_messages(chat_id)"],
+  "bot.set_chat_title": ["عنوان گفتگوی مشخص را با title جایگزین می‌کند. متد پایتون مقدار خام result می‌دهد؛ تنظیمات واقعی فقط با اختیار تغییر داده شوند.", "await bot.set_chat_title(chat_id, title)"],
+  "bot.set_chat_description": ["توضیحات گفتگوی دارای chat_id را به description تغییر می‌دهد، نه عنوان آن را. متد نام‌دار نتیجهٔ خام بله را برمی‌گرداند.", "await bot.set_chat_description(chat_id, description)"],
+  "bot.delete_chat_photo": ["عکس فعلی گفتگوی مشخص را حذف می‌کند. خروجی متد result خام بله است؛ این عمل تغییردهنده نیاز به اختیار کافی دارد.", "await bot.delete_chat_photo(chat_id)"],
+  "bot.create_chat_invite_link": ["برای chat_id لینک دعوت تازه می‌سازد. نتیجهٔ خام بله را تحویل می‌دهد؛ لینک برای دسترسی دیگران است، پس مقصد و مجوز را بررسی کنید.", "await bot.create_chat_invite_link(chat_id)"],
+  "bot.revoke_chat_invite_link": ["لینک invite_link مشخص متعلق به chat_id را باطل و جایگزین می‌کند. نتیجهٔ خام بله است؛ صرفاً خواندن لینک نیست.", "await bot.revoke_chat_invite_link(chat_id, invite_link)"],
+  "bot.export_chat_invite_link": ["لینک دعوت اصلی همان گفتگو را تعویض می‌کند و نتیجهٔ خام بله می‌دهد. این درخواست لینک قبلی را تغییر می‌دهد، بنابراین برای مشاهدهٔ صرف استفاده نکنید.", "await bot.export_chat_invite_link(chat_id)"],
+  "bot.ban_chat_member": ["کاربر user_id را در chat_id مسدود می‌کند. نتیجه bool است؛ پیش از تغییر نقش یا دسترسی عضو، مجوز و هویت هدف را بررسی کنید.", "await bot.ban_chat_member(chat_id, user_id)"],
+  "bot.unban_chat_member": ["ممنوعیت عضو مشخص در گفتگو را برمی‌دارد؛ only_if_banned پیش‌فرض True است. خروجی bool است و ورود خودکار کاربر را تضمین نمی‌کند.", "await bot.unban_chat_member(chat_id, user_id)"],
+  "bot.promote_chat_member": ["اختیارات مدیریتی مشخص برای user_id در chat_id را تنظیم می‌کند. گزینه‌های مجوز را صریح بدهید؛ خروجی bool است و مجوز خود درخواست‌کننده باید بررسی شود.", "await bot.promote_chat_member(chat_id, user_id, can_delete_messages=True)"],
+  "bot.leave_chat": ["بازو را از chat_id خارج می‌کند. خروجی bool است؛ این دستور خواندنی نیست و می‌تواند دسترسی بازو به گروه را قطع کند.", "await bot.leave_chat(chat_id)"],
+  "bot.get_me": ["درخواست getMe را بدون پارامتر می‌فرستد تا هویت بازو را دریافت کنید. دیکشنری خام نتیجه می‌دهد؛ مثلاً username را از دیکشنری بخوانید، نه از توکن.", "raw = await bot.get_me()"],
+  "bot.create_forum_topic": ["تاپیک تازه با name در گفتگوی خصوصی پشتیبانی‌شدهٔ chat_id می‌سازد. نتیجه مدل ForumTopic با شناسهٔ تاپیک است؛ مجوز و قابلیت گفتگو لازم است.", "await bot.create_forum_topic(chat_id, \"پشتیبانی\")"],
+  "bot.edit_forum_topic": ["نام تاپیک موجود را با chat_id و message_thread_id و name عوض می‌کند. نتیجه bool است؛ شناسهٔ تاپیک با شناسهٔ پیام متفاوت است.", "await bot.edit_forum_topic(chat_id, thread_id, \"پشتیبانی · حل شد\")"],
+  "bot.delete_forum_topic": ["تاپیک مشخص در گفتگوی خصوصی را با chat_id و message_thread_id حذف می‌کند. خروجی bool است؛ حذف اثر واقعی دارد و صرفاً مخفی کردن نیست.", "await bot.delete_forum_topic(chat_id, thread_id)"],
+  "bot.set_my_commands": ["فهرست کامل پیشنهادهای فرمان بازو را با نام command و description جایگزین می‌کند. نتیجه bool است؛ ثبت هندلرهای محلی Router را تغییر نمی‌دهد.", "await bot.set_my_commands([{\"command\": \"stats\", \"description\": \"تعداد اعضا\"}])"],
+  "bot.get_my_commands": ["پیشنهادهای فرمان ثبت‌شده در بله را می‌خواند. نتیجه list[BotCommand] است، نه مسیرهای محلی Router یا مجوز کاربران.", "await bot.get_my_commands()"],
+  "bot.delete_my_commands": ["منوی پیشنهاد فرمان همین بازو را در بله پاک می‌کند. خروجی bool است؛ توابع و فرمان‌های ثبت‌شدهٔ محلی حذف نمی‌شوند.", "await bot.delete_my_commands()"],
+  "bot.set_my_settings": ["گزینه‌های تنظیمی مانند امکان عضویت در گروه یا تاپیک خصوصی را صریح تعیین می‌کند. خروجی bool است؛ این درخواست تنظیمات بازو را تغییر می‌دهد.", "await bot.set_my_settings(can_join_groups=True, has_topics_enabled=True)"],
+  "bot.set_my_name": ["نام نمایشی بازو را با رشتهٔ name تغییر می‌دهد. نتیجه bool است؛ نام کاربری یا توکن بازو را تعیین نمی‌کند.", "await bot.set_my_name(\"آمار گروه\")"],
+  "bot.get_my_name": ["نام نمایشی فعلی بازو را از بله می‌خواند. نتیجه str است و برخلاف setMyName تغییری ایجاد نمی‌کند.", "await bot.get_my_name()"],
+  "bot.set_my_description": ["متن معرفی کامل بازو را به description تغییر می‌دهد. نتیجه bool است؛ این متن با معرفی کوتاه پروفایل تفاوت دارد.", "await bot.set_my_description(\"سلام!\")"],
+  "bot.get_my_description": ["متن معرفی کامل بازو را می‌خواند. نتیجه str است؛ هیچ چیزی در پروفایل تغییر نمی‌کند.", "await bot.get_my_description()"],
+  "bot.set_my_short_description": ["معرفی کوتاه پروفایل را با short_description جایگزین می‌کند. خروجی bool است؛ برای توضیح کامل از setMyDescription استفاده کنید.", "await bot.set_my_short_description(\"نمایش آمار گروه\")"],
+  "bot.get_my_short_description": ["معرفی کوتاه فعلی پروفایل را می‌خواند. خروجی str است؛ نام یا معرفی کامل بازو را تغییر نمی‌دهد.", "await bot.get_my_short_description()"],
+  "bot.set_my_profile_photo": ["عکس پروفایل بازو را از فایل محلی Path آپلود و تنظیم می‌کند. نتیجه bool است؛ این درخواست فایل و تغییر واقعی پروفایل دارد.", "await bot.set_my_profile_photo(Path(\"logo.jpg\"))"],
+  "bot.remove_my_profile_photo": ["عکس پروفایل همین بازو را حذف می‌کند و پارامتر لازم ندارد. نتیجه bool است؛ عکس گفتگوی دیگر حذف نمی‌شود.", "await bot.remove_my_profile_photo()"],
+  "bot.send_sticker": ["استیکر را به chat_id می‌فرستد؛ Path یا رشتهٔ شناسه/URL مجاز رسانه بدهید. مدل Message پیام استیکر نتیجه است، نه بستهٔ استیکر.", "await bot.send_sticker(chat_id, sticker)"],
+  "bot.upload_sticker_file": ["فایل محلی Path را برای user_id جهت ساخت بستهٔ استیکر آپلود می‌کند. مقدار خام result می‌دهد؛ به‌خودی‌خود بسته نمی‌سازد یا استیکر ارسال نمی‌کند.", "await bot.upload_sticker_file(user_id, Path(\"sticker.webp\"))"],
+  "bot.create_new_sticker_set": ["بستهٔ تازه با نام داخلی name، عنوان title و فهرست InputSticker معتبر برای user_id می‌سازد. نتیجه bool است؛ پاسخ خام آپلود را جای InputSticker قرار ندهید.", "await bot.create_new_sticker_set(user_id, name, title, stickers)"],
+  "bot.add_sticker_to_set": ["یک InputSticker معتبر را به بستهٔ دارای name برای user_id اضافه می‌کند. نتیجه bool است؛ بستهٔ تازه نمی‌سازد.", "await bot.add_sticker_to_set(user_id, name, sticker)"],
+  "bot.send_invoice": ["صورتحسابی با عنوان، توضیح، payload، provider_token و قیمت‌های معتبر به chat_id می‌فرستد. نتیجه Message است؛ ارسال صورتحساب پرداخت یا تحویل سفارش را تأیید نمی‌کند.", "await bot.send_invoice(chat_id, title=title, description=description, payload=payload, provider_token=provider_token, prices=prices)"],
+  "bot.create_invoice_link": ["با عنوان، توضیح، payload، provider_token و قیمت‌های معتبر شناسهٔ صورتحساب قابل پرداخت می‌سازد. خروجی str است؛ خود پرداخت را انجام نمی‌دهد.", "await bot.create_invoice_link(title=title, description=description, payload=payload, provider_token=provider_token, prices=prices)"],
+  "bot.answer_pre_checkout_query": ["تصمیم صریح برنامه را برای pre_checkout_query_id با ok و در صورت رد error_message اعلام می‌کند. خروجی bool پذیرش درخواست است؛ تأیید هویت یا پرداخت واقعی جداست.", "await bot.answer_pre_checkout_query(query_id, ok=False, error_message=\"سفارش موجود نیست\")"],
+  "bot.inquire_transaction": ["وضعیت تراکنش مشخص transaction_id را فقط می‌خواند. مدل Transaction نتیجه است؛ خودش پرداخت جدید یا تحویل سفارش ایجاد نمی‌کند.", "transaction = await bot.inquire_transaction(transaction_id)"],
+  "bot.send_text": ["متن را به chat_id می‌فرستد و نتیجه را به مدل Message تبدیل می‌کند. می‌توانید روی پیام برگشتی متد edit_text را صدا بزنید؛ این کمک‌تابع همان sendMessage است، نه API جداگانه.", "sent = await bot.send_text(chat_id, \"سلام\")"],
+  "bot.get_me_user": ["هویت همین بازو را با درخواست getMe می‌خواند و خروجی را به مدل User تبدیل می‌کند. می‌توانید id یا username را از ویژگی‌های مدل بخوانید؛ برخلاف get_me دیکشنری خام نیست.", "me = await bot.get_me_user()"],
+  "bot.call": ["راه عمومی فراخوانی نام رسمی API بله است؛ نام متد و پارامترهای JSON را صریح می‌دهید. مقدار خام result برمی‌گردد و مدل یا بررسی اختصاصی پارامترها و آپلود multipart را اعمال نمی‌کند.", "raw = await bot.call(\"sendMessage\", chat_id=chat_id, text=\"سلام\")"],
+  "app.command_menu": ["فهرست محلی فرمان‌های اصلیِ دارای توضیح را از Router می‌خواند. list[BotCommand] می‌دهد، فیلترها را اجرا نمی‌کند و منو را در بله منتشر نمی‌کند.", "menu = app.command_menu()"],
+  "router.command_menu": ["فهرست محلی فرمان‌های اصلیِ دارای توضیح را از همین Router می‌خواند. list[BotCommand] می‌دهد؛ هیچ درخواست بله‌ای نمی‌فرستد.", "menu = router.command_menu()"],
+  "app.publish_command_menu": ["فهرست فرمان‌های محلی دارای توضیح را عمداً در بله جایگزین می‌کند. نتیجه bool است؛ برای پاک کردن منوی خالی‌شده باید clear_if_empty=True بدهید.", "ok = await app.publish_command_menu()"],
+  "message.get_chat_members_count": ["تعداد اعضای گفتگوی همین پیام را از بله می‌پرسد؛ لازم نیست chat_id را دوباره بدهید. عدد صحیح int می‌دهد و هیچ تنظیمی را عوض نمی‌کند.", "count = await message.get_chat_members_count()"],
+  "message.get_chat_info": ["اطلاعات جاری گفتگوی همین پیام را از بله می‌گیرد. مدل ChatFullInfo می‌دهد؛ مثلاً عنوان و نوع گفتگو را می‌توان از ویژگی‌های موجود خواند.", "chat = await message.get_chat_info()"],
+  "message.get_sender_member": ["فقط مشخصات عضویت فرستنده‌ای را می‌خواند که صریحاً بازو نیست (is_bot=False) و شناسهٔ معتبر دارد. ChatMember یا None می‌دهد؛ مجوز اقدام را خود برنامه تعیین می‌کند.", "member = await message.get_sender_member()"],
+  "bot.unpin_latest_chat_message": ["آخرین پیام سنجاق‌شده را در chat_id از حالت سنجاق خارج می‌کند. نتیجه bool است؛ این درخواست همان unpinChatMessage بدون شناسهٔ پیام است.", "await bot.unpin_latest_chat_message(chat_id)"],
+  "bot.aclose": ["کلاینت HTTP متعلق به خود Bot را می‌بندد تا منابع آزاد شوند. خروجی None است؛ کلاینتی که خودتان تزریق کرده‌اید متعلق به شماست.", "await bot.aclose()"],
+  "bot.download_file": ["فایل دارای file_id را در destination محلی دریافت می‌کند. Path فایل نهایی را می‌دهد؛ با max_size می‌توانید سقف حجم بگذارید و موفقیت فقط به دریافت معتبر بستگی دارد.", "path = await bot.download_file(file_id, \"download.bin\", max_size=1048576)"],
+  "Bot.from_env": ["توکن بازو را از متغیر محیطی مانند BALE_BOT_TOKEN می‌خواند و Bot می‌سازد. شبکه را آزمایش نمی‌کند و نباید مقدار توکن را در گزارش چاپ کنید.", "bot = bt.Bot.from_env()"],
+  "app.run": ["اجرای پیوستهٔ polling و پردازش رویدادها در برنامهٔ عادی. در پایان چرخه کلاینت متعلق به Bot را می‌بندد؛ این متد برای حلقهٔ async فعال نیست.", "app.run()"],
+  "app.start": ["polling را در حلقهٔ async موجود شروع و رویدادها را به هندلرها می‌دهد. آن را await کنید؛ با دریافت دستی همان بازو هم‌زمان اجرا نکنید.", "await app.start()"],
+  "app.dispatch": ["یک رویداد داده‌شده را به مسیر ثبت‌شدهٔ App می‌فرستد؛ هندلرها و اثرهای خودشان می‌توانند اجرا شوند. خودش رویداد تازه از شبکه دریافت نمی‌کند یا اصالت وب‌هوک را تأیید نمی‌کند.", "await app.dispatch(payload)"],
+  "app.parse_update": ["ساختار بدنهٔ رویداد را بررسی و مدل Update را به Bot همین App متصل می‌کند. هندلر، شبکه یا ثبت رسید انجام نمی‌دهد و اصالت درخواست را تأیید نمی‌کند.", "update = app.parse_update(payload)"],
+  "app.state_for": ["وضعیت محلی را به جفت گفتگوی فعلی و فرستندهٔ رویداد همان Bot متصل می‌کند. BoundState می‌دهد؛ تا عملیات await نشود چیزی خوانده یا نوشته نمی‌شود و تاپیک بخشی از کلید نیست.", "state = app.state_for(message)"],
+  "SQLiteOffsetStore.inspect_checkpoint": ["موقعیت ذخیره‌شدهٔ پروژه در SQLite را بدون تغییر موقعیت یا دریافت صف بله بررسی می‌کند. گزارش محلی می‌دهد؛ وجود فایل یا مقدار، سلامت صف زنده را ثابت نمی‌کند.", "info = await store.inspect_checkpoint()"],
+  "SQLiteWebhookReceiptStore.counts": ["شمارنده‌های رسیدهای همان پروژه را محلی از SQLite می‌خواند. گزارش تعدادها می‌دهد؛ صفر یا تعداد مثبت صحت مسیر، تحویل پیام یا اثر خارجی دقیقاً یک‌بار را ثابت نمی‌کند.", "counts = await store.counts()"],
+  "SQLiteWebhookReceiptStore": ["دفتر رسیدهای webhook را برای فایل و کلید پروژهٔ مشخص آماده می‌کند. عملیات ثبت و خواندن صریح‌اند و رزرو محلی به معنی تضمین اجرای یک‌بارهٔ اثر خارجی نیست.", "store = bt.SQLiteWebhookReceiptStore(\"receipts.db\", project_key=\"support\")"],
+  "WorkflowSpec.capabilities": ["فهرست عملگرها و محدودیت‌های قالب گردش کار را محلی به شکل دیکشنری مستقل می‌دهد. هیچ رویدادی پردازش و هیچ دستوری اجرا نمی‌شود.", "info = bt.WorkflowSpec.capabilities()"],
+  "WorkflowSpec": ["قالب محلی برای تعریف و پیش‌نمایش یک گردش کار محدود با شرط‌ها و پاسخ‌های پیشنهادی است. بدون اجرای خودکار یا ارسال شبکه؛ پیش‌نمایش جای مجوز اجرای عمل نیست.", "info = bt.WorkflowSpec.capabilities()"],
+  "update.kind": ["ردهٔ ساختاری رویداد دریافت‌شده را محلی نشان می‌دهد؛ مانند message یا callback_query. unknown و invalid هم ممکن‌اند؛ اصالت یا مجوز رویداد را تأیید نمی‌کند.", "kind = update.kind"],
+  "app.describe_routes": ["تصویر محلی مسیرهای ثبت‌شده و نام فرمان‌ها را به شکل RouteManifest می‌دهد. فیلتر یا هندلر اجرا نمی‌کند و به شبکه وصل نمی‌شود.", "manifest = app.describe_routes()"],
+  "app.route_summary": ["شمارنده‌ها و پرچم‌های مسیرهای محلی App را بدون نام فرمان یا بدنهٔ آپدیت می‌دهد. RouteSummary نتیجه است؛ موفقیت اجرای مسیر را تأیید نمی‌کند.", "summary = app.route_summary()"],
+  "app.include_conflicts": ["قبل از افزودن Router، تداخل ساختاری مسیرهای ثبت‌شده را گزارش می‌کند. tuple گزارش‌ها می‌دهد؛ هم‌پوشانی شرایط فیلتر را حدس نمی‌زند و ثبت‌ها را تغییر نمی‌دهد.", "conflicts = app.include_conflicts(support_router)"],
+  "app.include_router": ["مسیرهای ثبت‌شدهٔ Router دیگر را به App اضافه می‌کند. تنظیم محلی تغییر می‌کند؛ تغییر بعدی Router مبدأ خودکار منتقل نمی‌شود و هیچ هندلری اجرا نمی‌شود.", "app.include_router(support_router)"],
+  "app.message_route_for": ["مسیر احتمالی پیام را با ارزیابی فیلترهای ثبت‌شده پیدا می‌کند. MessageRoute یا None می‌دهد؛ هندلر اجرا نمی‌شود ولی فیلتر سفارشی می‌تواند اثر جانبی داشته باشد.", "route = app.message_route_for(message, username=\"my_bot\")"],
+  "app.callback_route_for": ["نوع مسیر ثبت‌شده برای دادهٔ callback را محلی بررسی می‌کند. exact، group، fallback یا None می‌دهد، اما اجازهٔ کلیک یا اجرای هندلر را تأیید نمی‌کند.", "route = app.callback_route_for(callback.data)"],
+  "InlineButton.callback_group": ["دکمهٔ اینلاین با دادهٔ گروه و مقدار قابل تفکیک می‌سازد. مدل InlineButton برمی‌گردد؛ فقط ساخت داده است و حق انجام عمل را ثابت نمی‌کند.", "button = bt.InlineButton.callback_group(\"کالا\", \"items\", \"7\")"],
+  "filters.web_app_data": ["شرط محلی وجود مدل دادهٔ مینی‌اپ در پیام را بررسی می‌کند. MessageFilter است؛ دادهٔ ورودی سند هویت یا پرداخت نیست.", "condition = bt.filters.web_app_data"],
+  "message.web_app_data": ["دادهٔ مینی‌اپ گزارش‌شده در پیام را به مدل WebAppData تبدیل می‌کند، اگر معتبر و موجود باشد. شبکه را فراخوانی نمی‌کند و داده به‌تنهایی مدرک هویت نیست.", "data = message.web_app_data"],
+  "message.media_types": ["نوع‌های قابل دانلودِ رسانهٔ موجود در مدل پیام را محلی فهرست می‌کند. tuple نوع‌ها نتیجه است؛ حجم، محتوا یا موفقیت دانلود از شبکه را تأیید نمی‌کند.", "kinds = message.media_types"],
+  "message.download_media": ["رسانهٔ پیام دارای دقیقاً یک نوع رسانهٔ قابل دانلود را دریافت می‌کند. Path فایل نتیجه است؛ برای چند نوع رسانه به متد اختصاصی همان نوع مراجعه کنید.", "path = await message.download_media(\"received.bin\")"],
+  "message.contact": ["مدل Contact موجود در پیام را محلی می‌خواند؛ اگر دادهٔ معتبر نباشد None می‌دهد. شمارهٔ مخاطب را فقط با رضایت و کاربرد روشن پردازش کنید.", "card = message.contact"],
+  "message.location": ["مدل Location موجود در پیام را محلی می‌خواند یا None می‌دهد. مختصات گزارش‌شده حضور واقعی کاربر را اثبات نمی‌کند.", "point = message.location"],
+  "message.forward_origin": ["اطلاعات مبدأ فورواردِ گزارش‌شده در پیام را محلی می‌خواند. مدل ForwardOrigin یا None است؛ هویت یا مجوز کاربر فعلی را جایگزین نمی‌کند.", "origin = message.forward_origin"],
+  "filters.forwarded": ["وجود مبدأ فوروارد قابل خواندن را بررسی می‌کند. MessageFilter محلی است و از آن نمی‌توان حق دسترسی به پیام اصلی را نتیجه گرفت.", "condition = bt.filters.forwarded"],
+  "filters.has_attachment": ["وجود نوع رسانهٔ قابل‌شناسایی را در مدل پیام بررسی می‌کند. MessageFilter است؛ فایل را باز یا دانلود نمی‌کند.", "condition = bt.filters.has_attachment"],
+  "message.entities": ["مدل‌های MessageEntity متن دریافتی را از دادهٔ محلی می‌خواند. tuple مدل‌ها دارای offset و length برحسب UTF-16 است؛ قالب‌بندی پیام ارسالی نیست.", "entities = message.entities"],
+  "message.typed_caption_entities": ["مدل‌های MessageEntity کپشن دریافتی را از دادهٔ محلی می‌خواند. tuple مدل‌ها دارای موقعیت UTF-16 است؛ این متد به شبکه درخواست نمی‌زند.", "entities = message.typed_caption_entities"],
+  "APIError.retry_after": ["اگر پاسخ خطا زمان انتظار معتبر داشته باشد، این ویژگی آن را به ثانیه می‌دهد. int یا None است و به‌خودی‌خود درخواست ارسال را تکرار نمی‌کند.", "delay = error.retry_after"],
+  "max_rate_limit_wait": ["سقف انتظار اختیاری polling برای پیشنهاد معتبر 429 دریافت است. با تعیین سقف، فقط تلاش مجدد دریافت تحت این سیاست قرار می‌گیرد؛ درخواست ارسال خودکار تکرار نمی‌شود.", "app.run(max_rate_limit_wait=10)"],
+  "APIError": ["خطای اعلام‌شدهٔ API یا HTTP را نشان می‌دهد، حتی اگر HTTP 200 همراه ok=false باشد. برای مدیریت خطا از کدها و retry_after استفاده کنید؛ توضیح خام ممکن است حساس باشد.", "except bt.APIError as error:\n    print(error.status_code)"],
+  "NetworkError": ["خطای ارتباطی یعنی پاسخ قابل استفاده‌ای از شبکه حاصل نشده است. در درخواست تغییردهنده، این خطا ثابت نمی‌کند اثر خارجی انجام نشده و تکرار کورکورانه مناسب نیست.", "except bt.NetworkError:\n    print(\"ارتباط ناموفق بود\")"],
+  "ResponseError": ["پاسخ دریافتی با قرارداد مورد انتظار سازگار نیست. این خطا ثابت نمی‌کند عمل خارجی رخ نداده است؛ قبل از تکرار، وضعیت را بررسی کنید.", "except bt.ResponseError:\n    print(\"پاسخ نامعتبر بود\")"],
+  "TypeError": ["نوع ورودی با قرارداد متد نمی‌خواند؛ مثلاً به جای شناسهٔ عدد صحیح، bool داده شده است. ابتدا ورودی را اصلاح کنید، نه اینکه اعتبارسنجی را دور بزنید.", "except TypeError:\n    print(\"نوع ورودی درست نیست\")"],
+  "ValueError": ["مقدار ورودی با قرارداد متد نمی‌خواند، مانند نام خالی یا مقدار خارج از محدوده. مقدار را اصلاح کنید؛ این خطا الزاماً دربارهٔ انجام نشدن عمل خارجی اطلاعات نمی‌دهد.", "except ValueError:\n    print(\"مقدار ورودی درست نیست\")"],
+  "f.any_of": ["هرکدام از چند فیلتر را جدا ارزیابی می‌کند؛ اگر دست‌کم یکی منطبق باشد پیام پذیرفته می‌شود. از MessageFilterهای آماده یا ساخته‌شده استفاده کنید؛ نتیجه فیلتر محلی است.", "condition = bt.filters.any_of(bt.filters.photo, bt.filters.video)"],
+  "filters.any_of": ["هرکدام از چند فیلتر را جدا ارزیابی می‌کند؛ اگر دست‌کم یکی منطبق باشد پیام پذیرفته می‌شود. از MessageFilterهای آماده یا ساخته‌شده استفاده کنید؛ نتیجه فیلتر محلی است.", "condition = bt.filters.any_of(bt.filters.photo, bt.filters.video)"],
+  "f.all_of": ["فقط اگر همهٔ شرط‌ها منطبق باشند پیام پذیرفته می‌شود. نتیجه MessageFilter محلی است و به شبکه درخواست نمی‌زند.", "condition = bt.filters.all_of(bt.filters.private, bt.filters.text)"],
+  "filters.all_of": ["فقط اگر همهٔ شرط‌ها منطبق باشند پیام پذیرفته می‌شود. نتیجه MessageFilter محلی است و به شبکه درخواست نمی‌زند.", "condition = bt.filters.all_of(bt.filters.private, bt.filters.text)"],
+  "f.regex": ["الگوی متنی تعریف‌شدهٔ توسعه‌دهنده را با متن پیام تطبیق می‌دهد؛ پیش‌فرض جست‌وجوی بخش منطبق است. نتیجه MessageFilter است؛ با fullmatch=True تطبیق کامل را درخواست کنید.", "condition = bt.filters.regex(r\"[۰-۹]+\", fullmatch=True)"],
+  "filters.regex": ["الگوی متنی تعریف‌شدهٔ توسعه‌دهنده را با متن پیام تطبیق می‌دهد؛ پیش‌فرض جست‌وجوی بخش منطبق است. نتیجه MessageFilter است؛ با fullmatch=True تطبیق کامل را درخواست کنید.", "condition = bt.filters.regex(r\"[۰-۹]+\", fullmatch=True)"],
+  "f.chat_type": ["نوع گفتگوی پیام، مانند private، group یا channel را تطبیق می‌دهد. نتیجه MessageFilter محلی است؛ خصوصی بودن به‌تنهایی مجوز کاربر نیست.", "condition = bt.filters.chat_type(\"private\")"],
+  "filters.chat_type": ["نوع گفتگوی پیام، مانند private، group یا channel را تطبیق می‌دهد. نتیجه MessageFilter محلی است؛ خصوصی بودن به‌تنهایی مجوز کاربر نیست.", "condition = bt.filters.chat_type(\"private\")"],
+  "f.sender_id": ["شناسهٔ کاربر فرستندهٔ فعلی را با مقدار داده‌شده تطبیق می‌دهد. نتیجه MessageFilter محلی است و فرستندهٔ چت یا مبدأ فوروارد را جای کاربر نمی‌گیرد.", "condition = bt.filters.sender_id(123)"],
+  "filters.sender_id": ["شناسهٔ کاربر فرستندهٔ فعلی را با مقدار داده‌شده تطبیق می‌دهد. نتیجه MessageFilter محلی است و فرستندهٔ چت یا مبدأ فوروارد را جای کاربر نمی‌گیرد.", "condition = bt.filters.sender_id(123)"],
+  "f.chat_id": ["شناسهٔ دقیق گفتگوی مقصد پیام را بررسی می‌کند. MessageFilter می‌دهد؛ این با شناسهٔ تاپیک یا فرستنده فرق دارد.", "condition = bt.filters.chat_id(-42)"],
+  "filters.chat_id": ["شناسهٔ دقیق گفتگوی مقصد پیام را بررسی می‌کند. MessageFilter می‌دهد؛ این با شناسهٔ تاپیک یا فرستنده فرق دارد.", "condition = bt.filters.chat_id(-42)"],
+  "f.entity": ["وجود بخش علامت‌گذاری‌شدهٔ متن مانند mention را بررسی می‌کند. MessageFilter محلی می‌دهد؛ وجود قطعه هویت یا مقصد فرمان را تأیید نمی‌کند.", "condition = bt.filters.entity(\"mention\")"],
+  "filters.entity": ["وجود بخش علامت‌گذاری‌شدهٔ متن مانند mention را بررسی می‌کند. MessageFilter محلی می‌دهد؛ وجود قطعه هویت یا مقصد فرمان را تأیید نمی‌کند.", "condition = bt.filters.entity(\"mention\")"],
+  "message.reply": ["متن جدیدی در همان گفتگو و تاپیک معتبر می‌فرستد و پیش‌فرض به همان پیام ارجاع می‌دهد. خروجی Message جدید است؛ اگر فقط پیام جداگانه می‌خواهید answer را به‌کار ببرید.", "sent = await message.reply(\"سلام\")"],
+  "message.pin": ["همین پیام را در گفتگوی خودش سنجاق می‌کند. نتیجه bool است و نیاز به مجوز کافی دارد؛ پیام تازه نمی‌سازد.", "await message.pin()"],
+  "message.unpin": ["سنجاق همین پیام را برمی‌دارد، بدون حذف پیام. نتیجه bool است؛ با برداشتن همهٔ سنجاق‌ها فرق دارد.", "await message.unpin()"],
+  "message.delete": ["همین پیام را با شناسهٔ خودش حذف می‌کند. bool نتیجه است؛ حذف اثر واقعی دارد و نیازمند مجوز است.", "await message.delete()"],
+  "message.copy_to": ["از همین پیام نسخه‌ای در مقصد داده‌شده ایجاد می‌کند. شناسهٔ int پیام تازه را می‌دهد، نه مدل کامل Message.", "new_id = await message.copy_to(chat_id)"],
+  "message.forward_to": ["همین پیام را به گفتگوی مجاز دیگر فوروارد می‌کند. مدل Message حاصل را می‌دهد؛ قبل از ارسال محتوا به مقصد دیگر مجوز را بررسی کنید.", "sent = await message.forward_to(chat_id)"],
+  "state.is_stage": ["مرحلهٔ فعلی همین گفتگو و کاربر را با نام دقیق مقایسه می‌کند. bool می‌دهد؛ مرحله را رزرو یا قفل نمی‌کند.", "ready = await state.is_stage(\"waiting\")"],
+  "BoundState.is_stage": ["مرحلهٔ فعلی همین گفتگو و کاربر را با نام دقیق مقایسه می‌کند. bool می‌دهد؛ مرحله را رزرو یا قفل نمی‌کند.", "ready = await state.is_stage(\"waiting\")"],
+  "state.data_value": ["یک کلید از دادهٔ محلی وضعیت را می‌خواند. اگر رکورد یا کلید غایب باشد default برمی‌گردد؛ صفر، False یا None ذخیره‌شده جایگزین نمی‌شوند.", "priority = await state.data_value(\"priority\", default=\"normal\")"],
+  "BoundState.data_value": ["یک کلید از دادهٔ محلی وضعیت را می‌خواند. اگر رکورد یا کلید غایب باشد default برمی‌گردد؛ صفر، False یا None ذخیره‌شده جایگزین نمی‌شوند.", "priority = await state.data_value(\"priority\", default=\"normal\")"],
+  "state.data_values": ["کلیدهای انتخاب‌شدهٔ دادهٔ گفتگو را در یک خواندن می‌گیرد. دیکشنری کلیدهای موجود می‌دهد؛ کلید ناموجود را اضافه نمی‌کند.", "fields = await state.data_values(\"topic\", \"priority\")"],
+  "BoundState.data_values": ["کلیدهای انتخاب‌شدهٔ دادهٔ گفتگو را در یک خواندن می‌گیرد. دیکشنری کلیدهای موجود می‌دهد؛ کلید ناموجود را اضافه نمی‌کند.", "fields = await state.data_values(\"topic\", \"priority\")"],
+  "state.has_data_key": ["وجود یک کلید را حتی با مقدار None یا صفر بررسی می‌کند. bool نتیجه است؛ مقدار را تغییر نمی‌دهد.", "exists = await state.has_data_key(\"priority\")"],
+  "BoundState.has_data_key": ["وجود یک کلید را حتی با مقدار None یا صفر بررسی می‌کند. bool نتیجه است؛ مقدار را تغییر نمی‌دهد.", "exists = await state.has_data_key(\"priority\")"],
+  "state.current_stage": ["نام دقیق مرحلهٔ ذخیره‌شده را می‌خواند. str یا None می‌دهد و هیچ مرحلهٔ تازه‌ای ایجاد نمی‌کند.", "stage = await state.current_stage()"],
+  "BoundState.current_stage": ["نام دقیق مرحلهٔ ذخیره‌شده را می‌خواند. str یا None می‌دهد و هیچ مرحلهٔ تازه‌ای ایجاد نمی‌کند.", "stage = await state.current_stage()"],
+  "state.is_any_stage": ["بررسی می‌کند مرحلهٔ فعلی یکی از نام‌های داده‌شده باشد. نتیجه bool است؛ برای نوشتن مشروط از انتقال اتمی استفاده کنید.", "ok = await state.is_any_stage(\"waiting\", \"review\")"],
+  "BoundState.is_any_stage": ["بررسی می‌کند مرحلهٔ فعلی یکی از نام‌های داده‌شده باشد. نتیجه bool است؛ برای نوشتن مشروط از انتقال اتمی استفاده کنید.", "ok = await state.is_any_stage(\"waiting\", \"review\")"],
+  "state.peek": ["وضعیت موجود را بدون آماده‌سازی پایگاه SQLite بررسی می‌کند. ConversationState یا None می‌دهد؛ ذخیره‌ساز سفارشی باید از قابلیت بازرسی پشتیبانی کند.", "previous = await state.peek()"],
+  "BoundState.peek": ["وضعیت موجود را بدون آماده‌سازی پایگاه SQLite بررسی می‌کند. ConversationState یا None می‌دهد؛ ذخیره‌ساز سفارشی باید از قابلیت بازرسی پشتیبانی کند.", "previous = await state.peek()"],
+  "state.clear_if": ["فقط وقتی نام مرحلهٔ جاری همان expected باشد رکورد را اتمی پاک می‌کند. bool نتیجه است؛ برابری نام مرحله شمارهٔ نسخه یا تضمین جلوگیری از بازپخش نیست.", "removed = await state.clear_if(\"waiting\")"],
+  "BoundState.clear_if": ["فقط وقتی نام مرحلهٔ جاری همان expected باشد رکورد را اتمی پاک می‌کند. bool نتیجه است؛ برابری نام مرحله شمارهٔ نسخه یا تضمین جلوگیری از بازپخش نیست.", "removed = await state.clear_if(\"waiting\")"],
+  "state.transition": ["از مرحلهٔ مورد انتظار به مرحلهٔ متفاوت می‌رود و داده را جایگزین می‌کند. bool تطبیق و تغییر اتمی را نشان می‌دهد؛ ارسال پیام تراکنش جداگانه است.", "ok = await state.transition(\"waiting\", \"review\", data={\"priority\":\"normal\"})"],
+  "BoundState.transition": ["از مرحلهٔ مورد انتظار به مرحلهٔ متفاوت می‌رود و داده را جایگزین می‌کند. bool تطبیق و تغییر اتمی را نشان می‌دهد؛ ارسال پیام تراکنش جداگانه است.", "ok = await state.transition(\"waiting\", \"review\", data={\"priority\":\"normal\"})"],
+  "state.start_if_missing": ["فقط وقتی رکورد وضعیت وجود ندارد، مرحلهٔ تازه آغاز می‌کند. bool نتیجه است؛ اگر کاربر در جریان قبلی باشد، آن را بازنویسی نمی‌کند.", "started = await state.start_if_missing(\"waiting\")"],
+  "BoundState.start_if_missing": ["فقط وقتی رکورد وضعیت وجود ندارد، مرحلهٔ تازه آغاز می‌کند. bool نتیجه است؛ اگر کاربر در جریان قبلی باشد، آن را بازنویسی نمی‌کند.", "started = await state.start_if_missing(\"waiting\")"],
+  "state.update_data": ["کلیدهای سطح اول داده را در همان مرحله ادغام می‌کند. ConversationState جداشده یا None می‌دهد؛ expected شرط اتمی اسم مرحله است.", "current = await state.update_data({\"priority\":\"normal\"}, expected=\"waiting\")"],
+  "BoundState.update_data": ["کلیدهای سطح اول داده را در همان مرحله ادغام می‌کند. ConversationState جداشده یا None می‌دهد؛ expected شرط اتمی اسم مرحله است.", "current = await state.update_data({\"priority\":\"normal\"}, expected=\"waiting\")"],
+  "state.remove_data": ["کلیدهای مشخص دادهٔ وضعیت را بدون عوض کردن مرحله حذف می‌کند. ConversationState یا None می‌دهد و expected را می‌توان برای شرط اتمی تعیین کرد.", "current = await state.remove_data(\"temporary_phone\", expected=\"review\")"],
+  "BoundState.remove_data": ["کلیدهای مشخص دادهٔ وضعیت را بدون عوض کردن مرحله حذف می‌کند. ConversationState یا None می‌دهد و expected را می‌توان برای شرط اتمی تعیین کرد.", "current = await state.remove_data(\"temporary_phone\", expected=\"review\")"],
+  "state.transition_merge": ["مرحله را با شرط نام مرحله اتمی عوض و دادهٔ دیگر را حفظ می‌کند. bool نتیجه است؛ داده‌های هم‌نام سطح اول جایگزین می‌شوند.", "ok = await state.transition_merge(\"waiting\", \"review\", data={\"rating\":5})"],
+  "BoundState.transition_merge": ["مرحله را با شرط نام مرحله اتمی عوض و دادهٔ دیگر را حفظ می‌کند. bool نتیجه است؛ داده‌های هم‌نام سطح اول جایگزین می‌شوند.", "ok = await state.transition_merge(\"waiting\", \"review\", data={\"rating\":5})"],
+  "message.entity_texts": ["متن قطعه‌های معتبر علامت‌گذاری‌شده را از متن یا کپشن محلی استخراج می‌کند. tuple رشته‌ها می‌دهد؛ چیزی ارسال یا قالب پیام ارسالی را تولید نمی‌کند.", "mentions = message.entity_texts(\"mention\")"],
+  "message.entity_types": ["نوع قطعه‌های معتبر پیام دریافتی را محلی فهرست می‌کند. tuple رشته‌های نوع نتیجه است؛ به شبکه متصل نمی‌شود.", "kinds = message.entity_types()"],
+  "message.command_args": ["متن بعد از فرمان را یک‌جا با حذف فاصله‌های دو سر می‌دهد. str است؛ آرگومان‌های گیومه‌دار را جدا نمی‌کند و مجوز اجرا نیست.", "query = message.command_args"],
+  "message.text": ["متن عادی دریافتی را از مدل Message می‌خواند. str یا None است؛ برای رسانهٔ دارای کپشن، ویژگی caption را جدا بررسی کنید.", "text = message.text"],
+  "message.caption": ["کپشن رسانه در مدل پیام را محلی می‌خواند. str یا None نتیجه است؛ متن پیام جدید یا دادهٔ شبکه نیست.", "caption = message.caption"],
+  "message.sender": ["مدل User فرستندهٔ فعلی را در صورت وجود و معتبر بودن می‌دهد. ممکن است None باشد؛ فرستندهٔ چت یا مبدأ فوروارد جای شخص نمی‌آید.", "sender = message.sender"],
+  "callback.sender": ["مدل User شخصی که دکمه را کلیک کرده می‌دهد. ممکن است None باشد؛ نویسندهٔ پیام متصل لزوماً همان کلیک‌کننده نیست.", "clicker = callback.sender"],
+  "message.reply_to_message": ["مدل پیامِ مورد پاسخ را اگر در آپدیت موجود و معتبر باشد می‌خواند. Message یا None است؛ درخواست شبکه برای پیدا کردن پیام اصلی نمی‌زند.", "original = message.reply_to_message"],
+  "message.best_photo": ["بهترین اندازهٔ عکس موجود بر اساس انتخاب کتابخانه را از مدل پیام می‌دهد. PhotoSize یا None است؛ فایل را دانلود نمی‌کند.", "photo = message.best_photo"],
+  "InlineButton": ["دکمهٔ اینلاین را با یکی از سازنده‌های مشخص می‌سازد تا زیر پیام قرار گیرد. InlineButton محلی است؛ ساخت دکمه هنوز ارسال یا ثبت مسیر callback نیست.", "button = bt.InlineButton.callback(\"راهنما\", \"help\")"],
+  "InlineButton.callback": ["دکمهٔ اینلاین با برچسب و دادهٔ callback می‌سازد. InlineButton است؛ برای رسیدگی به کلیک باید هندلر جدا ثبت کنید.", "button = bt.InlineButton.callback(\"تأیید\", \"confirm\")"],
+  "InlineButton.link": ["دکمهٔ اینلاین برای باز کردن نشانی معتبر URL می‌سازد. InlineButton می‌دهد؛ لینک باز نشده و پیام هنوز ارسال نشده است.", "button = bt.InlineButton.link(\"بله\", \"https://bale.ai\")"],
+  "InlineButton.copy_text": ["دکمه‌ای می‌سازد که مقدار مشخص را برای کپی‌کردن به کلاینت پیشنهاد می‌دهد. InlineButton است؛ نمایش یا کپی واقعی به کلاینت وابسته است.", "button = bt.InlineButton.copy_text(\"کپی کد\", \"BATOON\")"],
+  "InlineButton.web_app": ["دکمهٔ اینلاین حاوی نشانی HTTPS مینی‌اپ را می‌سازد. InlineButton می‌دهد؛ خود مینی‌اپ را اجرا یا دادهٔ ورود را تأیید نمی‌کند.", "button = bt.InlineButton.web_app(\"فروشگاه\", \"https://example.com/shop\")"],
+  "InlineButton.disabled": ["دکمهٔ غیرفعال با برچسب مشخص می‌سازد. InlineButton محلی است؛ این گزینه به معنی مجوز یا جلوگیری قطعی از درخواست جعلی نیست.", "button = bt.InlineButton.disabled(\"ظرفیت تکمیل است\")"],
+  "InlineKeyboard.paginate": ["آیتم‌ها را در صفحات با اندازهٔ صفحه و ستون‌های دلخواه قرار می‌دهد و دکمهٔ ناوبری می‌سازد. InlineKeyboard می‌دهد؛ تغییر صفحه و مجوز کاربر را خود برنامه مدیریت می‌کند.", "keyboard = bt.InlineKeyboard.paginate(items, namespace=\"pages\", page=2)"],
+  "InlineKeyboard.copy": ["کیبورد اینلاین تازه‌ای از همان دکمه‌ها می‌سازد. نتیجه InlineKeyboard مستقل است و پیام واقعی را تغییر نمی‌دهد.", "new_keyboard = keyboard.copy()"],
+  "ReplyKeyboardMarkup.copy": ["از کیبورد پاسخ نسخه‌ای مستقل می‌سازد. ReplyKeyboardMarkup می‌دهد؛ کیبورد نمایش‌داده‌شده در کلاینت صرفاً با ارسال جدید تغییر می‌کند.", "new_keyboard = reply_keyboard.copy()"],
+  "ReplyKeyboardMarkup.from_buttons": ["دکمه‌های کیبورد پاسخ را در ردیف‌های دارای تعداد ستون مشخص می‌چیند. نتیجه ReplyKeyboardMarkup محلی است و با کیبورد اینلاین فرق دارد.", "keyboard = bt.ReplyKeyboardMarkup.from_buttons([\"راهنما\", \"پشتیبانی\"], columns=2)"],
+  "router.on_message": ["هندلر پیام تازه را با شرط اختیاری ثبت می‌کند. ثبت محلی است و به‌خودی‌خود تابع را صدا نمی‌زند؛ اولین فیلتر منطبق اجرا می‌شود.", "@router.on_message(bt.filters.text)"],
+  "router.on_edited_message": ["هندلر جدا برای پیام ویرایش‌شده ثبت می‌کند. این مسیر اجرای دوباره فرمان یا هندلر پیام تازه نیست و ثبت آن محلی است.", "@router.on_edited_message(bt.filters.text)"],
+  "router.on_callback": ["هندلر عمومی کلیک را برای داده‌هایی که مسیر دقیق یا گروهی ندارند ثبت می‌کند. ثبت محلی است؛ مجوز و پاسخ کلیک باید در تابع بررسی شود.", "@router.on_callback"],
+  "app.on_edited_message": ["هندلر ویرایش پیام را در Router همین App ثبت می‌کند. جدا از پیام تازه و فرمان است؛ هیچ پیام واقعی هنگام ثبت پردازش نمی‌شود.", "@app.on_edited_message(bt.filters.text)"],
+  "app.on_message": ["هندلر پیام تازه را در Router همین App ثبت می‌کند؛ فیلتر اختیاری دارد. هنگام ثبت هیچ تابعی اجرا نمی‌شود و ترتیب اولین فیلتر منطبق مهم است.", "@app.on_message(bt.filters.text)"],
+  "app.on_callback": ["هندلر عمومی کلیک برای callback بدون مسیر دقیق/گروهی در App ثبت می‌کند. این ثبت محلی است؛ خودکار پاسخ کلیک نمی‌دهد.", "@app.on_callback"],
+  "store.inspect_checkpoint": ["موقعیت ذخیره‌شدهٔ پروژه در SQLite را بدون تغییر موقعیت یا دریافت صف بله بررسی می‌کند. گزارش محلی می‌دهد؛ وجود فایل یا مقدار، سلامت صف زنده را ثابت نمی‌کند.", "info = await store.inspect_checkpoint()"],
+  "stores.offsets.inspect_checkpoint": ["موقعیت ذخیره‌شدهٔ پروژه در SQLite را بدون تغییر موقعیت یا دریافت صف بله بررسی می‌کند. گزارش محلی می‌دهد؛ وجود فایل یا مقدار، سلامت صف زنده را ثابت نمی‌کند.", "info = await store.inspect_checkpoint()"],
+  "stores.receipts.counts": ["شمارنده‌های رسیدهای همان پروژه را محلی از SQLite می‌خواند. گزارش تعدادها می‌دهد؛ صفر یا تعداد مثبت صحت مسیر، تحویل پیام یا اثر خارجی دقیقاً یک‌بار را ثابت نمی‌کند.", "counts = await store.counts()"],
+  "callback.message.edit_text": ["متن پیام متصل به کلیک را ویرایش می‌کند؛ پیش از استفاده وجود callback.message و اجازهٔ تغییر را بررسی کنید. dict یا bool نتیجه است و کلیک را خودکار تأیید نمی‌کند.", "await callback.message.edit_text(\"متن تازه\")"],
+  "router.include_conflicts": ["قبل از افزودن Router، تداخل ساختاری مسیرهای ثبت‌شده را گزارش می‌کند. tuple گزارش‌ها می‌دهد؛ هم‌پوشانی شرایط فیلتر را حدس نمی‌زند و ثبت‌ها را تغییر نمی‌دهد.", "conflicts = router.include_conflicts(support_router)"],
+  "router.include_router": ["مسیرهای ثبت‌شدهٔ Router دیگر را به Router اضافه می‌کند. تنظیم محلی تغییر می‌کند؛ تغییر بعدی Router مبدأ خودکار منتقل نمی‌شود و هیچ هندلری اجرا نمی‌شود.", "router.include_router(support_router)"],
+  "router.message_route_for": ["مسیر احتمالی پیام را با ارزیابی فیلترهای ثبت‌شده پیدا می‌کند. MessageRoute یا None می‌دهد؛ هندلر اجرا نمی‌شود ولی فیلتر سفارشی می‌تواند اثر جانبی داشته باشد.", "route = router.message_route_for(message, username=\"my_bot\")"],
+  "router.callback_route_for": ["نوع مسیر ثبت‌شده برای دادهٔ callback را محلی بررسی می‌کند. exact، group، fallback یا None می‌دهد، اما اجازهٔ کلیک یا اجرای هندلر را تأیید نمی‌کند.", "route = router.callback_route_for(callback.data)"],
+  "router.route_summary": ["شمارنده‌ها و پرچم‌های مسیرهای محلی Router را بدون نام فرمان یا بدنهٔ آپدیت می‌دهد. RouteSummary نتیجه است؛ موفقیت اجرای مسیر را تأیید نمی‌کند.", "summary = router.route_summary()"],
+  "router.command_route_for": ["دیدن نام فرمان احتمالی، بدون اجرای شرط", "router.command_route_for(message, username=\"my_bot\")"],
+  "router.explain_command_route": ["دلیل انتخاب اولیهٔ فرمان را بدون اجرای فیلتر یا هندلر نشان می‌دهد؛ مسیر نهایی یا مجوز را تأیید نمی‌کند.", "report = router.explain_command_route(message, username=\"my_bot\")\nprint(report.reason)"],
+  "app.command_route_for": ["دیدن نام فرمان احتمالی، بدون اجرای شرط", "app.command_route_for(message, username=\"my_bot\")"],
+  "app.explain_command_route": ["دلیل انتخاب اولیهٔ فرمان را بدون اجرای فیلتر یا هندلر نشان می‌دهد؛ مسیر نهایی یا مجوز را تأیید نمی‌کند.", "report = app.explain_command_route(message, username=\"my_bot\")\nprint(report.reason)"],
+  "batoon.keyboard.callback_value": ["مقدار را از دادهٔ کامل گروه callback با namespace مشخص جدا می‌کند. رشته یا None می‌دهد؛ اصالت و مجوز دکمه را برنامه باید جدا بررسی کند.", "from batoon.keyboard import callback_value\nvalue = callback_value(callback.data, namespace=\"items\")"],
+  "keyboard.to_dict": ["ساخت دیکشنری قابل ارسال از کیبورد اینلاین فعلی. دادهٔ JSON تازه است؛ هیچ پیام یا دکمه‌ای ارسال نمی‌کند.", "payload = keyboard.to_dict()"],
+  "keyboard.row": ["یک ردیف دکمه را به کیبورد اینلاین اضافه می‌کند و همان کیبورد را برای ساخت ادامه می‌دهد. عملیات محلی است و هنوز چیزی ارسال نشده است.", "keyboard.row(button1, button2)"],
+  "reply_keyboard.row": ["یک ردیف دکمه را به کیبورد پاسخ اضافه می‌کند. همان ReplyKeyboardMarkup را برای ادامهٔ ساخت می‌دهد و تا ارسال پیام نمایش داده نمی‌شود.", "reply_keyboard.row(\"راهنما\", \"پشتیبانی\")"],
+  "message.answer_photo": ["عکس را بدون ارجاع پاسخ پیش‌فرض به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.answer_photo(photo_id)"],
+  "message.reply_photo": ["عکس را در پاسخ به همین پیام به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.reply_photo(photo_id)"],
+  "message.answer_video": ["ویدیو را بدون ارجاع پاسخ پیش‌فرض به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.answer_video(video_id)"],
+  "message.reply_video": ["ویدیو را در پاسخ به همین پیام به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.reply_video(video_id)"],
+  "message.video": ["مدل Video مرتبط با ویدیو را از دادهٔ پیام می‌خواند. اگر فیلد موجود و معتبر نباشد None می‌دهد؛ فایل را دانلود نمی‌کند.", "media = message.video"],
+  "message.answer_document": ["سند را بدون ارجاع پاسخ پیش‌فرض به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.answer_document(file_id)"],
+  "message.reply_document": ["سند را در پاسخ به همین پیام به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.reply_document(file_id)"],
+  "message.document": ["مدل Document مرتبط با سند را از دادهٔ پیام می‌خواند. اگر فیلد موجود و معتبر نباشد None می‌دهد؛ فایل را دانلود نمی‌کند.", "media = message.document"],
+  "message.answer_audio": ["فایل صوتی را بدون ارجاع پاسخ پیش‌فرض به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.answer_audio(audio_id)"],
+  "message.reply_audio": ["فایل صوتی را در پاسخ به همین پیام به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.reply_audio(audio_id)"],
+  "message.audio": ["مدل Audio مرتبط با فایل صوتی را از دادهٔ پیام می‌خواند. اگر فیلد موجود و معتبر نباشد None می‌دهد؛ فایل را دانلود نمی‌کند.", "media = message.audio"],
+  "message.answer_voice": ["پیام صوتی را بدون ارجاع پاسخ پیش‌فرض به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.answer_voice(voice_id)"],
+  "message.reply_voice": ["پیام صوتی را در پاسخ به همین پیام به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.reply_voice(voice_id)"],
+  "message.voice": ["مدل Voice مرتبط با پیام صوتی را از دادهٔ پیام می‌خواند. اگر فیلد موجود و معتبر نباشد None می‌دهد؛ فایل را دانلود نمی‌کند.", "media = message.voice"],
+  "message.answer_animation": ["انیمیشن را بدون ارجاع پاسخ پیش‌فرض به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.answer_animation(animation_id)"],
+  "message.reply_animation": ["انیمیشن را در پاسخ به همین پیام به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.reply_animation(animation_id)"],
+  "message.animation": ["مدل Animation مرتبط با انیمیشن را از دادهٔ پیام می‌خواند. اگر فیلد موجود و معتبر نباشد None می‌دهد؛ فایل را دانلود نمی‌کند.", "media = message.animation"],
+  "message.answer_sticker": ["استیکر را بدون ارجاع پاسخ پیش‌فرض به گفتگوی همین پیام می‌فرستد؛ شناسهٔ معتبر فایل یا Path بدهید. نتیجه مدل Message است؛ محدودیت رسانه و مقصد همچنان برقرار است.", "sent = await message.answer_sticker(sticker_id)"],
+  "message.sticker": ["مدل Sticker مرتبط با استیکر را از دادهٔ پیام می‌خواند. اگر فیلد موجود و معتبر نباشد None می‌دهد؛ فایل را دانلود نمی‌کند.", "media = message.sticker"],
+  "message.answer_location": ["موقعیت ثابت را بدون ارجاع پاسخ پیش‌فرض در همان مقصد می‌فرستد. مدل Message نتیجه است؛ برای ارسال دادهٔ شخصی یا رسانه اختیار و مقصد را بررسی کنید.", "sent = await message.answer_location(latitude, longitude)"],
+  "message.answer_contact": ["کارت مخاطب را بدون ارجاع پاسخ پیش‌فرض در همان مقصد می‌فرستد. مدل Message نتیجه است؛ برای ارسال دادهٔ شخصی یا رسانه اختیار و مقصد را بررسی کنید.", "sent = await message.answer_contact(phone_number, \"نام مخاطب\")"],
+  "message.answer_media_group": ["آلبوم عکس و ویدیو را بدون ارجاع پاسخ پیش‌فرض در همان مقصد می‌فرستد. فهرست Message نتیجه است؛ برای ارسال دادهٔ شخصی یا رسانه اختیار و مقصد را بررسی کنید.", "sent = await message.answer_media_group(items)"],
+  "message.reply_location": ["موقعیت ثابت را در پاسخ به پیام ورودی در همان مقصد می‌فرستد. مدل Message نتیجه است؛ برای ارسال دادهٔ شخصی یا رسانه اختیار و مقصد را بررسی کنید.", "sent = await message.reply_location(latitude, longitude)"],
+  "message.reply_contact": ["کارت مخاطب را در پاسخ به پیام ورودی در همان مقصد می‌فرستد. مدل Message نتیجه است؛ برای ارسال دادهٔ شخصی یا رسانه اختیار و مقصد را بررسی کنید.", "sent = await message.reply_contact(phone_number, \"نام مخاطب\")"],
+  "message.reply_media_group": ["آلبوم عکس و ویدیو را در پاسخ به پیام ورودی در همان مقصد می‌فرستد. فهرست Message نتیجه است؛ برای ارسال دادهٔ شخصی یا رسانه اختیار و مقصد را بررسی کنید.", "sent = await message.reply_media_group(items)"],
+  "catalog.text": ["متن کلید تعریف‌شده را بر اساس کد دقیق زبان، زبان اصلی یا زبان پیش‌فرض انتخاب می‌کند. رشتهٔ str نتیجه است؛ انتخاب زبان هویت یا مجوز کاربر را تأیید نمی‌کند.", "text = catalog.text(\"hello\", language_code=\"en-US\")"],
+  "field.parse": ["ورودی را با همان قانون تعریف‌شده بررسی می‌کند. FormResult دارای ok و value در موفقیت یا reason در خطاست؛ هیچ پیام یا ذخیره‌ای خودکار انجام نمی‌شود.", "result = field.parse(message.text)\nif result.ok: value = result.value"],
+  "form.validate": ["همهٔ فیلدهای دریافتی را در برابر قانون‌های تعریف‌شده بررسی می‌کند و FormSchemaResult می‌دهد. فقط وقتی ok=True است values را بخوانید؛ کلید غایب، نامعتبر یا اضافه مانع موفقیت است.", "result = form.validate({\"quantity\": \"۲\"})\nif result.ok: values = result.values"],
+  "schema.validate": ["همهٔ فیلدهای دریافتی را در برابر قانون‌های تعریف‌شده بررسی می‌کند و FormSchemaResult می‌دهد. فقط وقتی ok=True است values را بخوانید؛ کلید غایب، نامعتبر یا اضافه مانع موفقیت است.", "result = form.validate({\"quantity\": \"۲\"})\nif result.ok: values = result.values"],
+  "codec.decode": ["دادهٔ دکمه را از نظر شکل، نسخه و بازهٔ مقدار بررسی می‌کند. CallbackRevisionResult با ok و value یا reason می‌دهد؛ بازپخش و مجوز کاربر را خودش تأیید نمی‌کند.", "result = codec.decode(callback.data)\nif result.ok: item_id = result.value"],
+  "codec.encode": ["عدد صحیح در بازهٔ تعیین‌شده را به دادهٔ کامل شامل فضای نام، نسخه و مقدار تبدیل می‌کند. نتیجه str است؛ آن را به InlineButton.callback بدهید، نه اینکه اجرای هندلر را تضمین‌شده فرض کنید.", "data = codec.encode(2)\nbutton = bt.InlineButton.callback(\"کالا\", data)"],
+  "bt.Bot.from_env": ["توکن بازو را از متغیر محیطی مانند BALE_BOT_TOKEN می‌خواند و Bot می‌سازد. شبکه را آزمایش نمی‌کند و نباید مقدار توکن را در گزارش چاپ کنید.", "bot = bt.Bot.from_env()"],
+  "bt.App.from_env": ["توکن را از محیط می‌خواند و App با Bot و Router آماده می‌سازد. App برای ثبت هندلر و مسیرهای دریافت است؛ این فراخوانی polling را شروع نمی‌کند.", "app = bt.App.from_env()"],
+  "router.command": ["ثبت فرمان و تابع ناهمگام در Router، با نام‌های جایگزین و شرط اختیاری. ثبت محلی است؛ فیلتر و هندلر هنگام ثبت اجرا نمی‌شوند.", "@router.command(\"help\")\nasync def help_message(message):\n    await message.reply(\"راهنما\")"],
+  "app.command": ["ثبت فرمان و تابع ناهمگام روی App؛ نام و توضیح اختیاری منو را مشخص کنید. این عمل ثبت محلی است و منو در بله منتشر نمی‌شود.", "@app.command(\"help\")\nasync def help_message(message):\n    await message.reply(\"راهنما\")"],
+  "message.forum_topic_created": ["دادهٔ رویداد ساخت تاپیک در همین پیام را می‌خواند. ForumTopicCreated یا None می‌دهد و هیچ تاپیک تازه‌ای نمی‌سازد.", "event = message.forum_topic_created"],
+  "filters.forum_topic_created": ["فیلتر محلی پیام سرویس ساخت تاپیک است. MessageFilter می‌دهد؛ وجود رویداد به معنی مجوز تغییر تاپیک نیست.", "condition = bt.filters.forum_topic_created"],
+  "message.new_chat_members": ["فهرست اعضای جدید گزارش‌شده در پیام سرویس را در قالب tuple از User می‌خواند. این کاربران لزوماً همان فرستندهٔ پیام نیستند؛ فهرست را در شبکه درخواست نمی‌کند.", "members = message.new_chat_members"],
+  "message.left_chat_member": ["عضوی را که طبق پیام سرویس از گفتگو خارج یا حذف شده به شکل User می‌خواند. اگر وجود نداشته باشد None است؛ علت یا اختیار حذف را تأیید نمی‌کند.", "member = message.left_chat_member"],
+  "filters.has_sender": ["وجود فرستندهٔ شخصی معتبر در مدل پیام را بررسی می‌کند. MessageFilter محلی است؛ وجود شناسه به معنی مجوز انجام کار نیست.", "condition = bt.filters.has_sender"],
+  "glance:گرفتن فرمان": ["یک فرمان را با نام بدون اسلش ثبت کنید؛ نام فرمان هنگام دریافت با مسیر ثبت‌شده مقایسه می‌شود. ثبت محلی است و تابع فقط هنگام رویداد منطبق اجرا می‌شود.", "@router.command(\"start\")"],
+  "glance:ثبت چند نام برای یک فرمان": ["نام اصلی و نام‌های جایگزین را به همان هندلر وصل کنید؛ aliases فهرست یا یک رشته است. ثبت منو در بله انجام نمی‌شود.", "@router.command(\"search\", aliases=(\"find\",))"],
+  "glance:محدود کردن اجرای فرمان به یک شرط": ["شرط MessageFilter را با filter بدهید تا هندلر فرمان فقط برای پیام منطبق اجرا شود. فرمان ردشده ممکن است هنوز به فیلترهای پیام یا هندلر عمومی برسد.", "@router.command(\"settings\", filter=private_admin)"],
+  "glance:محدود کردن فرمان به گفتگوی مشخص": ["فیلتر chat_id مقصد گفتگو را دقیق محدود می‌کند. این شرط به‌تنهایی مجوز کاربر یا عضویت مدیر را ثابت نمی‌کند.", "@router.command(\"pin\", filter=bt.filters.chat_id(group_id))"],
+  "glance:ترکیب شرط‌های پیام": ["علامت | یعنی یکی از شرط‌ها، & یعنی همه و ~ یعنی برعکس شرط. از پرانتز برای ترتیب منطقی استفاده کنید؛ نتیجه MessageFilter محلی است.", "condition = (f.photo | f.video) & f.chat_type(\"private\")"],
+  "glance:بررسی وضعیت وب‌هوک": ["get_webhook_info وضعیت ثبت‌شدهٔ وب‌هوک را بدون تغییر می‌خواند؛ ویژگی is_active وجود نشانی را نشان می‌دهد. پاسخ نامعتبر خطاست، نه وضعیت غیرفعال.", "active = (await bot.get_webhook_info()).is_active"],
+  "glance:ساخت پوشهٔ شروع با توکنِ نام‌گذاری‌شده و SQLite اختیاری": ["CLI پوشهٔ تازه با فایل‌های شروع، تست آفلاین و تنظیم SQLite می‌سازد. فقط نام متغیر محیطی داده می‌شود؛ مقدار توکن را در فرمان نگذارید.", "python -m batoon init support-bot --with-test --with-sqlite --env SUPPORT_BOT_TOKEN"],
+  "glance:کارکردن با پروژهٔ ساخته‌شده": ["CLI ساختار پوشهٔ پروژه و در صورت درخواست وجود فایل تست را بررسی می‌کند. فایل برنامه را اجرا نمی‌کند و به بله درخواست نمی‌زند.", "python -m batoon project-check support-bot --with-test"],
+  "glance:بررسی اختیاری فایل محلی هم‌نام batoon": ["CLI دو نام ثابت احتمال تداخل import را بررسی می‌کند؛ -I جلوی استفاده از ماژول محلی را در همین فراخوانی می‌گیرد. این بررسی اثبات قطعی مسیر import یا اجرای کد نیست.", "python -I -m batoon project-check support-bot --check-import-shadowing"],
+  "glance:دیدن محیط نصب بدون خواندن توکن": ["CLI فقط اطلاعات محیط پایتون و نصب بسته را بررسی می‌کند. توکن را نمی‌خواند و اتصال واقعی به بله یا هویت بازو را تأیید نمی‌کند.", "python -m batoon doctor --environment-only"],
+  "glance:خواندن عضوهای تازه یا عضو خارج‌شده": ["مدل پیام سرویس عضویت، اعضای جدید را به صورت tuple از User یا عضو خارج‌شده را به شکل User یا None می‌دهد. این اطلاعات عضو گزارش‌شده است، نه فرستندهٔ فعلی.", "members = message.new_chat_members\nleft = message.left_chat_member"],
+  "glance:فیلتر پیام بر اساس مشخص بودن فرستنده": ["has_sender وجود فرستندهٔ شخصی معتبر را بررسی می‌کند؛ ~ نتیجهٔ شرط را وارونه می‌کند. وجود فرستنده به معنی مجوز یا تأیید هویت مستقل نیست.", "condition = bt.filters.has_sender"],
+  "glance:فیلتر فوروارد با پیوست": ["هر دو شرط مبدأ فوروارد قابل خواندن و مدل رسانه را لازم می‌داند. نتیجه فیلتر محلی است؛ مجوز و قابل‌دانلود بودن فایل را تضمین نمی‌کند.", "condition = bt.filters.forwarded & bt.filters.has_attachment"],
+  "router.dispatch": ["پردازش آپدیت وب‌هوک پس از احراز درخواست در میزبان", "await router.dispatch(bot, payload)"],
+  "message.choose_photo": ["از اندازه‌های عکس دریافتی، بزرگ‌ترین مساحت را در حدود max_width و max_height و max_size انتخاب می‌کند. PhotoSize یا None برمی‌گردد؛ فایل دانلود نمی‌شود و اندازهٔ اعلامی جای سقف دانلود واقعی نیست.", "photo = message.choose_photo(max_width=800, max_size=1048576)"],
+  "message.download_photo": ["بزرگ‌ترین نسخهٔ عکس موجود در حدود ابعاد اختیاری را به destination دریافت می‌کند. نتیجه Path فایل است؛ max_size سقف دانلود است، نه انتخاب اندازهٔ کوچک‌تر بر اساس حجم.", "path = await message.download_photo(\"photo.jpg\", max_width=800, max_size=1048576)"],
+  "router.describe_routes": ["مشاهدهٔ ساختار مسیرها بدون اجرای آنها", "manifest = router.describe_routes()"],
+  "message.download_video": ["ویدیو همین پیام را از بله به مسیر destination محلی دریافت می‌کند. نتیجه Path فایل است؛ max_size سقف بایت دانلود است و اگر رسانهٔ معتبر در پیام نباشد عملیات خطا می‌دهد.", "path = await message.download_video(\"video.mp4\", max_size=1048576)"],
+  "message.download_document": ["سند همین پیام را از بله به مسیر destination محلی دریافت می‌کند. نتیجه Path فایل است؛ max_size سقف بایت دانلود است و اگر رسانهٔ معتبر در پیام نباشد عملیات خطا می‌دهد.", "path = await message.download_document(\"received.bin\", max_size=1048576)"],
+  "message.download_audio": ["فایل صوتی همین پیام را از بله به مسیر destination محلی دریافت می‌کند. نتیجه Path فایل است؛ max_size سقف بایت دانلود است و اگر رسانهٔ معتبر در پیام نباشد عملیات خطا می‌دهد.", "path = await message.download_audio(\"audio.mp3\", max_size=1048576)"],
+  "message.download_voice": ["پیام صوتی همین پیام را از بله به مسیر destination محلی دریافت می‌کند. نتیجه Path فایل است؛ max_size سقف بایت دانلود است و اگر رسانهٔ معتبر در پیام نباشد عملیات خطا می‌دهد.", "path = await message.download_voice(\"voice.ogg\", max_size=1048576)"],
+  "message.download_animation": ["انیمیشن همین پیام را از بله به مسیر destination محلی دریافت می‌کند. نتیجه Path فایل است؛ max_size سقف بایت دانلود است و اگر رسانهٔ معتبر در پیام نباشد عملیات خطا می‌دهد.", "path = await message.download_animation(\"animation.gif\", max_size=1048576)"],
+  "message.download_sticker": ["استیکر همین پیام را از بله به مسیر destination محلی دریافت می‌کند. نتیجه Path فایل است؛ max_size سقف بایت دانلود است و اگر رسانهٔ معتبر در پیام نباشد عملیات خطا می‌دهد.", "path = await message.download_sticker(\"sticker.webp\", max_size=1048576)"],
+  "download_video": ["ویدیو همین پیام را از بله به مسیر destination محلی دریافت می‌کند. نتیجه Path فایل است؛ max_size سقف بایت دانلود است و اگر رسانهٔ معتبر در پیام نباشد عملیات خطا می‌دهد.", "path = await message.download_video(\"video.mp4\", max_size=1048576)"],
+  "download_document": ["سند همین پیام را از بله به مسیر destination محلی دریافت می‌کند. نتیجه Path فایل است؛ max_size سقف بایت دانلود است و اگر رسانهٔ معتبر در پیام نباشد عملیات خطا می‌دهد.", "path = await message.download_document(\"received.bin\", max_size=1048576)"],
+  "download_audio": ["فایل صوتی همین پیام را از بله به مسیر destination محلی دریافت می‌کند. نتیجه Path فایل است؛ max_size سقف بایت دانلود است و اگر رسانهٔ معتبر در پیام نباشد عملیات خطا می‌دهد.", "path = await message.download_audio(\"audio.mp3\", max_size=1048576)"],
+  "download_voice": ["پیام صوتی همین پیام را از بله به مسیر destination محلی دریافت می‌کند. نتیجه Path فایل است؛ max_size سقف بایت دانلود است و اگر رسانهٔ معتبر در پیام نباشد عملیات خطا می‌دهد.", "path = await message.download_voice(\"voice.ogg\", max_size=1048576)"],
+  "download_animation": ["انیمیشن همین پیام را از بله به مسیر destination محلی دریافت می‌کند. نتیجه Path فایل است؛ max_size سقف بایت دانلود است و اگر رسانهٔ معتبر در پیام نباشد عملیات خطا می‌دهد.", "path = await message.download_animation(\"animation.gif\", max_size=1048576)"],
+  "download_sticker": ["استیکر همین پیام را از بله به مسیر destination محلی دریافت می‌کند. نتیجه Path فایل است؛ max_size سقف بایت دانلود است و اگر رسانهٔ معتبر در پیام نباشد عملیات خطا می‌دهد.", "path = await message.download_sticker(\"sticker.webp\", max_size=1048576)"],
+  "glance:صدا زدن متد مستقیم بله": ["راه عمومی فراخوانی یک نام رسمی API است؛ در این مثال فقط اطلاعات گفتگوی دارای chat_id خوانده می‌شود. نتیجه خام result است و ChatFullInfo تایپ‌دار فقط از bot.get_chat برمی‌گردد.", "await bot.call(\"getChat\", chat_id=chat_id)"],
+  "glance:انتظار محدود اختیاری برای ۴۲۹ هنگام دریافت": ["سقف ۱۰ ثانیه‌ای انتظار برای پیشنهاد معتبر تلاش مجدد هنگام polling تعیین می‌کند. این گزینه فقط سیاست دریافت است؛ ارسال پیام یا اجرای هندلر را دوباره انجام نمی‌دهد.", "app.run(max_rate_limit_wait=10)"],
+  "glance:چیدن دکمه‌ها در یک ردیف": ["کیبورد اینلاین تازه می‌سازد و دکمه‌های داده‌شده را در یک ردیف می‌چیند. نتیجه InlineKeyboard محلی است؛ تا همراه پیام فرستاده نشود چیزی نمایش داده نمی‌شود.", "bt.InlineKeyboard().row(button1, button2)"]
 };

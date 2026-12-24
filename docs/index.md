@@ -48,7 +48,7 @@ app.run()
 
 <div class="landing-path" markdown="1">
 
-<img class="path-icon" src="assets/emoji/rocket.png" width="72" height="72" alt="" loading="lazy">
+<img class="path-icon" src="assets/icons-d2/sticker-rocket.svg" width="72" height="72" alt="" loading="lazy">
 
 <span class="path-no">۰۱</span>
 
@@ -62,7 +62,7 @@ app.run()
 
 <div class="landing-path" markdown="1">
 
-<img class="path-icon" src="assets/emoji/robot.png" width="72" height="72" alt="" loading="lazy">
+<img class="path-icon" src="assets/icons-d2/sticker-bot.svg" width="72" height="72" alt="" loading="lazy">
 
 <span class="path-no">۰۲</span>
 
@@ -76,7 +76,7 @@ app.run()
 
 <div class="landing-path" markdown="1">
 
-<img class="path-icon" src="assets/emoji/books.png" width="72" height="72" alt="" loading="lazy">
+<img class="path-icon" src="assets/icons-d2/sticker-book-open.svg" width="72" height="72" alt="" loading="lazy">
 
 <span class="path-no">۰۳</span>
 
