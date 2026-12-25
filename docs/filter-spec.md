@@ -13,7 +13,7 @@
 - `bt.FilterSpec.web_app_data_exact("confirm")`: فقط دادهٔ خامِ مینی‌اپ که برابر «confirm» باشد؛ مناسب شرط ذخیره‌شده برای انتخاب مسیر. نه تفسیر JSON و نه اثبات مجوز.
 - `bt.FilterSpec.media_types("photo", "document")`: همهٔ نوع‌های رسانهٔ خوانای انتخابی وجود داشته باشند؛ برای فقط همان مجموعه، exact=True.
 - `bt.FilterSpec.command_for("MyBot", include_unaddressed=False)`: فقط فرمان متنی خطاب‌شده به نام بازوی موردنظر؛ قابل ذخیره و بازیابی.
-- `bt.FilterSpec.chat_type("private")`: فقط گفت‌وگوی خصوصی؛ برای گروه و کانال از `"group"` و `"channel"` استفاده کنید.
+- `bt.FilterSpec.chat_type("private")`: فقط گفت‌وگوی خصوصی؛ برای گروه، کانال و سوپرگروه تلگرام از `"group"`، `"channel"` و `"supergroup"` استفاده کنید؛ تطبیق دقیق است.
 
 سازنده‌های متنی و دادهٔ مینی‌اپ گزینهٔ `ignore_case=True` هم می‌پذیرند؛ مثلاً برای یکسان گرفتن `HELP` و `help`. [نمونهٔ کامل پیش‌نمایش چند قانون](workflow-spec.md) روش استفاده از سازنده‌ها را در یک طرح نشان می‌دهد. برای شرط‌های ترکیبی مثل «گفت‌وگوی خصوصی **و** متن دارای عبارت»، از قالب زیر استفاده کنید:
 
@@ -53,7 +53,7 @@ async def timetable(message):
 | `web_app_data_exact` | `value`، اختیاری `ignore_case` | همهٔ رشتهٔ خام دادهٔ مینی‌اپ برابر عبارت باشد، نه محتوای JSON یا متن معمولی. |
 | `media_types` | `kinds`، اختیاری `exact` | همهٔ نوع‌های رسانهٔ قابل‌شناسایی منتخب، یا فقط مجموعهٔ دقیق. |
 | `command_for` | `username`، اختیاری `include_unaddressed` | فرمان متنی خطاب‌شده به نام صریح یا در حالت پیش‌فرض فرمان بدون @. |
-| `chat_type` | `value` | یکی از `private`، `group`، `channel` مطابق [نوع گفت‌وگو در بله](https://docs.bale.ai/#chat). |
+| `chat_type` | `value` | یکی از `private`، `group`، `channel` و `supergroup` مطابق نوع گزارش‌شده؛ سوپرگروه در [تلگرام](https://core.telegram.org/bots/api#chat) وجود دارد. گروه عادی با سوپرگروه یکی نیست. |
 | `and` یا `or` | `children`، فهرست شرط‌ها | به ترتیب فهرست؛ با اولین نتیجهٔ تعیین‌کننده ادامه را بررسی نمی‌کند. |
 | `not` | `child`، دقیقاً یک شرط | عکس نتیجهٔ شرط فرزند. |
 

@@ -13,7 +13,7 @@ hide:
 
 ## 1.0.0 Beta (1.0.0b1) · 2026-12-25
 
-نامزد نخستین بتا؛ نتیجهٔ بررسی و وضعیت انتشار پس از تأیید جداگانه ثبت می‌شود.
+نخستین بتا در [GitHub Releases](https://github.com/AmirMohamadTalebi/Batoon/releases/tag/v1.0.0b1) منتشر شد. بسته نیز در [PyPI](https://pypi.org/project/batoon/1.0.0b1/) منتشر شد؛ [وضعیت و بسته‌ها](releases.md).
 
 ## توسعهٔ محلی 0.3.18.1–0.3.18.9 · 2026-12-24
 

@@ -31,9 +31,9 @@
 
 | امضا | خروجی و رفتار |
 | --- | --- |
-| `await bot.set_webhook(url: str) -> bool` | ثبت HTTPS با درگاه پیش‌فرض یا ۴۴۳/۸۸، بدون نام کاربری یا رمز، fragment، فاصله یا نویسهٔ کنترلی؛ فقط رشتهٔ دقیقاً خالی غیرفعال می‌کند. |
-| `await bot.get_webhook_info() -> WebhookInfo` | وضعیت بدون تغییر؛ `url: str` و `is_active: bool`. جواب خارج از قرارداد، حتی فاصله به‌جای رشتهٔ خالی، `ResponseError` می‌دهد، نه گزارش وضعیت غیرفعال. |
-| `WebhookInfo.check_delivery(expected_url=None)` | WebhookDeliveryReport؛ نتیجهٔ تطبیق محلی نشانی گزارش‌شده، بدون تماس یا تغییر. |
+| `await bot.set_webhook(url: str, *, secret_token: str \| None = None, allowed_updates=None) -> bool` | ثبت HTTPS با درگاه پیش‌فرض یا ۴۴۳/۸۸ برای بله و ۴۴۳/۸۰/۸۸/۸۴۴۳ برای تلگرام، بدون نام کاربری یا رمز، fragment، فاصله یا نویسهٔ کنترلی؛ فقط رشتهٔ دقیقاً خالی غیرفعال می‌کند؛ secret_token و allowed_updates فقط در تلگرام و برای نشانی غیرخالی مجازند؛ بررسی ورودی جداست. |
+| `await bot.get_webhook_info() -> WebhookInfo` | وضعیت بدون تغییر؛ `url: str`، `is_active: bool` و platform (بستر وضعیت گزارش‌شده). جواب خارج از قرارداد، حتی فاصله به‌جای رشتهٔ خالی، `ResponseError` می‌دهد، نه گزارش وضعیت غیرفعال. |
+| `WebhookInfo.check_delivery(expected_url=None)` | WebhookDeliveryReport؛ نتیجهٔ تطبیق محلی نشانی گزارش‌شده با اعتبارسنجی درگاه بستر، بدون تماس یا تغییر. |
 | `await bot.delete_webhook() -> bool` | غیرفعال‌سازی صریح وب‌هوک، بدون اجرای خودکار polling. |
 
 [راهنمای وب‌هوک و روش جابه‌جایی بین حالت‌ها](updates.md#webhook). برای تشخیص دستیِ تحویل تکراری بدون اجرای دوبارهٔ handler، [SQLiteWebhookReceiptStore](webhook-receipts.md) را ببینید. معتبر بودن شکل URL اثبات اصالت درخواست ورودی یا در دسترس بودن سرور نیست. اگر URL پارامتر یا مسیر محرمانه دارد، مقدار کامل آن را چاپ نکنید.
@@ -43,7 +43,7 @@
 - `await bot.get_me()` همچنان دیکشنری خام `getMe` را می‌دهد. برای دسترسی با ویژگی‌هایی مثل `profile.id` و `profile.username`، از `await bot.get_me_user()` استفاده کنید که مدل `User` می‌سازد. هر دو نام به یک متد بله اشاره دارند. کمک‌تابع مدل، شناسهٔ صحیح مثبت، `is_bot` بولی و `first_name` رشته‌ای معتبر می‌خواهد؛ پاسخ ناسازگار `ResponseError` می‌دهد. مسیر تایپ‌دار تغییر مسیر HTTP را دنبال نمی‌کند؛ این محافظت را به مسیر خام تعمیم ندهید. این مدل برای احراز هویت کاربر ورودی یا تشخیص مجوز نیست.
 - `User.check_bot_setup(*, expected_id, can_join_groups=None, has_topics_enabled=None, allows_users_to_create_topics=None)` → BotSetupReport؛ مقایسهٔ محلی فیلدهای گزارش‌شده و انتظارهای صریح، بدون احراز تازه.
 - `app.command_menu()` فقط پیش‌نمایش محلی است. بعد از مرور منو، `await app.publish_command_menu()` منوی همان لحظه را صریحاً منتشر می‌کند. اگر پیش‌نمایش خالی باشد، به‌طور پیش‌فرض بدون درخواست `False` برمی‌گردد؛ پاک‌کردن منوی خالی‌شده نیاز به `clear_if_empty=True` دارد. `False` می‌تواند پاسخ بله به درخواست واقعی هم باشد. هنگام شروع، ثبت فرمان یا ترکیب Router انتشار خودکار انجام نمی‌شود. [راهنمای منوی فرمان](routing.md)
-- `await bot.set_my_commands(commands)` **کل منو** را جایگزین می‌کند. دنباله‌ای از `BotCommand` یا نگاشت‌هایی با دقیقاً دو کلید `command` و `description` بدهید. برای انتشار، نام فرمان بدون `/` و شامل ۲ تا ۳۲ حرف یا رقم لاتین یا زیرخط و توضیح غیرخالی تا ۲۵۶ نویسه باشد. این شرط برای منوی منتشرشده است و پیش‌نمایش مسیر یا فیلترِ کنترل دسترسی نیست. برای خواندن منو `get_my_commands()` و برای پاک کردن صریح آن `delete_my_commands()` را ببینید. [مدل فرمان بله](https://docs.bale.ai/#botcommand)
+- `await bot.set_my_commands(commands)` **کل منو** را جایگزین می‌کند. دنباله‌ای از `BotCommand` یا نگاشت‌هایی با دقیقاً دو کلید `command` و `description` بدهید. برای انتشار، در بله نام فرمان بدون `/` و شامل ۲ تا ۳۲ حرف یا رقم لاتین یا زیرخط و توضیح غیرخالی تا ۲۵۶ نویسه باشد. در تلگرام بومی، ۱ تا ۳۲ حرف کوچک ASCII، رقم یا زیرخط و حداکثر ۱۰۰ فرمان پذیرفته می‌شود. `set_my_commands`، `get_my_commands` و `delete_my_commands` در تلگرام گزینهٔ `language_code` (دو حرف کوچک ASCII یا رشتهٔ خالی صریح برای زبان پیش‌فرض) دارند؛ None فیلد را حذف می‌کند. تشخیص اعتبار زبان با سرویس است؛ `scope` نیز برای همان سه متد، مطابق [دامنه‌های نمایش تلگرام](telegram-management.md)، اختیاری است. بدون ترجمه یا اصلاح حروف خودکار. این شرط برای منوی منتشرشده است و پیش‌نمایش مسیر یا فیلترِ کنترل دسترسی نیست. برای خواندن منو `get_my_commands()` و برای پاک کردن صریح آن `delete_my_commands()` را ببینید. [مدل فرمان بله](https://docs.bale.ai/#botcommand)
 
 `await bot.set_my_name(name)` مقدار `bool` و `await bot.get_my_name()` نام نمایشی بازو را به‌صورت `str` برمی‌گرداند. [مثال تنظیم نام بازو](client.md)
 
@@ -64,8 +64,8 @@
 ## دریافت دستی آپدیت و ارسال مخاطب/موقعیت
 
 - `bot.get_updates(*, offset=None, limit=None, timeout=None)` ناهمگام است، فقط پارامتر کلیدی می‌پذیرد و با یک درخواست، فهرست `Update` برمی‌گرداند. offset ممکن است رویدادهای قبلی را تأیید کند؛ [راهنمای دریافت دستی](updates.md).
-- `await bot.send_contact(chat_id, phone_number, first_name, *, last_name=None, reply_to_message_id=None, reply_markup=None)` مدل Message برمی‌گرداند.
-- `await bot.send_location(chat_id, latitude, longitude, *, horizontal_accuracy=None, reply_to_message_id=None, reply_markup=None)` مدل Message برمی‌گرداند. [نمونه‌ها و نکات حریم خصوصی](client.md).
+- `await bot.send_contact(chat_id, phone_number, first_name, *, last_name=None, reply_to_message_id=None, reply_markup=None, message_thread_id=None)` مدل Message برمی‌گرداند.
+- `await bot.send_location(chat_id, latitude, longitude, *, horizontal_accuracy=None, reply_to_message_id=None, reply_markup=None, live_period=None, heading=None, proximity_alert_radius=None, message_thread_id=None)` مدل Message برمی‌گرداند. سه گزینهٔ live_period، heading و proximity_alert_radius فقط در تلگرام بومی، برای شروع صریح مکان زنده‌اند؛ message_thread_id نیز در هر دو متد مکان و مخاطب فقط در تلگرام بومی مقصد تاپیک را تعیین می‌کند؛ SDK مکان را ردیابی یا خودکار به‌روزرسانی نمی‌کند. [نمونه‌ها و نکات حریم خصوصی](client.md).
 
 </div>
 
@@ -81,9 +81,15 @@
 
 `await bot.send_text(chat_id, text, **params)` برای یک درخواست `sendMessage`، مدل `Message` می‌دهد؛ مقصد معتبر، متن غیرخالی و شناسه‌های صحیح یا `None` برای پاسخ و تاپیک را پیش از ارسال بررسی می‌کند. `await bot.send_message(chat_id, text, **params)` همان نام درخواست را با خروجی دیکشنری می‌فرستد؛ آن را با `bot.call("sendMessage", ...)` که خروجی عمومی `result` دارد یکی نگیرید.
 
-داخل هندلر، `await message.answer(text)` پیام جداگانه می‌سازد و `await message.reply(text)` پیش‌فرض شناسهٔ همان پیام را اضافه می‌کند. هر دو تاپیک معتبر ورودی را پیش‌فرض به ارث می‌برند. اگر شناسهٔ تاپیکِ ورودی شکل نامعتبر داشته باشد یا برای حذف تاپیکِ موجود `message_thread_id=None` بدهید، پیش از ارسال خطا می‌گیرید؛ این خطا را با ارسال به گفت‌وگوی عمومی دور نزنید. گفتگوی پیام ورودی باید شناسهٔ عددی داشته باشد و متن ارسالی باید رشتهٔ غیرخالی با Unicode معتبر باشد؛ بررسی متن حتی پیش از فراخوانی کلاینت سفارشی انجام می‌شود. `answer()` و `reply()` نتیجهٔ برگشتی را فقط با شناسهٔ همان گفتگو می‌پذیرند؛ برای مقصد دیگری مثل `@username` از `bot.send_text()` استفاده کنید. در میان‌برهای متصل به پیام، دادن `chat_id` در گزینه‌ها مجاز نیست؛ حتی با کلاینت سفارشی پیش از درخواست رد می‌شود. اگر `reply()` قرار است به‌طور پیش‌فرض به همان پیام پاسخ دهد، شناسهٔ پیام مبدأ هم باید عدد صحیح باشد؛ تعیین صریح شناسهٔ پاسخ یا `None` برای بدون نقل پیام مانند قبل کار می‌کند. شناسه‌های صریح پاسخ و تاپیک در ارسال متن و رسانه، حتی با کلاینت سفارشی، پیش از فراخوانی باید از نوع عدد صحیح یا `None` باشند (تاپیک موجود را نمی‌توان حذف کرد). در `send_text()` و میان‌برهای تایپ‌دار متن، اگر تاپیک مشخصی خواسته‌اید، شناسهٔ تاپیکِ صریح و غیر null در پاسخ باید عدد صحیحِ برابر با شناسهٔ درخواستی باشد؛ در غیر این صورت `ResponseError` می‌گیرید. نبودن فیلد تاپیک یا مقدار null پذیرفته می‌شود، اما نه تأیید تاپیک است و نه تأیید دریافت از سوی کاربر. در نامزد توسعه، در میان‌برهای متصلِ ارسال متن و رسانه، مدل Message واقعیِ برگشتی (حتی زیرکلاس آن) نباید شناسهٔ صریح `message_id` یا `chat.id` در دادهٔ خامِ متفاوت یا غیرصحیح نسبت به مدل داشته باشد. این بررسی هنگام بازسازی زیرکلاس نیز حفظ می‌شود. نبودن شناسهٔ خام همچنان قابل قبول است، اما تأیید مستقل مقصد نیست؛ رسیدهای سفارشیِ غیر Message مشمول این بررسی هویت خام نیستند. پاسخ نوع‌دار `send_text()`، `forward_message()` و `send_invoice()` برای مقصد عدد یا رشتهٔ رقم‌های انگلیسی با منفی اختیاری بررسی می‌شود؛ مقصد نام‌دار قابل تطبیق عددی نیست. عدم انطباق بعد از درخواست `ResponseError` می‌دهد، نه تأیید «ارسال نشده». [نمونهٔ ارسال و ویرایش](client.md#send-text)
+در تلگرام بومی، `disable_web_page_preview` (فقط bool دقیق) در ارسال نوع‌دار متن و ویرایش وابستهٔ متن به `link_preview_options={"is_disabled": ...}` تبدیل می‌شود؛ گزینهٔ بومی را ترجیح دهید و دو شکل را ترکیب نکنید. `send_message` و `bot.call` خام تغییر نمی‌کنند.
 
-در میان‌برهای `message.delete()`، `pin()`، `unpin()`، `forward_to()` و `copy_to()` هم شناسهٔ عددیِ پیام و گفتگوی مبدأ از خود پیام گرفته می‌شود؛ اگر مدل را دستی با شناسهٔ رشته‌ای یا بولی ساخته باشید، پیش از فراخوانی کلاینت خطا می‌گیرید. مقصدی که صریحاً به `forward_to()` یا `copy_to()` می‌دهید مستقل است و هنوز می‌تواند شناسهٔ عددی یا نام کاربری معتبر باشد.
+داخل هندلر، `await message.answer(text)` پیام جداگانه می‌سازد و `await message.reply(text)` پیش‌فرض شناسهٔ همان پیام را اضافه می‌کند. هر دو تاپیک معتبر ورودی را پیش‌فرض به ارث می‌برند. اگر شناسهٔ تاپیکِ ورودی شکل نامعتبر داشته باشد یا برای حذف تاپیکِ موجود `message_thread_id=None` بدهید، پیش از ارسال خطا می‌گیرید؛ این خطا را با ارسال به گفت‌وگوی عمومی دور نزنید. گفتگوی پیام ورودی باید شناسهٔ عددی داشته باشد و متن ارسالی باید رشتهٔ غیرخالی با Unicode معتبر باشد؛ بررسی متن حتی پیش از فراخوانی کلاینت سفارشی انجام می‌شود. `answer()` و `reply()` نتیجهٔ برگشتی را فقط با شناسهٔ همان گفتگو می‌پذیرند؛ برای مقصد دیگری مثل `@username` از `bot.send_text()` استفاده کنید. در میان‌برهای متصل به پیام، دادن `chat_id` در گزینه‌ها مجاز نیست؛ حتی با کلاینت سفارشی پیش از درخواست رد می‌شود. اگر `reply()` قرار است به‌طور پیش‌فرض به همان پیام پاسخ دهد، شناسهٔ پیام مبدأ هم باید عدد صحیح باشد؛ تعیین صریح شناسهٔ پاسخ یا `None` برای بدون نقل پیام مانند قبل کار می‌کند. شناسه‌های صریح پاسخ و تاپیک در ارسال متن و رسانه، حتی با کلاینت سفارشی، پیش از فراخوانی باید از نوع عدد صحیح یا `None` باشند (تاپیک موجود را نمی‌توان حذف کرد). در `send_text()` و میان‌برهای تایپ‌دار متن، اگر تاپیک مشخصی خواسته‌اید، شناسهٔ تاپیکِ صریح و غیر null در پاسخ باید عدد صحیحِ برابر با شناسهٔ درخواستی باشد؛ در غیر این صورت `ResponseError` می‌گیرید. نبودن فیلد تاپیک یا مقدار null پذیرفته می‌شود، اما نه تأیید تاپیک است و نه تأیید دریافت از سوی کاربر. در نامزد توسعه، در میان‌برهای متصلِ ارسال متن و رسانه، مدل Message واقعیِ برگشتی (حتی زیرکلاس آن) نباید شناسهٔ صریح `message_id` یا `chat.id` در دادهٔ خامِ متفاوت یا غیرصحیح نسبت به مدل داشته باشد. این بررسی هنگام بازسازی زیرکلاس نیز حفظ می‌شود. نبودن شناسهٔ خام همچنان قابل قبول است، اما تأیید مستقل مقصد نیست؛ رسیدهای سفارشیِ غیر Message مشمول این بررسی هویت خام نیستند. پاسخ نوع‌دار `send_text()`، `forward_message()` و `send_invoice()` برای مقصد عدد یا رشتهٔ رقم‌های انگلیسی با منفی اختیاری بررسی می‌شود؛ مقصد نام‌دار قابل تطبیق عددی نیست. در مسیر نوع‌دار بومی تلگرام، مقصد رشتهٔ عددی ASCII (حداکثر ۶۴ نویسه، بدون + یا فاصله، شناسهٔ ناصفر و محدود) یا @username مستند و یا عدد صحیح ناصفر محدود است؛ صفرهای ابتدایی رشته تغییر نمی‌کنند. رسید نوع‌دار حتی برای نام کاربری باید شناسهٔ عددی معتبر داشته باشد، هرچند تطبیق مستقل خود نام ممکن نیست. عدم انطباق بعد از درخواست `ResponseError` می‌دهد، نه تأیید «ارسال نشده». [نمونهٔ ارسال و ویرایش](client.md#send-text)
+
+در تلگرام بومی با متدهای اصلی، ارسال نوع‌دار متن و ویرایش متن معمولی/اینلاین از مسیر محافظت‌شده بهره می‌برند: JSON معتبر UTF-8، رد کلید تکراری در پاسخ، خطای سرویس خنثی بدون متن خصوصی. این حفاظت تضمین حریم خصوصی نیست، و مسیر خام یا بازنویسی سفارشی بدون تغییر است.
+
+در تلگرام بومی، شناسهٔ نوع‌دار پیام، شناسهٔ صریح پاسخ قدیمی یا تو‌در‌تو و شناسهٔ تاپیکِ غیرNone از جمله ارسال متن، رسانه، نظرسنجی، وضعیت گفتگو و ویرایش یا حذف تاپیک، باید عدد صحیح واقعی مثبت و کوچک‌تر از ۲ به توان ۶۳ باشد؛ شکل نامعتبر پیش از درخواست رد می‌شود. در `reply_parameters` صریح نیز همین قاعده برای message_id برقرار است؛ chat_id اختیاری داخل آن نشانی عددی/نام معتبر و allow_sending_without_reply باید bool واقعی باشد. ترکیب allow_sending_without_reply=True با chat_id صریح رد می‌شود؛ پاسخ بین گفتگوها با False یا بدون این گزینه فقط شکل درخواست است، نه مجوز. None در مسیر قدیمی رفتار پیشین را حفظ می‌کند و مسیر خام دست‌نخورده است.
+
+در میان‌برهای `message.delete()`، `pin()`، `unpin()`، `forward_to()` و `copy_to()` هم شناسهٔ عددیِ پیام و گفتگوی مبدأ از خود پیام گرفته می‌شود؛ اگر مدل را دستی با شناسهٔ رشته‌ای یا بولی ساخته باشید، پیش از فراخوانی کلاینت خطا می‌گیرید. مقصدی که صریحاً به `forward_to()` یا `copy_to()` می‌دهید مستقل است و هنوز می‌تواند شناسهٔ عددی یا نام کاربری معتبر باشد. در تلگرام بومی، آدرس گفتگو باید شناسهٔ عددی ناصفر کوچک‌تر از ۲ به توان ۵۲ از نظر قدرمطلق داشته باشد؛ دادهٔ خام گفتگوی حاضر باید شناسه و نوع مستند منطبق گزارش کند. عملیات وابسته به پیام شناسهٔ صحیح مثبت کوچک‌تر از ۲ به توان ۶۳ و تطبیق دادهٔ خام حاضر را می‌خواهند. ارسال سادهٔ answer فقط به نشانی معتبر گفتگو وابسته است و ممکن است با message_id=0 به‌طور عمدی پذیرفته شود؛ این مقدار نشانی پیام معتبر نیست. مقصد از دادهٔ دیگری حدس زده نمی‌شود.
 
 ## ارسال رسانه‌های دیگر
 
@@ -92,9 +98,9 @@
 ## استیکر، نظر و بخش‌های مشخص‌شدهٔ پیام
 
 - `await bot.upload_sticker_file(user_id, sticker: Path)` مقدار خام result را برمی‌گرداند؛ فرمت و اندازه را طبق [راهنمای بستهٔ استیکر](media.md) بررسی کنید.
-- `await bot.create_new_sticker_set(user_id, name, title, stickers)` و `await bot.add_sticker_to_set(user_id, name, sticker)` خروجی bool دارند. اجزای InputSticker باید ساختار خام تأییدشده باشند؛ مرجع بله فیلدهای داخلی را اعلام نکرده است.
-- `await bot.ask_review(user_id, delay_seconds)` خروجی bool درخواست را برمی‌گرداند؛ دریافت نظر را تضمین نمی‌کند. درخواست کاربر باید صریح باشد. [راهنمای کلاینت](client.md).
-- `MessageEntity(type, offset, length)` موقعیت برحسب واحد UTF-16 را نگه می‌دارد؛ `entity.extract(text)` متن اصلی آن بازه یا `None` می‌دهد. `message.entities` و `message.typed_caption_entities` مجموعهٔ مدل‌ها را می‌دهند؛ `message.caption_entities` خامِ قبلی حفظ شده است.
+- `await bot.create_new_sticker_set(user_id, name, title, stickers)` و `await bot.add_sticker_to_set(user_id, name, sticker)` خروجی bool دارند. اجزای InputSticker باید ساختار خام تأییدشده باشند؛ مرجع بله فیلدهای داخلی را اعلام نکرده است. تلگرام format و emoji_list را برای InputSticker می‌خواهد و نام بسته باید پسوند _by_<bot_username> معتبر داشته باشد؛ نوع فایل آپلود براساس پسوند مجاز تعیین می‌شود. [راهنمای تلگرام](telegram.md)
+- `await bot.ask_review(user_id, delay_seconds)` مختص بله است (در تلگرام پیش از درخواست رد می‌شود) و خروجی bool درخواست را برمی‌گرداند؛ دریافت نظر را تضمین نمی‌کند. درخواست کاربر باید صریح باشد. [راهنمای کلاینت](client.md).
+- `MessageEntity(type, offset, length)` موقعیت برحسب واحد UTF-16 را نگه می‌دارد؛ `entity.extract(text)` متن اصلی آن بازه یا `None` می‌دهد. `message.entities` و `message.typed_caption_entities` مجموعهٔ مدل‌ها را می‌دهند؛ `message.caption_entities` خامِ قبلی حفظ شده است. در مدل نوع‌دار تلگرام، `url` برای text_link، `user` برای text_mention، `language` برای pre و `custom_emoji_id` برای custom_emoji در صورت اعتبار ساختاری خوانده می‌شوند؛ مقدار نامعتبر یا غایب None است. این داده‌ها مجوز، امنیت URL یا هویت را تأیید نمی‌کنند.
 - `message.entity_texts(kind=None, *, caption=False)` قطعه‌های معتبر را به‌ترتیب ورود و در صورت تعیین `kind` فقط با تطبیق دقیق نوع می‌دهد. `message.entity_types(*, caption=False)` نوع‌های یکتای دارای قطعهٔ معتبر را به‌ترتیب نخستین رخداد می‌دهد. این دو ابزار محلی‌اند و از متن بدون متادیتا منشن یا هشتگ حدس نمی‌زنند. [مثال فارسی متن و کپشن](reading-message.md)
 
 ## پاسخ‌های رسانه‌ای از روی Message
@@ -103,20 +109,22 @@
 | --- | --- |
 | `answer_photo`، `answer_video`، `answer_document`، `answer_audio`، `answer_voice`، `answer_animation` | `Message` در همان گفتگو و تاپیک پیش‌فرض، بدون ارجاع به پیام ورودی. |
 | `reply_photo`، `reply_video`، `reply_document`، `reply_audio`، `reply_voice`، `reply_animation` | `Message` با همان مقصد پیش‌فرض و شناسهٔ پیام برای پاسخ. گزینه‌های هر خانواده را طبق نوع رسانه استفاده کنید؛ انیمیشن در این میان‌برها کپشن نمی‌گیرد. |
-| `answer_contact` / `reply_contact` و `answer_location` / `reply_location` | `Message`، فقط روی پیام بدون تاپیک. |
-| `answer_media_group` / `reply_media_group` | `list[Message]` با آلبوم عکس و ویدیو، فقط روی پیام بدون تاپیک. |
-| `answer_sticker` | `Message` بدون ارجاع به پیام ورودی، فقط روی پیام بدون تاپیک؛ میان‌بر `reply_sticker` وجود ندارد. |
+| `answer_contact` / `reply_contact` و `answer_location` / `reply_location` | `Message`؛ در بله فقط پیام بدون تاپیک، در تلگرام بومی حفظ تاپیک معتبر پیام ورودی. |
+| `answer_media_group` / `reply_media_group` | `list[Message]` با آلبوم عکس و ویدیو؛ بله فقط روی پیام بدون تاپیک، تلگرام بومی تاپیک معتبر را حفظ می‌کند. |
+| `answer_sticker` / `reply_sticker` | `Message` بدون/با ارجاع به پیام ورودی؛ در تلگرام بومی هر دو تاپیک معتبر را حفظ می‌کنند و reply_markup اختیاری دارند. بله فقط answer_sticker بی‌تاپیک و بدون این گزینه. |
 
 برای عکس، ویدیو و سند، میان‌بر `reply_*` گزینه‌های کلیدی متد مربوط را می‌پذیرد. اگر شناسهٔ تاپیک را صریح می‌دهید، نوع صحیح و مقصد مجاز را جداگانه بررسی کنید؛ `None` برای جا انداختن تاپیک موجود پذیرفته نمی‌شود. رسانه‌های بدون پشتیبانی تاپیک، به‌جای رفتن به گفت‌وگوی عمومی خطای محلی می‌دهند. [مثال انتخاب مقصد](media-routing-practice.md)
 
 ## مشاهدهٔ کیف پول
 
-- `await bot.inquire_transaction(transaction_id: str) -> Transaction` یک درخواست فقط‌خواندنی انجام می‌دهد و مدل دارای id، status، user_id، amount به ریال و created_at خام برمی‌گرداند. وضعیت ناشناخته موفقیت نیست.
+ساخت صورتحساب با `send_invoice` یا `create_invoice_link` فقط مختص کیف پول بله است؛ در تلگرام پیش از درخواست رد می‌شود، زیرا قرارداد تلگرام ارز صریح می‌خواهد. تبدیل خودکار ارز یا مبلغ نداریم و `bot.call()` خام صرفاً پارامترهای صریح فراخواننده را می‌فرستد؛ پرداخت نوع‌دار تلگرام به‌صورت کامل پشتیبانی نمی‌شود.
+
+- `await bot.inquire_transaction(transaction_id: str) -> Transaction` مختص بله است (در تلگرام پیش از درخواست رد می‌شود) و یک درخواست فقط‌خواندنی انجام می‌دهد و مدل دارای id، status، user_id، amount به ریال و created_at خام برمی‌گرداند. وضعیت ناشناخته موفقیت نیست.
 - `message.invoice`، `message.successful_payment` و `update.pre_checkout_query` مدل‌های اختیاری برای خواندن داده هستند؛ در دادهٔ ناقص None. پیش‌پرداخت و نتیجهٔ مینی‌اپ مدرک پرداخت نیست. هندلر مستقل `on_pre_checkout_query` اختیاری است؛ خودش هیچ تصمیم مالی یا پاسخی نمی‌فرستد. [فیلدها و محدودیت‌ها](client.md).
 
 ## آلبوم عکس و ویدیو
 
-`AlbumPhoto(media: str | Path, caption=None)` و `AlbumVideo(media: str | Path, caption=None, width=None, height=None, duration=None, thumbnail=None)` مدل ورودی آلبوم هستند. برای فایل محلی `Path` و برای شناسه یا URL رشته بدهید. `await bot.send_media_group(chat_id, media, *, reply_to_message_id=None)` پس از یک درخواست موفق، فهرست مدل‌های `Message` را به ترتیب پاسخ می‌دهد.
+`AlbumPhoto(media: str | Path, caption=None)` و `AlbumVideo(media: str | Path, caption=None, width=None, height=None, duration=None, thumbnail=None)` مدل ورودی آلبوم هستند. برای فایل محلی `Path` و برای شناسه یا URL رشته بدهید. `await bot.send_media_group(chat_id, media, *, reply_to_message_id=None, message_thread_id=None)` پس از یک درخواست موفق، فهرست مدل‌های `Message` را به ترتیب پاسخ می‌دهد. گزینهٔ تاپیک فقط در تلگرام بومی با شناسهٔ صحیح مثبت و آلبوم ۲ تا ۱۰ آیتم پذیرفته می‌شود؛ رسید هر آیتم با تاپیک صریح تطبیق می‌خورد.
 
 قبل از باز کردن اولین فایل، همهٔ آیتم‌ها، زیرنویس تا ۱۰۲۴ نویسه، ابعاد یا مدت صحیح نامنفی و مسیر فایل عادی بررسی می‌شوند. بندانگشتی فقط برای ویدیوی محلی و با `Path` محلی پذیرفته می‌شود؛ کتابخانه محتوای فایل را برای JPEG یا حجم و ابعاد آن بررسی نمی‌کند. اگر بندانگشتی مورد دوم پیدا نشود، درخواست آلبوم فرستاده نمی‌شود؛ باز نشدن یک فایل در مرحلهٔ بعدی هم باعث بسته‌شدن فایل‌های بازشدهٔ قبلی می‌شود. `attach://...` را دستی نفرستید و مسیر را فقط از منبع مورداعتماد انتخاب کنید. پذیرفته شدن بررسی محلی، پذیرش در بله یا رسیدن رسانه را تضمین نمی‌کند. [مثال و محدودیت‌های آلبوم](media.md)
 
@@ -130,13 +138,13 @@
 | --- | --- |
 | `Chat` | `id`، `type`، `title`، `username`، `first_name` و `last_name` |
 | `BotCommand` | نام فرمان در `command` و توضیح آن در `description`. [ثبت و خواندن منوی فرمان‌ها](client.md) |
-| `ChatFullInfo` | خروجی `bot.get_chat()`، شامل فیلدهای `Chat` و `photo`، `bio`، `description`، `invite_link`، `linked_chat_id` و `raw` |
+| `ChatFullInfo` | خروجی `bot.get_chat()`، شامل فیلدهای `Chat` و `photo`، `bio`، `description`، `invite_link`، `linked_chat_id` (در تلگرام عدد صحیح معتبرِ گزارش‌شده به رشته تبدیل می‌شود) و `raw`؛ در تلگرام available_reactions تاپل مستقل (خالی صریح→ ()، غایب/خراب None)، is_forum/is_direct_messages بولی یا None؛ شناسه و نوع معتبر و تطبیق مقصد عددی، نه اثبات نام کاربری یا مجوز. |
 | `ChatPhoto` | `small_file_id` و `big_file_id` فقط برای دانلود و تا زمان تغییر عکس گفتگو قابل استفاده‌اند؛ `small_file_unique_id` و `big_file_unique_id` برای شناسایی هستند، نه دانلود یا ارسال مجدد. [مرجع بله](https://docs.bale.ai/#chatphoto) |
 | `ForumTopic` | خروجی `bot.create_forum_topic(chat_id, name)`، شامل `message_thread_id: int` و `name: str`. [مثال ساخت تاپیک](client.md) |
 | `ForumTopicCreated` | رویداد ساخت تاپیک از `message.forum_topic_created`، با دادهٔ خام در `raw`. [مثال خوش‌آمدگویی](client.md) |
-| `ChatMember` | نقش فعلی، مدل `User` و مجوزهای عضو. از `bot.get_chat_member()` یا در فهرست `bot.get_chat_administrators()` در دسترس است |
+| `ChatMember` | نقش فعلی، مدل `User` و مجوزهای عضو. از `bot.get_chat_member()` یا در فهرست `bot.get_chat_administrators()` در دسترس است؛ در تلگرام can_be_edited فقط bool واقعی مدیر، until_date برای restricted/kicked نامنفی (صفر نامحدود) و member مثبت برای اشتراک، وگرنه None؛ نه مجوز یا انقضای قطعی. |
 | `ChatPermissionReport` | گزارش محلی `granted`، `denied`، `unknown` و `all_granted` از `member.check_permissions(*names)`. |
-| `User` | مدل کاربر. از `message.sender`، `callback.sender` و پیام‌های سرویس [ورود و خروج عضو](filters.md#membership-events) در دسترس است |
+| `User` | مدل کاربر. از `message.sender`، `callback.sender` و پیام‌های سرویس [ورود و خروج عضو](filters.md#membership-events) در دسترس است؛ در نتیجهٔ نوع‌دار get_me_user تلگرام، can_read_all_group_messages و supports_inline_queries به‌شکل bool یا None گزارش می‌شوند. |
 | `PhotoSize` | `file_id`، `file_unique_id`، `width`، `height` و `file_size` اختیاری. از طریق `message.photo` در دسترس است |
 | `Video` | شناسه‌ها، ابعاد، مدت و اطلاعات اختیاری فایل. از طریق `message.video` در دسترس است |
 | `Audio` | شناسه‌های فایل، مدت، عنوان، نام، MIME و حجم اختیاری؛ از `message.audio` |
@@ -147,9 +155,10 @@
 | `File` | خروجی `await bot.get_file(file_id)`، شامل `file_id`، `file_unique_id`، حجم، مسیر و پاسخ خام |
 | `Message` | `update_id: int \| None` (شناسهٔ رویداد ورودی، نه پیام)، `message_id`، `chat: Chat`، `text: str \| None`، `command_args: str`، `reply_to_message: Message \| None` و `raw`. متد `reply(text, **params)` ناهمگام است و مدل پیام ارسال‌شده را می‌دهد |
 | `MessageHandle(bot, *, chat_id, message_id, thread_id=None)` | آدرس محلی ثابت پیام ذخیره‌شده، بدون شبکه؛ نه تأیید مالکیت یا وجود. |
-| `MessageHandle.from_message(message)` | گرفتن شناسه‌های گزارش‌شدهٔ Message نوع‌دار و همان Bot بدون شبکه. |
-| `MessageHandle.to_dict()` | نشانی مستقل نسخهٔ ۱ برای بله و نسخهٔ ۲ با platform برای تلگرام، بدون Bot یا محتوای پیام. |
+| `MessageHandle.from_message(message)` | گرفتن شناسه‌های گزارش‌شدهٔ Message نوع‌دار و همان Bot بدون شبکه. تلگرام: زمینهٔ عادی، نشانگر موضوع حاضر دقیقاً True همراه شناسهٔ مثبت موضوع؛ زمینهٔ ویژه یا اطلاعات ناقص رد می‌شود. |
+| `MessageHandle.to_dict()` | نشانی مستقل نسخهٔ ۱ برای بله و نسخهٔ ۲ با platform برای تلگرام، بدون Bot یا محتوای پیام. تلگرام شناسهٔ مثبت پیام، شناسهٔ ناصفر گفتگو با قدرمطلق کمتر از ۲ به توان ۵۲ و در صورت تعیین تاپیک، شناسهٔ مثبت صحیح آن می‌خواهد؛ هنگام ساخت از پیام، مختصات گزارش‌شدهٔ خام با مدل سازگار بررسی می‌شوند. |
 | `MessageHandle.from_dict(bot, payload)` | بازسازی نشانی ثابت با Bot هم‌بستر صریح، بدون شبکه؛ حساب همان ربات مسئولیت برنامه‌نویس است، نه تأیید مالکیت. |
+| زمینهٔ ویژهٔ تلگرام | حضور هر یک از کلیدهای `business_connection_id`، `guest_query_id`، `direct_messages_topic`، `direct_messages_topic_id` ، `chat.is_direct_messages`، `receiver_user` یا `ephemeral_message_id`، حتی با مقدار null یا خراب، در عملیات وابسته به پیام، state، نرخ، پرسش و آلبوم زمینهٔ عادی محسوب نمی‌شود؛ مقصد ناخواسته حدس زده نمی‌شود. شناسهٔ موضوع گفتگوی مستقیم کانال با تاپیک forum تفاوت دارد؛ پارامترهای ویژه و انتخاب‌گرهای ارسال موقت در میان‌بر وابسته به پیام و متدهای عادی Bot نوع‌دار متن/رسانه پیش از شبکه رد می‌شوند؛ رسیدهای نوع‌دار متن، رسانه، مخاطب، مکان یا فوروارد با زمینهٔ ویژه حتی بدون تاپیک پذیرفته نیستند. مسیر خام send_message و bot.call تغییر نکرده؛ reply_parameters غیرقابل‌بررسی یا دارای ephemeral_message_id نیز پذیرفته نیست. پاسخ عادی به پیام خصوصی موقت ممکن است محتوای آن را عمومی کند؛ حفاظت SDK تضمین حریم خصوصی نیست. پاسخ مستقل کلیک و پردازش خام باقی می‌ماند. |
 | `Message.inline_keyboard` | منوی اینلاین گزارش‌شده، تازه و مستقل؛ نوع پشتیبانی‌نشده یا خراب None. |
 | `MessageHandle.edit_text(text, **params)` | ویرایش واقعی متن در مقصد ثابت؛ markup غایب ارسال نمی‌شود. |
 | `MessageHandle.edit_caption(caption, **params)` | ویرایش کپشن در آدرس ثابت؛ هیچ کش محلی ندارد. |
@@ -157,11 +166,12 @@
 | `MessageHandle.delete()` | درخواست حذف پیام در آدرس ذخیره‌شده، با مجوز برنامه و بله. |
 | `MessageHandle.pin()` | درخواست سنجاق پیام معین، با مجوز. |
 | `MessageHandle.unpin()` | درخواست برداشتن سنجاق همان پیام، با مجوز. |
-| `MessageHandle.forward_to(chat_id)` | فوروارد صریح پیام ذخیره‌شده به مقصد انتخابی؛ Message. |
-| `MessageHandle.copy_to(chat_id)` | کپی صریح پیام ذخیره‌شده به مقصد انتخابی؛ شناسهٔ عددی پیام. |
+| `MessageHandle.forward_to(chat_id, *, message_thread_id=None)` | فوروارد صریح پیام ذخیره‌شده به مقصد انتخابی؛ Message. |
+| `MessageHandle.copy_to(chat_id, *, message_thread_id=None)` | کپی صریح پیام ذخیره‌شده به مقصد انتخابی؛ شناسهٔ عددی پیام. |
 | `MessageHandle.reply_text(text, *, reply_markup=None)` | پاسخ متنی به آدرس ثابت پیام ذخیره‌شده؛ Message، با مقصد و تاپیک همان handle. |
 | `MessageHandle.reply_media(kind, media, *, caption=None, reply_markup=None)` | پاسخ بومی عکس، ویدیو یا سند به آدرس ذخیره‌شده؛ Message. |
-| `MessageHandle.reply_media_group(media)` | پاسخ آلبومی photo/video به پیام ذخیره‌شده؛ list[Message]، فقط بدون تاپیک تعیین‌شده. |
+| `MessageHandle.reply_media_group(media)` | پاسخ آلبومی photo/video به پیام ذخیره‌شده؛ list[Message]، بله بدون تاپیک و تلگرام بومی با حفظ تاپیک معتبر. |
+| `Message.reply_to_message` | در تلگرام بومی، فقط پیام متصل عادی با شناسه و تاریخ صحیح مثبت، گفتگوی معتبر و تطبیق همان گفتگو/تاپیک خوانده می‌شود؛ دادهٔ ناقص، خاص یا متفاوت None است. از external_reply یا دادهٔ خام پیام دیگری حدس زده نمی‌شود. |
 | `Message.reply_sender_id` | شناسهٔ کاربری گزارش‌شدهٔ پیامِ متصل در همان گفتگوی عددی یا None؛ نه احراز هویت. |
 | `Message.reply_sender_chat_id` | شناسهٔ گفتگوی فرستندهٔ پیامِ متصل در همان گفتگو یا None؛ نه مقصد یا مبدأ فوروارد. |
 | `Message.date` | زمان گزارش‌شدهٔ ارسال به ثانیهٔ یونیکس، `int` یا `None`؛ نه ساعت واقعی یا زمان فوروارد. [راهنما](reading-message.md) |
@@ -213,17 +223,34 @@
 | `Message.command_int_arg(*, minimum=None, maximum=None)` | خواندن عددِ تنها بعد از فرمان، شامل ارقام فارسی؛ عدد معتبر در بازه یا `None`. [راهنما](routing.md) |
 | `CallbackQuery` | `update_id: int \| None` (شناسهٔ رویداد ورودی)، `id`، `data: str \| None` و `raw`. متد ناهمگام `answer(text=None, *, show_alert=False)` نتیجهٔ بولی را برمی‌گرداند. [حالت‌های پاسخ](callbacks.md) |
 | `CallbackQuery.message_thread_id` | شناسهٔ صحیح تاپیک پیام متصل یا None؛ نه شناسهٔ کلیک‌کننده. |
+| `CallbackQuery.inline_message_id` / `chat_instance` | فرادادهٔ رشته‌ایِ معتبر گزارش‌شده در تلگرام یا None؛ نه شناسهٔ عددی گفتگو، نه مجوز یا نشانی پیام متصل. بدون ویرایش خودکار پیام اینلاین. حضور کلید inline_message_id حتی با مقدار null یا خراب در کلیک دارای پیام متصل، نشانی مبهم است و callback.message برابر None می‌شود. در تلگرام، وجود sender_chat حتی null در کلیک نیز مانع خواندن فرستندهٔ کاربر است؛ پیام متصل به شناسهٔ صحیح مثبت، تاریخ مثبت و گفتگوی معتبر با نوع مستند و شناسهٔ ناصفر نیاز دارد. پاسخ مستقل کلیک/دادهٔ خام برقرار است. |
+| `CallbackQuery.edit_inline_text(text, *, reply_markup=..., **params)` | ویرایش صریح هدف اینلاین معتبر تلگرام بومی، بدون پیام متصل، زمینهٔ ویژه یا حدس از chat_instance؛ فقط True صریح. پاسخ به کلیک، مجوز یا تکرار خودکار نیست. |
 | `CallbackQuery.delete_attached_message()` | await bool؛ درخواست حذف پیام متصل، نه پاسخ به کلیک. |
 | `CallbackQuery.pin_attached_message()` | await bool؛ درخواست سنجاق همان پیام. |
 | `CallbackQuery.unpin_attached_message()` | await bool؛ درخواست برداشتن سنجاق همان پیام. |
-| `CallbackQuery.is_for_message(message_id, *, chat_id, thread_id=None)` | bool تطبیق دقیق آدرس پیام متصل؛ شرط تاپیک اختیاری، None بدون محدودیت تاپیک؛ نه مجوز یا استعلام. |
+| `CallbackQuery.is_for_message(message_id, *, chat_id, thread_id=None)` | bool تطبیق دقیق آدرس پیام متصل؛ شرط تاپیک اختیاری، None بدون محدودیت انتخابی تاپیک؛ در تلگرام مختصات نامعتبر از جمله تاپیک خراب حتی بدون شرط صریح تطبیق ندارد. نه مجوز یا استعلام. |
 | `Contact` | مدل کارت مخاطب؛ `phone_number`، `first_name`، `last_name` و `user_id` اختیاری از طریق `message.contact`؛ در نامزد محلی، `contact.full_name` برای نمایش نام‌های موجود یا `None` (نه اثبات هویت فرستنده). |
-| `Location` | `latitude` و `longitude`؛ از طریق `message.location` |
+| `Location` | `latitude` و `longitude`؛ از طریق `message.location`. در تلگرام فرادادهٔ اختیاریِ معتبر `horizontal_accuracy`، `live_period`، `heading` و `proximity_alert_radius` نیز خوانده می‌شود؛ مقدار غایب یا خراب None است، نه ردیابی فعال یا محاسبهٔ انقضا. |
+| `Dice` | نتیجهٔ گزارش‌شدهٔ تلگرام بومی از `message.dice`: `emoji` و `value` در بازهٔ معتبر همان نماد، یا None برای دادهٔ نامعتبر؛ نه ایجاد تاس یا تضمین عدالت. |
+| `bot.send_dice(chat_id, emoji="🎲", *, message_thread_id=None, reply_to_message_id=None)` | فقط تلگرام بومی؛ ارسال صریح یک تاس، Message دارای Dice معتبر گزارش‌شده از سرویس. `answer_dice` و `reply_dice` تاپیک معتبر را حفظ می‌کنند؛ بدون تولید نتیجهٔ محلی، تضمین عدالت یا شرط‌بندی. |
+| `Poll` / `PollOption` | نمای گزارش‌شدهٔ نظرسنجی تلگرام بومی از `message.poll`؛ پرسش، گزینه‌ها (سقف محلی ۱۲۸)، شمار رأی، وضعیت، نوع و اندیس‌های صحیح اختیاری `correct_option_ids` برای quiz. صفر شمار ممکن است نامعلوم باشد؛ نه ایجاد نظرسنجی، نه احراز رأی یا هویت. |
+| `bot.send_poll(chat_id, question, options, *, is_anonymous=None, allows_multiple_answers=None, message_thread_id=None)` | فقط تلگرام بومی؛ نظرسنجی عادی متنی، ۱ تا ۱۲ گزینهٔ اولیه، پرسش تا ۳۰۰ و گزینه تا ۱۰۰ نویسه؛ Message دارای Poll معتبر در زمینهٔ عادی؛ پرسش و ترتیب گزینه‌های گزارش‌شده باید با درخواست مطابق باشند. اختلاف پس از درخواست خطاست، نه مجوز تکرار. بدون حمایت از quiz، رأی خودکار یا مدیریت چرخهٔ عمر. |
+| `bot.stop_poll(chat_id, message_id)` / `message.stop_poll()` | فقط تلگرام بومی؛ یک درخواست صریح برای بستن نظرسنجی و دریافت Poll بسته. میان‌بر متصل شناسهٔ Poll اولیه را تطبیق می‌دهد؛ مسیر مستقیم چنین مبنایی ندارد. پیام قبلی دست‌نخورده، بدون بستن یا تکرار خودکار. |
+| `PollAnswer` | `update.telegram_poll_answer()` در رویداد مستقل ناشناختهٔ تلگرام، poll_id و option_ids (خالی یعنی پس‌گرفتن رأی)، تنها یکی از user یا voter_chat و شناسه‌های پایدار اختیاری؛ `update.telegram_poll()` وضعیت Poll مستقل می‌دهد. نه تأیید هویت یا مجوز رأی. |
+| `ChatMemberChange` | `update.telegram_chat_member_change(own_bot=False)`؛ گزارش chat_id، actor، target_user_id، وضعیت قبل/بعد، تاریخ و پرچم‌های اختیاری عضویت. True شاخهٔ my_chat_member را می‌خواند، نه اثبات حساب هدف. فقط آپدیت ناشناختهٔ تلگرام بومی، بدون شبکه یا تصمیم مدیریتی. |
+| `ReactionType` / `MessageReactionChange` | `update.telegram_message_reaction()`؛ تغییر واکنش گزارش‌شده در پیام، old/new و یکی از user یا actor_chat؛ نماد عادی/سفارشی/paid، نه احراز هویت یا پرداخت. |
+| `ReactionCount` / `MessageReactionCounts` | `update.telegram_message_reaction_count()`؛ شمار تجمیعی گزارش‌شده و نوع واکنش، بدون فرد؛ با احتمال تأخیر سرویس، نه شمار زنده یا تضمین پرداخت. |
+| `bot.set_message_reaction(chat_id, message_id, emoji, *, is_big=False)` / `message.set_reaction(emoji, *, is_big=False)` | فقط تلگرام بومی؛ ثبت صریح یک واکنش استاندارد یا حذف با None، نتیجه bool. میان‌بر پیام عادی، بدون واکنش سفارشی/paid، تعیین مجوز با سرویس. |
+| `ChatJoinRequest` | `update.telegram_chat_join_request()`؛ درخواست مستقل گزارش‌شدهٔ تلگرام شامل chat_id، user، user_id، date، user_chat_id موقت و bio اختیاری. لینک دعوت در raw می‌ماند؛ نه تماس، تأیید درخواست یا احراز هویت. |
+| `InlineQuery` / `ChosenInlineResult` | `update.telegram_inline_query()` و `update.telegram_chosen_inline_result()`؛ جست‌وجوی گزارش‌شده با query_id/user/query/offset و chat_type اختیاری یا انتخاب گزارش‌شده با result_id/user/query و inline_message_id اختیاری. موقعیت در raw، بدون پاسخ، ویرایش، پیگیری یا مجوز خودکار. |
+| `InlineArticle(id, title, text)` / `bot.answer_inline_query(inline_query_id, results, *, cache_time=0, is_personal=True)` | فقط تلگرام بومی؛ ارسال صریح صفر تا ۵۰ گزینهٔ متنی ثابت و شناسهٔ یکتا. پیش‌فرض بدون کش، شخصی و بدون پیش‌نمایش لینک؛ نه مجوز یا تضمین محرمانگی. |
+| `bot.approve_chat_join_request(chat_id, user_id)` / `bot.decline_chat_join_request(chat_id, user_id)` | فقط تلگرام بومی، پذیرش/رد صریح درخواست عضویت با مجوز can_invite_users. نتیجه bool؛ از user_id استفاده کنید، نه user_chat_id موقت، و تصمیم اپراتور مجاز را جداگانه بگیرید. |
+| `bot.restrict_chat_member(chat_id, user_id, permissions, *, until_date=None, use_independent_chat_permissions=True)` | فقط تلگرام بومی؛ جایگزینی کامل ۱۶ پرچم bool عضو سوپرگروه، نه patch. None یعنی نامحدود؛ تاریخ محدود با حاشیهٔ زمانی محلی بررسی می‌شود. همهٔ True برای رفع محدودیت؛ مجوز و تصمیم اپراتور مستقل است. [راهنما](telegram-management.md) |
 | `WebAppData` | `data: str` دادهٔ خام و غیرقابل‌اعتماد مینی‌اپ؛ از طریق `message.web_app_data` |
 | `WebAppData.parse_json()` | WebAppJSONResult از پردازش صریح شیء JSON محدود؛ payload تازه یا None، دلیل شکست خنثی؛ نه schema، احراز هویت یا اجرا. |
 | `Update` | `update_id`، شاخه‌های پیام تازه، ویرایش، callback و پیش‌پرداخت، و `raw`. ویژگی `kind` فقط شکل شاخهٔ محلی را دسته‌بندی می‌کند. |
 
-در نامزد توسعهٔ 0.2.8.18، `message.text_or_caption` متن موجود را در اولویت می‌گذارد وگرنه کپشن را می‌دهد. در 0.2.8.22، `message.sender_id` و `message.sender_chat_id` شناسهٔ صحیح فرستندهٔ فعلی یا `None` را بدون درخواست شبکه می‌دهند. فرستندهٔ کانالی با فرستندهٔ کاربر جایگزین نمی‌شود؛ مقصد پیام و اطلاعات فوروارد هم با شناسهٔ فرستنده اشتباه گرفته نمی‌شوند. این ویژگی‌ها به‌تنهایی مجوز کاربر را تعیین نمی‌کنند.
+در نامزد توسعهٔ 0.2.8.18، `message.text_or_caption` متن موجود را در اولویت می‌گذارد وگرنه کپشن را می‌دهد. در 0.2.8.22، `message.sender_id` و `message.sender_chat_id` شناسهٔ صحیح فرستندهٔ فعلی یا `None` را بدون درخواست شبکه می‌دهند. فرستندهٔ کانالی با فرستندهٔ کاربر جایگزین نمی‌شود؛ مقصد پیام و اطلاعات فوروارد هم با شناسهٔ فرستنده اشتباه گرفته نمی‌شوند. در تلگرام بومی، فرستندهٔ کاربر باید شناسهٔ صحیح مثبت کوچک‌تر از ۲ به توان ۵۲، is_bot دقیقاً bool و first_name معتبر داشته باشد. گفتگوی فرستنده شناسهٔ صحیح ناصفر در همین محدوده و نوع مستند می‌خواهد. وجود sender_chat حتی null یا خراب، جایگزینی با کاربر را متوقف می‌کند؛ بررسی بومی کاربر کلیک و اعضای رویداد سرویس نیز همین اعتبارسنجی را دارد. بله و تطبیق ساختاری قدیمی تغییر نکرده‌اند. این ویژگی‌ها به‌تنهایی مجوز کاربر را تعیین نمی‌کنند.
 
 ویژگی محلی `message.media_types` تاپل نام رسانه‌های شناخته‌شده را می‌دهد، نه شناسهٔ فایل: به‌ترتیب `photo`، `video`، `document`، `audio`، `voice`، `animation` و `sticker`. چند اندازهٔ عکس یک نوع است. فایل با شناسهٔ غایب، سفید یا ناسازگار، یا جای‌نگهدار آپلود، به‌عنوان رسانهٔ قابل دانلود شمرده نمی‌شود؛ دادهٔ اصلی هنوز در `raw` است. این بررسی بدون شبکه و دیسک است و در دسترس بودن فایل را تضمین نمی‌کند. با چند نوع رسانه، `download_media` حدس نمی‌زند؛ نوع موردنظر را صریح انتخاب کنید. [راهنمای رسانه](media.md)
 
@@ -248,11 +275,11 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 
 ## وضعیت موقت گفتگو
 
-`await bot.send_chat_action(chat_id, action)` یک `ChatAction` مثل `"typing"` می‌گیرد و نتیجهٔ بولی برمی‌گرداند. برای پیامِ خارج از تاپیک، `await message.send_chat_action(action)` مقصد را از همان پیام می‌گیرد؛ `await message.typing()` میان‌برِ عمل `"typing"` است. این دو میان‌بر روی پیام تاپیک‌دار پیش از درخواست خطا می‌دهند. [مثال نمایش وضعیت پیش از گزارش](client.md#typing-before-report)
+`await bot.send_chat_action(chat_id, action)` یک `ChatAction` مثل `"typing"` می‌گیرد و نتیجهٔ بولی برمی‌گرداند. برای پیامِ خارج از تاپیک، `await message.send_chat_action(action)` مقصد را از همان پیام می‌گیرد؛ `await message.typing()` میان‌برِ عمل `"typing"` است. این دو میان‌بر در بله برای پیام تاپیک‌دار پیش از درخواست خطا می‌دهند؛ در تلگرام شناسهٔ صحیح و مثبت همان تاپیک را می‌فرستند. در Bot تلگرام نیز می‌توانید message_thread_id را صریح بدهید. در میان‌برهای ارسال وابسته به پیام، نشانگر حاضر `is_topic_message` باید دقیقاً True و شناسهٔ تاپیک عدد صحیح مثبت باشد؛ null، False و دیگر مقادیر نشانگر خطا می‌دهند و ارسال به گفتگوی عمومی انجام نمی‌شود. نبودن نشانگر در پیام عادی رفتار قبلی را حفظ می‌کند. [مثال نمایش وضعیت پیش از گزارش](client.md#typing-before-report)
 
 ## تاپیک‌های گفتگوی خصوصی
 
-`message.message_thread_id` شناسهٔ تاپیک پیام دریافتی را به‌صورت `int | None` می‌دهد. [مثال خواندن شناسهٔ تاپیک](client.md)
+`message.message_thread_id` شناسهٔ تاپیک پیام دریافتی را به‌صورت `int | None` می‌دهد. `message.is_topic_message` در تلگرام فقط True صریح گزارش‌شده یا None را می‌دهد؛ تاپیک را حدس نمی‌زند. [مثال خواندن شناسهٔ تاپیک](client.md)
 
 `await bot.edit_forum_topic(chat_id, message_thread_id, name)` نام تاپیک را عوض می‌کند و نتیجهٔ بولی برمی‌گرداند. [مثال تغییر نام تاپیک](client.md)
 
@@ -283,7 +310,7 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 | `LocaleCatalog.text(key, *, language_code=None)` | انتخاب متن دقیق، سپس زبان اصلی و بعد پیش‌فرض؛ بدون ترجمه، حدس هویت یا درخواست. [راهنما](routing.md) |
 | `LocaleCatalog.coverage(*, language_code=None)` | LocaleCoverage؛ تعداد کلیدهای exact، primary، default و total، بدون متن یا استعلام. |
 | `MessageRateGate(*, max_events, window_seconds, max_keys=512)` | محدودکنندهٔ محلی پذیرش بر پایهٔ جفت کاربر فعلی/گفتگو؛ سیاست مسیر و حساب با برنامه. |
-| `MessageRateGate.admit_callback(callback)` | MessageRateDecision در همان سهمیهٔ محلی کاربرِ کلیک و گفتگوی متصل، مشترک با admit؛ نه احراز یا پاسخ. |
+| `MessageRateGate.admit_callback(callback)` | MessageRateDecision در همان سهمیهٔ محلی کاربرِ کلیک و گفتگوی متصل، مشترک با admit؛ در تلگرام دادهٔ بازیگر خراب، کلیک مبهم، زمینهٔ ویژه یا مختصات خام/نوع‌دار ناسازگار بدون مصرف سهمیه رد می‌شود؛ نه احراز یا پاسخ. |
 | `MessageRateGate.admit(message)` | MessageRateDecision با status و retry_after_seconds فقط در limited؛ تنها permitted سهمیه مصرف می‌کند. |
 | `MessageRateGate.admit_update(update)` | سهمیهٔ همان فرستنده/گفتگو در پیام، ویرایش و callback بومی؛ سایر رویدادها بدون مصرف. |
 | `MessageRateGate.inspect(*, chat_id, user_id)` | پیش‌نمایش سهمیهٔ محلی بدون مصرف یا حذف رخداد؛ نتیجهٔ بعدی رزرو نشده است. |
@@ -312,10 +339,11 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 | --- | --- |
 | `set_chat_title(chat_id, title)`، `set_chat_description(chat_id, description)`، `delete_chat_photo(chat_id)` | مقدار خام result؛ شکل خروجی در مرجع بله مشخص نشده است. متن Unicode نامعتبر پیش از درخواست رد می‌شود، بدون نمایش مقدار ورودی در خطا. |
 | `unpin_all_chat_messages(chat_id)` | bool؛ پیام‌ها حذف نمی‌شوند. |
-| `ban_chat_member(chat_id, user_id)` | bool |
+| `ban_chat_member(chat_id, user_id, *, until_date=None, revoke_messages=None)` | bool؛ زمان پایان و بازپس‌گیری پیام فقط تلگرام بومی. زمان محدود ابتدا getChat فقط‌خواندنی می‌خواهد: مقصد معتبر سوپرگروه/کانال، شناسهٔ عددی ثابت و بررسی مجدد زمان؛ ناسازگاری بدون مسدودیت رد می‌شود. None زمان را نمی‌فرستد و می‌تواند نامحدود باشد، بررسی اضافه ندارد؛ False بازپس‌گیری اجباری سرویس را غیرفعال نمی‌کند. [راهنما](telegram-management.md) |
 | `unban_chat_member(chat_id, user_id, *, only_if_banned=True)` | bool؛ پیش‌فرض از حذف عضو مسدودنشده جلوگیری می‌کند. |
-| `promote_chat_member` | bool؛ پرچم‌ها کلیدی و از پیش تعریف‌شده‌اند. [امضای دقیق](bot-api.md) |
-| `create_chat_invite_link(chat_id)`، `revoke_chat_invite_link(chat_id, invite_link)`، `export_chat_invite_link(chat_id)` | مقدار خام result؛ ساختار پاسخ مشخص نیست؛ لینک خصوصی را چاپ نکنید. |
+| `promote_chat_member` | bool؛ پرچم‌های مشترک و تلگرام‌اختصاصی صریح‌اند. در تلگرام تعیین can_restrict_members الزامی است؛ حقوق ضمنی سرویس را جداگانه بررسی کنید. [امضای دقیق](bot-api.md) |
+| `create_chat_invite_link(chat_id, *, name=None, expire_date=None, member_limit=None, creates_join_request=None)`، `revoke_chat_invite_link(chat_id, invite_link)`، `export_chat_invite_link(chat_id)` | مقدار خام result؛ ساختار پاسخ مشخص نیست؛ لینک خصوصی را چاپ نکنید. گزینه‌های جدید ایجاد لینک فقط تلگرام بومی؛ شمار عضو همزمان ۱–۹۹۹۹۹ یا درخواست عضویت، نه هر دو. [راهنما](telegram-management.md) |
+| `edit_chat_invite_link(chat_id, invite_link, *, name=None, expire_date=None, member_limit=None, creates_join_request=None)` | فقط تلگرام بومی؛ ویرایش صریح لینک غیر اصلی ساخته‌شده با همان ربات، حداقل یک تنظیم، بدون صفر برای حذف زمان یا سقف. پاسخ خام؛ مالکیت لینک، تماس، تأیید یا باز کردن خودکار ندارد. |
 | `leave_chat(chat_id)` | bool؛ بازو از گروه یا کانال خارج می‌شود. |
 
 در این جدول همهٔ متدها async هستند و به Bot تعلق دارند. عملیات فقط با فراخوانی صریح انجام می‌شود؛ مجوزها، نتایج احتمالی و هشدار تغییر لینک را در [راهنمای کلاینت](client.md) بخوانید.
@@ -349,7 +377,7 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 | `SQLiteStateStore.peek(chat_id, user_id)` | در نامزد توسعهٔ 0.3.4.1: خواندن وضعیت قبلی بدون ایجاد فایل یا جدول؛ غیاب به صورت `None`. |
 | `MemoryStateStore()` | حافظهٔ موقت در process؛ پیش‌فرض برای هر App جداگانه. |
 | `SQLiteStateStore(path, *, project_key)` | فضای پایدار با کلید پروژهٔ جدا؛ داده رمزنگاری نشده است. |
-| <code>App.state_for(message: Message &#124; CallbackQuery) -&gt; BoundState</code> | فقط اتصال محلی گفتگو/کاربر متعلق به همان شیء Bot: پیام باید فرستندهٔ کاربر (نه `sender_chat`) و شناسه‌های صحیح گفتگو، پیام و کاربر داشته باشد. callback باید شناسهٔ رشته‌ای، دادهٔ رشته‌ای یا `None`، پیام متصل معتبر و شناسهٔ صحیح کلیک‌کننده داشته باشد. کلید شامل تاپیک نیست. خواندن و نوشتن همچنان صریح است؛ بررسی مجوز انجام نمی‌شود. |
+| <code>App.state_for(message: Message &#124; CallbackQuery) -&gt; BoundState</code> | فقط اتصال محلی گفتگو/کاربر متعلق به همان شیء Bot: پیام باید فرستندهٔ کاربر (نه `sender_chat`) و شناسه‌های صحیح گفتگو، پیام و کاربر داشته باشد. callback باید شناسهٔ رشته‌ای، دادهٔ رشته‌ای یا `None`، پیام متصل معتبر و شناسهٔ صحیح کلیک‌کننده داشته باشد. کلید شامل تاپیک نیست. در تلگرام بومی، آدرس پیام/گفتگو و تاپیک خام و نوع‌دار باید سازگار و معتبر باشد؛ کلیک دارای پیام متصل خراب پذیرفته نیست. state_for_ids صریح بدون تغییر است. خواندن و نوشتن همچنان صریح است؛ بررسی مجوز انجام نمی‌شود. |
 | `App.state_for_update(update)` | BoundState برای Update بومی پیام/ویرایش/callback متعلق به Bot App، بدون I/O. |
 | `BoundState.peek()` | در نامزد توسعهٔ 0.3.4.6: بررسی وضعیت قبلی بدون ایجاد فضای ذخیره؛ نیازمند قابلیت `InspectingStateStore`. |
 | `InspectingStateStore` | قرارداد جدا و اختیاری `peek`؛ حافظه و SQLite آن را دارند. |
@@ -364,7 +392,7 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 | `ConditionalClearStateStore` | قرارداد جدا و اختیاری حذف مشروط؛ حافظه و SQLite آن را دارند. ذخیره‌ساز سفارشی بدون این قابلیت برای `clear_if` خطای `NotImplementedError` می‌دهد، نه حذف بدون شرط. |
 | `BoundState.start_if_missing(stage, *, data=None) -> bool` | در نامزد توسعهٔ 0.3.3.1: شروع اتمی گفتگو فقط در غیاب رکورد؛ بدون بازنشانی فرم موجود. |
 | `PromptBinding(bot, *, chat_id, prompt_id, user_id, field, thread_id=None)` | پیوند محلی قانون FormField با آدرس پرسش و فرستندهٔ گزارش‌شده، بدون شبکه/مجوز. |
-| `PromptBinding.decode(message)` | PromptResult نوع‌دار با ok/value/reason/field_reason؛ فقط متن فعلی، نه کپشن یا اثبات اصالت. |
+| `PromptBinding.decode(message)` | PromptResult نوع‌دار با ok/value/reason/field_reason؛ فقط متن فعلی، نه کپشن یا اثبات اصالت؛ در تلگرام تطبیق سخت‌گیرانهٔ فرستنده، مختصات خام/نوع‌دار و پیام متصل عادی همان گفتگو/تاپیک. |
 | `WorkflowSpec.check_cases(*cases)` | WorkflowCaseReport شمار و اختلاف شمارهٔ نمونهٔ ساختگی و rule/action؛ بدون اجرای واقعی. |
 | `BoundState.transition_take(expected, new_state, *, remove, data=None)` | تغییر اتمی مرحله/حذف/ادغام و گرفتن TakenStateData یا None؛ رسید خالی موفق با None فرق دارد. |
 | `TakenStateData.values` | دیکشنری تازهٔ مقادیر موجود حذف‌شده؛ کلید غایب omitted، None/False/صفر حفظ. |
@@ -424,6 +452,7 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 | `ProjectStores.sqlite(path, *, project_key)` | [سه ذخیره‌ساز محلی با فایل و کلید یکسان](app.md#project-stores)، بدون باز کردن فایل در زمان ساخت |
 | `SQLiteOffsetStore(path, *, project_key=None)` | پیاده‌سازی آمادهٔ `OffsetStore` برای فایل SQLite محلی. [مثال استفاده در polling](updates.md) |
 | `await store.inspect_checkpoint()` | مدل `OffsetCheckpoint` فقط‌خواندنی برای فایل و کلید همان ذخیره‌ساز: وضعیت `missing_database`، `missing_table`، `unset` یا `stored`. دادهٔ خراب یا فایل غیرقابل‌دسترسی خطاست، نه `unset`. `next_offset=0` مقدار ثبت‌شده است. |
+| `await store.clear_checkpoint(expected_next_offset)` | حذف اتمیکِ موقعیت محلی همین کلید در صورت تطبیق مقدار؛ False در نبود یا اختلاف مقدار، خطا در خرابی ذخیره‌ساز. پس از توقف pollerها، با تأیید اپراتور و حفظ مقدار قبلی؛ صف سرویس را تغییر نمی‌دهد. |
 | `await stores.receipts.counts()` | مدل `WebhookReceiptCounts` برای همان پروژه با `processing`، `completed`، `uncertain` و `total`. خواندن گزارش رسید را تغییر نمی‌دهد، رویدادی را اجرا یا نتیجهٔ بیرونی را تأیید نمی‌کند. [دفتر رسید](webhook-receipts.md) |
 
 در `RouteSummary`، `command_keys` هم نام اصلی و هم جایگزین را می‌شمارد؛ `command_aliases` زیرمجموعهٔ آن است، نه موردی برای جمع دوباره. `route_count` شمار جایگاه‌های ثبت مؤثر است، نه تعداد تابع‌ها یا Routerهای اضافه‌شده. مثلاً یک تابع ثبت‌شده با دو نام فرمان، دو جایگاه است. این شمارش اتصال به بله یا موفقیت اجرای بازو را نشان نمی‌دهد.
@@ -442,7 +471,7 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 | `bt.filters.message_ids(*ids, chat_id, thread_id=None)` | تطبیق شناسهٔ پیام فعلی در گفتگوی صریح و تاپیک اختیاری؛ نه مالکیت یا مجوز. |
 | `bt.filters.reply_to_current_sender(*, same_thread=False)` | تطبیق محلی شناسهٔ فرستندهٔ کاربری و گفتگو در هر دو پیام، با تاپیک اختیاری؛ نه اثبات مجوز. |
 | `bt.filters.reply_to_id(message_id, *, chat_id, thread_id=None)` | MessageFilter محلی شناسهٔ دقیق پیامِ متصل به پاسخ و گفتگوی هر دو پیام؛ تاپیک اختیاری برای هر دو، None یعنی بدون شرط تاپیک. |
-| `bt.filters.no_forward_metadata` | MessageFilter آمادهٔ محلی نبودن یا null بودن پنج نشانگر شناخته‌شدهٔ فوروارد در دادهٔ خام پیام فعلی؛ نه معکوس forwarded، نه اثبات منشأ یا مجوز. [راهنما](filters.md#origin-and-attachment-filters) |
+| `bt.filters.no_forward_metadata` | MessageFilter آمادهٔ محلی نبودن یا null بودن پنج فیلد شناخته‌شدهٔ فوروارد پیام؛ در تلگرام وجود نشانگر `is_automatic_forward` حتی با مقدار null نیز شرط را رد می‌کند؛ نه معکوس forwarded، نه اثبات منشأ یا مجوز. [راهنما](filters.md#origin-and-attachment-filters) |
 | `bt.filters.caption_command(name, *, username=None)` | MessageFilter محلی نام کامل فرمان در کپشن؛ نام و مقصد بدون توجه به بزرگی حروف، مقصد فقط با username صریحِ مطابق؛ نه ثبت فرمان یا بررسی مجوز. [راهنما](filters.md#caption-filter) |
 | `bt.filters.persian_text(expected)` | تطبیق کامل متن پس از معادل‌سازی فقط ي/ی و ك/ک؛ بدون تغییر متن اصلی، کپشن یا تشخیص مجوز. |
 | `bt.filters.sender_chat_type(value)` | MessageFilter محلی نوع دقیق گفتگوی فرستندهٔ فعلی با مدل معتبر و شناسهٔ صحیح؛ نه مقصد، کاربر یا مبدأ فوروارد. [راهنما](filters.md) |
@@ -470,7 +499,7 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 
 `bt.filters.forwarded` با مبدأ گزارش‌شدهٔ قابل خواندن، `bt.filters.has_sender_chat` با فرستندهٔ گفتگویی قابل خواندن و `bt.filters.has_attachment` با یکی از مدل‌های عکس، ویدیو، سند، فایل صوتی، صدای ضبط‌شده، انیمیشن یا استیکر تطبیق می‌خورند. `has_reply` و `has_thread` وجود پیام نقل‌شده و شناسهٔ صحیح تاپیک را می‌سنجند. این‌ها به‌تنهایی دسترسی یا امکان دانلود را تأیید نمی‌کنند؛ پیام فورواردی ممکن است دادهٔ مبدأ قابل استفاده نداشته باشد. [راهنمای فیلترها](filters.md)
 
-`bt.filters.no_forward_metadata` فیلتر آماده برای نبود فیلدهای شناخته‌شدهٔ فورواردِ پیام فعلی است. فیلد غیر `null`، حتی نامعتبر، شرط را رد می‌کند؛ فقدان این اطلاعات اثبات نمی‌کند پیام واقعاً فوروارد نشده یا فرستنده صاحب محتواست.
+`bt.filters.no_forward_metadata` فیلتر آماده برای نبود فیلدهای شناخته‌شدهٔ فورواردِ پیام فعلی است. فیلد غیر `null`، حتی نامعتبر، شرط را رد می‌کند؛ در تلگرام حضور `is_automatic_forward` حتی با مقدار null، False یا خراب نیز در این فیلتر و `sender_contact` پذیرفته نمی‌شود. فقدان این اطلاعات اثبات نمی‌کند پیام واقعاً فوروارد نشده یا فرستنده صاحب محتواست.
 
 ## دکمه و کیبورد
 
@@ -485,7 +514,7 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 | `CallbackQuery.group_value(namespace)` | مقدار رشته‌ای دست‌نخوردهٔ گروه از دادهٔ تایپ‌شدهٔ کلیک یا None؛ خواندن محلی بدون بررسی مجوز. |
 | `CallbackQuery.group_int(namespace, *, minimum, maximum)` | عدد صحیح ASCII استاندارد گروه در بازهٔ شامل یا None؛ همان قواعد callback_int. |
 | `InlineMenuBinding(bot, *, chat_id, message_id, user_id, codec, thread_id=None)` | دامنهٔ صریح نمونه Bot و آدرس/فرستنده/بازبینی برای تطبیق محلی، بدون شبکه یا احراز. |
-| `InlineMenuBinding.decode(callback)` | InlineMenuResult با ok/value/reason؛ غلط بودن مقصد یا کاربر نیز تشخیص محلی دارد، نه مجوز یا پاسخ کلیک. |
+| `InlineMenuBinding.decode(callback)` | InlineMenuResult با ok/value/reason؛ غلط بودن مقصد یا کاربر نیز تشخیص محلی دارد؛ در تلگرام کلیک مبهم، زمینهٔ ویژه، فرستنده یا مختصات خام/نوع‌دار خراب پذیرفته نمی‌شود؛ نه مجوز یا پاسخ کلیک. |
 | `CallbackRevision(namespace, *, revision, minimum, maximum)` | کدک انتخاب عددی با شمارهٔ بازبینی صریح و کران بسته. |
 | `CallbackRevision.encode(value)` | ساخت دادهٔ کامل دکمه؛ ثبت مسیر انجام نمی‌شود. |
 | `CallbackRevision.decode(data)` | `CallbackRevisionResult` با `ok`، `value`، `reason`؛ رد دادهٔ خراب، قدیمی یا خارج از محدوده، نه بررسی مجوز. [راهنما](keyboard.md) |
@@ -545,9 +574,9 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 
 `await message.copy_to(chat_id)` و `await bot.copy_message(chat_id, from_chat_id, message_id)` پیام را در مقصد کپی می‌کنند و شناسهٔ عددی نسخهٔ جدید را برمی‌گردانند. [مثال کپی به کانال آرشیو](routing.md)
 
-`await message.forward_to(chat_id)` و `await bot.forward_message(chat_id, from_chat_id, message_id)` مدل `Message` پیام فورواردشده را برمی‌گردانند. [مثال فوروارد به گروه مدیران](routing.md)
+`await message.forward_to(chat_id)` و `await bot.forward_message(chat_id, from_chat_id, message_id)` مدل `Message` پیام فورواردشده را برمی‌گردانند. [مثال فوروارد به گروه مدیران](routing.md) در تلگرام بومی، هر دو متد Bot و میان‌برهای Message و MessageHandle می‌توانند با `message_thread_id=topic_id` (عدد صحیح مثبت) مقصد را صریحاً تاپیک‌دار کنند؛ تاپیک مبدأ هرگز ارث نمی‌رسد. این گزینه در حالت بله رد می‌شود، و شناسهٔ برگشتی کپی تأیید مستقل مقصد یا تاپیک نیست. فراخوانی خام بدون تبدیل باقی می‌ماند.
 
-در پیام **دریافتی**، `message.forward_origin` مدل `ForwardOrigin` با فیلدهای اختیاری `user`، `chat`، `message_id` و `date` است، یا اگر هیچ‌کدام قابل خواندن نباشند `None`. این نما از `forward_from`، `forward_from_chat`، `forward_from_message_id` و `forward_date` گزارش‌شده ساخته می‌شود؛ جای خالی را با فرستندهٔ فعلی پر نمی‌کند و درخواست شبکه ندارد. این اطلاعات هویت یا مجوز کسی را ثابت نمی‌کنند و نباید بی‌دلیل به گفتگو یا لاگ دیگری فرستاده شوند.
+در پیام **دریافتی**، `message.forward_origin` مدل `ForwardOrigin` با فیلدهای اختیاری `user`، `chat`، `message_id` و `date` است، یا اگر هیچ‌کدام قابل خواندن نباشند `None`. در بله این نما از `forward_from`، `forward_from_chat`، `forward_from_message_id` و `forward_date` گزارش‌شده ساخته می‌شود. در تلگرام، شناسهٔ کاربر مثبت و شناسهٔ گفتگو ناصفر با قدرمطلق کمتر از ۲ به توان ۵۲، و تاریخ یا شناسهٔ پیام کانال عدد صحیح مثبت کوچک‌تر از ۲ به توان ۶۳ می‌خواهد. ساختار معتبر `forward_origin` اولویت دارد و فیلد kind یکی از user/hidden_user/chat/channel است؛ منشأ مخفی فقط نوع و تاریخ می‌دهد نه هویت. ساختار خراب جایگزین اطلاعات قدیمی نمی‌شود. جای خالی با فرستندهٔ فعلی پر نمی‌شود و درخواست شبکه‌ای وجود ندارد. این اطلاعات هویت یا مجوز کسی را ثابت نمی‌کنند و نباید بی‌دلیل به گفتگو یا لاگ دیگری فرستاده شوند. `message.is_automatic_forward` فقط نشانگر صریح True فوروارد خودکار تلگرام را گزارش می‌کند؛ نبود یا مقدار نامعتبر (مانند null یا False) نتیجهٔ None دارد. None اثبات عدم فوروارد نیست.
 
 `await message.delete()` و `await bot.delete_message(chat_id, message_id)` نتیجهٔ بولی حذف را برمی‌گردانند. [مثال حذف با ریپلای و مجوزهای لازم](routing.md)
 
@@ -561,7 +590,7 @@ print(event.kind)  # فقط دستهٔ رویداد؛ نه دادهٔ دکمه
 
 | عملیات | شرط ورودی که کتابخانه محلی بررسی می‌کند |
 | --- | --- |
-| تنظیم مشخصات بازو | نام، ۱ تا ۶۴ نویسه و نه فقط فاصله؛ معرفی و معرفی کوتاه به‌ترتیب حداکثر ۵۱۲ و ۲۵۵ نویسه، رشتهٔ خالی مجاز. عکس، `pathlib.Path`. هر گزینهٔ تنظیمات، `bool` یا `None`؛ `None` یعنی فیلد ارسال نشود. |
+| تنظیم مشخصات بازو | نام بله ۱ تا ۶۴ نویسه و نه فقط فاصله، نام تلگرام بومی ۰ تا ۶۴؛ معرفی حداکثر ۵۱۲ و معرفی کوتاه در بله ۲۵۵ و در تلگرام بومی ۱۲۰ نویسه، رشتهٔ خالی مجاز. گزینهٔ language_code در شش متد set/get نام و معرفی فقط در تلگرام: دو حرف کوچک ASCII یا رشتهٔ خالی، None حذف فیلد؛ [راهنما](telegram-management.md). عکس، `pathlib.Path`. هر گزینهٔ تنظیمات، `bool` یا `None`؛ `None` یعنی فیلد ارسال نشود. |
 | ساخت، ویرایش یا حذف تاپیک | مقصد عدد یا رشتهٔ معتبر غیرخالی؛ برای ویرایش یا حذف، شناسهٔ تاپیک `int` واقعی. نام حداکثر ۶۴ نویسه؛ ساخت نام خالی نمی‌پذیرد، اما ویرایش می‌تواند نام خالی را به بله بفرستد. |
 | حذف، سنجاق، کپی یا فوروارد پیام | شناسهٔ پیام `int` واقعی است، نه `bool` یا رشتهٔ رقم‌ها. مقصد و برای کپی/فوروارد مبدأ باید شناسهٔ عددی یا رشتهٔ معتبر غیرخالی باشند. |
 

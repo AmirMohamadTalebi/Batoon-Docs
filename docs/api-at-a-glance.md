@@ -200,7 +200,7 @@
 | کپی پیام با نشانی ذخیره‌شده | `copied_id = await target.copy_to(authorized_chat_id)`؛ شناسهٔ پیام کپی‌شده. |
 | پاسخ به پیام با نشانی ذخیره‌شده | `sent = await target.reply_text("درخواست بررسی شد")`؛ با مجوز و همان آدرس. |
 | پاسخ رسانه‌ای با نشانی ذخیره‌شده | `sent = await target.reply_media("document", approved_path, caption="راهنما")`؛ با مجوز و آدرس ثابت. |
-| پاسخ آلبومی با نشانی ذخیره‌شده | `sent = await target.reply_media_group(items)`؛ فقط بدون تاپیک تعیین‌شده. |
+| پاسخ آلبومی با نشانی ذخیره‌شده | `sent = await target.reply_media_group(items)`؛ بله بدون تاپیک تعیین‌شده، تلگرام بومی با حفظ تاپیک معتبر. |
 | خواندن منوی اینلاین گزارش‌شدهٔ پیام | `keyboard = message.inline_keyboard`؛ منوی مستقل یا None. |
 | بازسازی نشانی با Bot برنامه | `target = bt.MessageHandle.from_dict(bot, saved)`؛ بدون شبکه. |
 | ذخیرهٔ نشانی پیام بدون Bot | `saved = target.to_dict()`؛ دیکشنری نسخهٔ ۱ برای بله یا نسخهٔ ۲ برای تلگرام. |
@@ -302,7 +302,7 @@
 | آپلود عکس، ویدیو یا سند از روی سیستم | `await bot.send_photo(chat_id, Path("cover.jpg"))` یا متدهای `send_video` و `send_document` |
 | ارسال گروهی عکس و ویدیو | `await bot.send_media_group(chat_id, [bt.AlbumPhoto(file_id), bt.AlbumVideo(video_id)])`؛ پیش از ارسال آیتم‌ها و مسیرهای محلی بررسی می‌شوند. بعد از درخواست، با مقصد عددی همهٔ شناسه‌های گفتگوی برگشتی باید مطابق باشند. |
 | عکس در همان تاپیک | `await message.answer_photo(file_id)` برای پیام تازه، یا `await message.reply_photo(file_id)` برای پاسخ به پیام ورودی. |
-| فرستادن آلبوم یا استیکر از روی پیام | `await message.reply_media_group(items)` یا `await message.answer_sticker(sticker_id)`؛ روی پیام تاپیک‌دار رد می‌شوند. |
+| فرستادن آلبوم یا استیکر از روی پیام | `await message.reply_media_group(items)` یا `await message.answer_sticker(sticker_id)`؛ در بله روی پیام تاپیک‌دار رد می‌شوند؛ در تلگرام بومی آلبوم و استیکر تاپیک معتبر را حفظ می‌کنند؛ `reply_sticker` فقط تلگرام. |
 | ارسال [فایل صوتی، پیام صوتی یا انیمیشن](media.md#audio-voice-animation) | `await bot.send_audio(chat_id, audio)`، `await bot.send_voice(chat_id, voice)`، `await bot.send_animation(chat_id, animation)` |
 | ارسال [استیکر](media.md#send-sticker) | `await bot.send_sticker(chat_id, sticker)` |
 | ارسال دوبارهٔ فایل موجود در بله | `await bot.send_photo(chat_id, file_id)` یا متد ارسال همان نوع |

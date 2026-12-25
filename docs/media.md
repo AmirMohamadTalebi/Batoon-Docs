@@ -109,7 +109,7 @@ await bot.send_voice(chat_id, "VOICE_FILE_ID")  # شناسهٔ واقعی فای
 await bot.send_animation(chat_id, Path("demo.gif"))
 ```
 
-- `caption=None` فقط در `send_audio` و `send_voice` وجود دارد. مرجع فعلی بله برای این دو کپشن حداکثر ۴۰۹۶ نویسه ذکر می‌کند. `send_animation` طبق مستندات بله کپشن ندارد؛ توضیح را در پیامی جداگانه بفرستید.
+- `caption=None` فقط در `send_audio` و `send_voice` وجود دارد. مرجع فعلی بله برای این دو کپشن حداکثر ۴۰۹۶ نویسه ذکر می‌کند؛ در تلگرام بومی سقف کپشن سادهٔ نوع‌دار ۱۰۲۴ نویسه است و قبل از آپلود بررسی می‌شود. قابلیت قالب‌بندی یا مسیر خام جداست. `send_animation` طبق مستندات بله کپشن ندارد؛ توضیح را در پیامی جداگانه بفرستید.
 - برای هر سه، `reply_to_message_id=None`، `message_thread_id=None` و `reply_markup=None` اختیاری‌اند و با اسم داده می‌شوند. اولی شناسهٔ پیامِ مورد پاسخ است و دومی شناسهٔ تاپیک گروه یا تالار. برای سومی می‌توانید [کیبورد اینلاین، کیبورد پاسخ، حذف کیبورد](keyboard.md) یا یک دیکشنری معتبر بله بدهید.
 - برای نمایش ویس از طریق نشانی اینترنتی، بله نوع محتوای `audio/ogg` و حداکثر ۱ مگابایت را مشخص کرده است. در همین روش، فایل‌های بزرگ‌تر تا ۲۰ مگابایت به‌شکل فایل عادی فرستاده می‌شوند. [محدودیت‌های ارسال با نشانی اینترنتی](https://docs.bale.ai/#sending-by-url)
 - طبق مستندات فعلی بله، سقف هر فایل ۵۰ مگابایت است. Batoon قالب و حجم فایل را از پیش بررسی نمی‌کند و فایل را تبدیل نمی‌کند؛ پذیرش فایل و نحوهٔ نمایش با بله است.
@@ -222,7 +222,7 @@ await bot.send_sticker(chat_id, "STICKER_FILE_ID")         # شناسهٔ فای
 ```
 
 - برای فایل محلی `Path` بدهید. برای ارسال مجدد، `file_id` را بدهید، نه `file_unique_id`. بله در جدول اختصاصی استیکر، فایل محلی یا شناسهٔ فایل را مشخص کرده است. Batoon رشته را به درخواست می‌فرستد، ولی پذیرش URL برای این متد تأیید نشده؛ برای مسیر مطمئن‌تر از `Path` یا `file_id` استفاده کنید.
-- بله برای `sendSticker` فقط `chat_id` و `sticker` را مستند کرده است. اگر متن یا کیبورد لازم دارید، آن را با `bot.send_message(chat_id, text, reply_markup=keyboard)` در پیامی جدا بفرستید. این متد بستهٔ استیکر نمی‌سازد و قالب فایل را تبدیل نمی‌کند.
+- بله برای `sendSticker` فقط `chat_id` و `sticker` را مستند کرده است. در تلگرام بومی، گزینه‌های اختیاری message_thread_id، reply_to_message_id و reply_markup برای ارسال استیکر پذیرفته می‌شوند؛ در بله اگر متن یا کیبورد لازم دارید، آن را با `bot.send_message(chat_id, text, reply_markup=keyboard)` در پیامی جدا بفرستید. این متد بستهٔ استیکر نمی‌سازد و قالب فایل را تبدیل نمی‌کند.
 
 [قرارداد رسمی استیکر](https://docs.bale.ai/#sendsticker) · [شرایط ارسال با نشانی اینترنتی](https://docs.bale.ai/#sending-by-url)
 
@@ -235,9 +235,9 @@ await bot.send_sticker(chat_id, "STICKER_FILE_ID")         # شناسهٔ فای
 | کارت تماس | `await message.reply_contact("+0000000", "نام نمونه")` | `await message.answer_contact(phone_number, first_name)` |
 | نقطه روی نقشه | `await message.reply_location(35.7, 51.4)` | `await message.answer_location(latitude, longitude)` |
 | آلبوم عکس و ویدیو | `await message.reply_media_group(items)` | `await message.answer_media_group(items)` |
-| استیکر | پشتیبانی نمی‌شود | `await message.answer_sticker(file_id)` |
+| استیکر | `await message.reply_sticker(file_id)` فقط تلگرام | `await message.answer_sticker(file_id)` |
 
-پارامترها و نتیجهٔ هر مورد مانند متد `bot.send_...` متناظرند؛ آلبوم فقط یک درخواست می‌فرستد و فهرستی از پیام‌ها برمی‌گرداند. این چهار عملیات گزینهٔ هدف‌گرفتن تاپیک در رابط مستندشان ندارند. میان‌برهای فوق روی پیامِ دارای شناسهٔ تاپیک، پیش از ارسال `ValueError` می‌دهند تا پیام به محل دیگری نرود. اگر عمداً مقصد دیگری می‌خواهید، همان را صریحاً با متد `bot.send_...` مشخص کنید. [کارت تماس](https://docs.bale.ai/#sendcontact) · [مکان](https://docs.bale.ai/#sendlocation) · [آلبوم](https://docs.bale.ai/#sendmediagroup) · [استیکر](https://docs.bale.ai/#sendsticker)
+پارامترها و نتیجهٔ هر مورد مانند متد `bot.send_...` متناظرند؛ آلبوم فقط یک درخواست می‌فرستد و فهرستی از پیام‌ها برمی‌گرداند. در بله این چهار میان‌بر روی پیامِ تاپیک‌دار پیش از ارسال خطا می‌دهند. در تلگرام بومی، میان‌برهای مخاطب، مکان، آلبوم و استیکر تاپیک معتبر ورودی را حفظ می‌کنند. دادهٔ مبهم تاپیک به گفتگوی اصلی ارسال نمی‌شود. اگر عمداً مقصد دیگری می‌خواهید، همان را صریحاً با متد `bot.send_...` مشخص کنید. [کارت تماس](https://docs.bale.ai/#sendcontact) · [مکان](https://docs.bale.ai/#sendlocation) · [آلبوم](https://docs.bale.ai/#sendmediagroup) · [استیکر](https://docs.bale.ai/#sendsticker)
 
 </div>
 
@@ -300,6 +300,8 @@ async def audio_info(message):
 مرجع رسمی: [Audio](https://docs.bale.ai/#audio)، [Voice](https://docs.bale.ai/#voice)، [Animation](https://docs.bale.ai/#animation) و [Sticker](https://docs.bale.ai/#sticker).
 
 <a id="sticker-packs"></a>
+
+برای تفاوت‌های پارامتر و فرمت استیکر تلگرام به [راهنمای پیشرفتهٔ تلگرام](telegram-advanced.md) مراجعه کنید.
 
 ## آپلود فایل استیکر و مدیریت بسته
 

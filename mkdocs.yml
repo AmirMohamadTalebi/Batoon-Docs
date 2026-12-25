@@ -111,6 +111,9 @@ nav:
       - ساخت ربات تلگرام: telegram.md
       - تفاوت بله و تلگرام: telegram-comparison.md
       - مهاجرت به تلگرام: telegram-migration.md
+      - پیام‌ها و رسانه‌ها: telegram-advanced.md
+      - نظرسنجی و رویدادها: telegram-events.md
+      - تنظیم و مدیریت: telegram-management.md
   - نسخه‌ها و به‌روزرسانی‌ها:
       - انتشار و نسخهٔ فعلی: releases.md
       - تاریخچهٔ نسخه‌ها: release-history.md
