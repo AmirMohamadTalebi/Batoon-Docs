@@ -21,21 +21,34 @@ await message.reply("درخواست شما ثبت شد.")
 
 Batoon نام درخواست شمارش اعضا را متناسب با بستر انتخاب می‌کند و برای پاسخ نوع‌دار متن، عکس، ویدئو، سند، صوت، ویس، انیمیشن، آلبوم عکس/ویدئو، مخاطب و موقعیت ثابت در تلگرام، شناسهٔ مرجع را به ساختار ReplyParameters تبدیل می‌کند. این تطبیق فقط شکل پارامتر پاسخ است، نه همهٔ قابلیت‌ها. مثلاً آلبوم در تلگرام باید ۲ تا ۱۰ رسانه داشته باشد.
 
-اگر با `bot.call()` مستقیماً درخواست خام می‌فرستید، نام و پارامترهای داده‌شده بدون تبدیل بین دو بستر ارسال می‌شوند:
+## نمونهٔ خام در هر سرویس و معادل مشترک
+
+نام درخواست شمارش اعضا متفاوت است:
 
 ```python
-count = await bot.call("getChatMemberCount", chat_id=chat_id)
+# بله
+count = await bale_bot.call("getChatMembersCount", chat_id=chat_id)
+# تلگرام
+count = await telegram_bot.call("getChatMemberCount", chat_id=chat_id)
 ```
 
-نمونهٔ بالا برای تلگرام است. اگر منطق مشترک در هر دو سرویس دارید، `bot.platform` ویژگی فقط‌خواندنی و بدون درخواست است:
+و پاسخ به یک پیام نیز شکل متفاوتی دارد:
 
 ```python
-if bot.platform == "telegram":
-    # تنظیمات اختصاصی تلگرام
-    ...
+# بله
+await bale_bot.call("sendMessage", chat_id=chat_id, text="سلام", reply_to_message_id=12)
+# تلگرام
+await telegram_bot.call("sendMessage", chat_id=chat_id, text="سلام", reply_parameters={"message_id": 12})
 ```
 
-پارامترهای خام صحیح را از مرجع همان سرویس انتخاب کنید.
+معادل مشترک Batoon بدون شرط‌گذاری دستی:
+
+```python
+count = await bot.get_chat_members_count(chat_id)
+await message.reply("سلام")
+```
+
+در فراخوانی خام `bot.call()` نام و پارامترها بدون تبدیل می‌روند. اگر منطق اختصاصی دارید، `bot.platform` مقدار فقط‌خواندنی `bale` یا `telegram` را بدون درخواست می‌دهد. شناسه‌های استفاده‌شده در مثال فقط نمایشی‌اند و بین سرویس‌ها مشترک نیستند.
 
 ## چه چیزی را باید جداگانه بررسی کنید؟
 
