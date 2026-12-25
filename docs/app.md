@@ -304,6 +304,7 @@ app.run(offset_store=stores.offsets)
 | `App(bot, *, router=None, state_store=None)` | استفاده از کلاینت Bot، Router و [ذخیره‌ساز وضعیت](#conversation-state) اختیاری |
 | `App.from_env(variable="BALE_BOT_TOKEN", *, http_client=None, router=None, state_store=None)` | ساخت از محیط، با کلاینت HTTP و Router اختیاری؛ نمونهٔ App برمی‌گرداند |
 | `app.state_for(message)` یا `app.state_for(callback)` | [وضعیت گفتگو و فرستنده یا کلیک‌کننده](#bound-state)، بدون دسترسی خودکار به ذخیره‌ساز |
+| `app.state_for_update(update)` | پیوند محلی وضعیت از Update بومی سازگار و متعلق به Bot همان App. |
 | `app.state` | دسترسی به [وضعیت گفتگو](#conversation-state) |
 | `app.bot` و `app.router` | دسترسی مستقیم به اجزای اصلی |
 | `app.describe_routes(*, include_callback_data=False)` | [گزارش فقط‌خواندنی مسیرها](routing.md#route-manifest)، بدون اجرا |
@@ -311,6 +312,7 @@ app.run(offset_store=stores.offsets)
 | `app.on_pre_checkout_query` | ثبت هندلر مستقل پیش‌پرداخت؛ هیچ تصمیم موافق یا مخالف خودکار نیست |
 | `app.command(name, *, aliases=(), filter=None, description=None)` | ثبت فرمان و، در صورت داشتن توضیح، افزودن نام اصلی به پیش‌نمایش منو |
 | `app.command_menu()` | پیش‌نمایش محلی نام‌های اصلیِ دارای توضیح؛ بدون درخواست |
+| `app.command_menu_diff(current)` | مقایسهٔ فهرست فرمان‌های دریافت‌شده با منوی محلی، بدون انتشار. [راهنما](routing.md) |
 | `await app.publish_command_menu(*, clear_if_empty=False)` | [انتشار صریح منوی فرمان‌های بازو](routing.md)، بدون خواندن یا تکرار خودکار؛ منوی خالی پیش‌فرض چیزی را تغییر نمی‌دهد |
 | `app.on_message` یا `app.on_message(filter)` | ثبت هندلر عمومی یا شرطی پیام |
 | `app.on_edited_message` یا `app.on_edited_message(filter)` | ثبت هندلر عمومی یا شرطی برای پیام ویرایش‌شده |

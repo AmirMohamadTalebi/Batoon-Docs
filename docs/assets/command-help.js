@@ -1,6 +1,8 @@
 /* Reference examples: enhanced only on selected docs pages, no live execution. */
 (() => {
-  const dataURL = new URL('command-help-data.js', document.currentScript.src).href;
+  const scriptURL = new URL(document.currentScript.src);
+  const dataURL = new URL('command-help-data.js', scriptURL);
+  dataURL.search = scriptURL.search;
   function setup() {
     const marker = document.querySelector('[data-command-help-page]');
     const catalog = window.batoonCommandHelp;
@@ -138,7 +140,7 @@
     if (!document.querySelector('[data-command-help-page]')) return;
     if (window.batoonCommandHelp) { setup(); return; }
     const script = document.createElement('script');
-    script.src = dataURL;
+    script.src = dataURL.href;
     script.onload = setup;
     document.head.append(script);
   }

@@ -40,7 +40,7 @@ extra_css:
   - stylesheets/command-help.css?v=perf-20261224
 extra_javascript:
   - assets/reading-tabs.js
-  - assets/command-help.js?v=perf-20261224
+  - assets/command-help.js?v=docs-100b1
   - path: assets/glass/prism.js?v=perf-20261224
     type: module
   - path: assets/glass/enhance.js?v=perf-20261224
@@ -107,5 +107,12 @@ nav:
       - پوشش API بله: api-coverage.md
       - کلاینت و خطاها: client.md
       - مدل‌ها و API عمومی: reference.md
-  - نسخه‌ها و به‌روزرسانی‌ها: releases.md
+  - تلگرام:
+      - ساخت ربات تلگرام: telegram.md
+      - تفاوت بله و تلگرام: telegram-comparison.md
+      - مهاجرت به تلگرام: telegram-migration.md
+  - نسخه‌ها و به‌روزرسانی‌ها:
+      - انتشار و نسخهٔ فعلی: releases.md
+      - تاریخچهٔ نسخه‌ها: release-history.md
+      - نقشهٔ راه: roadmap.md
   - مجوز: license.md

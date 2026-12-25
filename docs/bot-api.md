@@ -8,7 +8,7 @@
 
 این صفحه **۶۵ نام درخواست بلهٔ دارای رابط نام‌دار در کد Batoon** را فهرست می‌کند؛ ۶۱ رابط روی `Bot` و ۴ رابط روی `Message` یا `CallbackQuery` است. در بررسی فهرست [مرجع رسمی بازوی بله](https://docs.bale.ai/) در ۲۳ دسامبر ۲۰۲۶، مجموعهٔ همین ۶۵ نام با نام‌های درخواست‌های آن مرجع یکسان بود. این شمارش شامل API مستقل مینی‌اپ یا ارسال انبوه نمی‌شود و تغییرات بعدی سرویس را تضمین نمی‌کند. ردیف‌های «—» سازنده یا کمک‌تابع پایتون‌اند و متد مستقلی در بله نیستند. آزمون قرارداد امضاها (`tests/test_bot_api_docs.py` در همان نسخهٔ توسعه) برای مقایسهٔ ایستای نام، پارامتر، مقدار پیش‌فرض و annotation خروجی با کد نوشته شده است؛ این مقایسه نه پوشش همهٔ گزینه‌های بله است و نه شاهد اجرای زنده. [راهنمای پوشش](api-coverage.md)
 
-`bot` یعنی یک شیء `bt.Bot` و `bt` نام کوتاه `batoon` است. همهٔ ردیف‌ها به‌جز ساخت `bt.Bot(...)` و `bt.Bot.from_env(...)` ناهمگام‌اند و در تابع `async` با `await` اجرا می‌شوند. `*` یعنی پارامترهای بعد از آن باید با نام فرستاده شوند؛ `**params` یعنی پارامترهای کلیدی اضافه، نه پشتیبانی تضمینی از هر گزینه. `Any` یعنی نوع خروجی آن متد تضمین نشده است؛ برای رابط‌های با خروجی خام، آن را بدون بررسی رشته یا دیکشنری فرض نکنید. `Self` یعنی نمونه‌ای از همان کلاس.
+`bot` یعنی یک شیء `bt.Bot` و `bt` نام کوتاه `batoon` است. همهٔ ردیف‌ها به‌جز ساخت `bt.Bot(...)` و `bt.Bot.from_env(...)` ناهمگام‌اند و در تابع `async` با `await` اجرا می‌شوند. `*` یعنی پارامترهای بعد از آن باید با نام فرستاده شوند؛ `**params` یعنی پارامترهای کلیدی اضافه، نه پشتیبانی تضمینی از هر گزینه. `Any` یعنی نوع خروجی آن متد تضمین نشده است؛ برای رابط‌های با خروجی خام، آن را بدون بررسی رشته یا دیکشنری فرض نکنید. `Self` یعنی نمونه‌ای از همان کلاس. `_DEFAULT_TOKEN_ENV` در امضای from_env نشان‌دهندهٔ نام پیش‌فرض متناسب با بستر انتخابی است؛ آن را وارد نکنید و آرگومان نام متغیر را خالی بگذارید (مقدار صریح None مجاز نیست).
 
 در امضا، `_ReplyMarkup` نام داخلیِ نوع «`InlineKeyboard`، `ReplyKeyboardMarkup`، `ReplyKeyboardRemove` یا `dict[str, Any]`» است. `_MarkupDefault.KEEP` یعنی با ندادن `reply_markup`، ویرایش متن یا کپشن کیبورد ثبت‌شده در همان مدل پیام را دوباره می‌فرستد؛ اگر مدل کیبورد نداشته باشد فیلد را نمی‌فرستد. این مقدار آخرین وضعیت کیبورد را از سرور نمی‌خواند. برای حذف کیبورد اینلاین در ویرایش، `None` را صریح بدهید. این نام‌های داخلی را در کد خودتان import نکنید. `ChatAction` یکی از مقادیر `typing`، `upload_photo`، `record_video`، `upload_video`، `record_voice`، `upload_voice` یا `choose_sticker` است.
 
@@ -139,8 +139,8 @@
 
 | نام در API بله | امضای پایتون | نوع خروجی |
 | --- | --- | --- |
-| — | <code>bt.Bot(token: str, *, http_client: httpx.AsyncClient &#124; None = None)</code> | <code>Bot</code> |
-| — | <code>bt.Bot.from_env(variable: str = 'BALE_BOT_TOKEN', *, http_client: httpx.AsyncClient &#124; None = None)</code> | <code>Self</code> |
+| — | <code>bt.Bot(token: str, *, http_client: httpx.AsyncClient &#124; None = None, platform: Literal['bale', 'telegram'] = 'bale')</code> | <code>Bot</code> |
+| — | <code>bt.Bot.from_env(variable: str = _DEFAULT_TOKEN_ENV, *, http_client: httpx.AsyncClient &#124; None = None, platform: Literal['bale', 'telegram'] = 'bale')</code> | <code>Self</code> |
 | — | <code>bot.aclose()</code> | <code>None</code> |
 | — | <code>bot.call(method: str, **params: Any)</code> | <code>Any</code> |
 | — | <code>bot.get_me_user()</code> | <code>User</code> |
