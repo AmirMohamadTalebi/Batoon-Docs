@@ -7,7 +7,13 @@ hide:
 
 ## وضعیت فعلی
 
-**بتای `1.0.0b1` در [PyPI](https://pypi.org/project/batoon/1.0.0b1/) و [پیش‌انتشار GitHub](https://github.com/AmirMohamadTalebi/Batoon/releases/tag/v1.0.0b1) منتشر شد.** انتشار GitHub در ۲۵ دسامبر ۲۰۲۶، ساعت ۲۰:۱۹ تهران و انتشار PyPI ساعت ۲۰:۲۴ تهران تأیید شد.
+**بتای `1.0.0b2` در ۲۸ دسامبر ۲۰۲۶ در [PyPI](https://pypi.org/project/batoon/1.0.0b2/) و [پیش‌انتشار GitHub](https://github.com/AmirMohamadTalebi/Batoon/releases/tag/v1.0.0b2) منتشر شد.** هش‌های منتشرشده در هر دو سرویس با بسته‌های دقیق بررسی‌شده تطبیق داده شدند.
+
+## تغییرهای بتای دوم
+
+- [فرمان با متن دقیق](routing.md#exact-command): با `@app.command("start", exact=True)` فقط `/start` را بگیرید؛ آرگومان، فاصله، اشارهٔ @ و املای متفاوت منطبق نیستند. رفتار پیش‌فرض فرمان‌ها تغییر نکرده است.
+- [فیلتر متن عادی](filters.md#ordinary-text): برای پاسخ عمومی از `@app.on_message(bt.filters.ordinary_text)` استفاده کنید؛ پیام فرمان، رسانه، رخداد سیستمی یا متن نامعتبر پاسخ پیش‌فرض نمی‌گیرد.
+- بهبود قواعد فیلتر کپشن و متن فارسی، تشخیص تداخل نصب، مدیریت اتمی وضعیت گفتگوها، بررسی مسیرها و قابلیت‌های آزمایشی تلگرام.
 
 ## قابلیت‌های این بتا
 
@@ -22,21 +28,25 @@ hide:
 
 ## انتخاب روش نصب
 
-- **PyPI:** [نسخهٔ تأییدشده](https://pypi.org/project/batoon/1.0.0b1/)، نصب با `pip install batoon==1.0.0b1`.
-- **Wheel:** [دانلود بستهٔ نصب‌پذیر](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b1/batoon-1.0.0b1-py3-none-any.whl). برای نصب بدون اینترنت، وابستگی‌ها هم باید در دسترس باشند.
-- **ZIP آفلاین:** [دانلود بستهٔ همراه وابستگی‌ها](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b1/batoon-1.0.0b1-offline.zip) و [راهنمای نصب](offline-install.md).
+- **PyPI:** [نسخهٔ تأییدشده](https://pypi.org/project/batoon/1.0.0b2/)، نصب با `pip install batoon==1.0.0b2`.
+- **Wheel:** [دانلود بستهٔ نصب‌پذیر](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b2/batoon-1.0.0b2-py3-none-any.whl). برای نصب بدون اینترنت، وابستگی‌ها هم باید در دسترس باشند.
+- **ZIP آفلاین:** [دانلود بستهٔ همراه وابستگی‌ها](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b2/batoon-1.0.0b2-offline.zip) و [راهنمای نصب](offline-install.md).
 
 | فایل | اندازه (بایت) | SHA-256 |
 |---|---:|---|
-| [sdist](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b1/batoon-1.0.0b1.tar.gz) | 686189 | `6debd4c8874100c6fc502d901f043a1d85be72e63e9fe845499bdbe1f42d2c78` |
-| [Wheel](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b1/batoon-1.0.0b1-py3-none-any.whl) | 236484 | `cec3641e1f5fd4d8192edc0d5dbd9caa711a49fd351dab20d06a4ba38f7b4595` |
-| [ZIP آفلاین](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b1/batoon-1.0.0b1-offline.zip) | 786056 | `02822757c7e2f63b545cf5feb2fe44c1639af5f7897ed73b593248fad552c5de` |
-| [SHA256SUMS](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b1/SHA256SUMS) | 279 | `d4e684c8cc315d6062c469886c8802ddfd063433a6f333d85e677962431ca289` |
+| [sdist](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b2/batoon-1.0.0b2.tar.gz) | 761863 | `835965637d1cd801db2fc2cedcfa3724b7e4e82fe03de58bf7cb60ddd29d6765` |
+| [Wheel](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b2/batoon-1.0.0b2-py3-none-any.whl) | 263850 | `84d682ae935b61d1681a22139240d6b039aa91a5e5744035f90c9bfee57f745b` |
+| [ZIP آفلاین](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b2/batoon-1.0.0b2-offline.zip) | 813488 | `7e2592a0d6d5957dffaca5d45c5dec1ac1ffaf6bfc69be1085fe98baccec7494` |
+| [SHA256SUMS](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b2/SHA256SUMS) | 279 | `73eade03b993841bacf7be80cc374ddb5b8a2ab1c5568cfd5a4ec495de8a0bae` |
 
-فایل‌های بالا از GitHub و فایل‌های sdist و wheel از PyPI دریافت و با بسته‌های دقیق بررسی‌شده مقایسه شده‌اند؛ همه یکسان هستند. [سورس همین نسخه](https://github.com/AmirMohamadTalebi/Batoon/commit/6c12962b27111af65ffd9eef0df182d689d4d299) و [نتایج آزمون](beta-readiness.md).
+هش‌های هر چهار فایل در GitHub و فایل‌های sdist و wheel در PyPI با هش بسته‌های دقیق بررسی‌شده یکسان‌اند. [سورس منتشرشدهٔ همین نسخه](https://github.com/AmirMohamadTalebi/Batoon/commit/83fa67cc034bce77ddf71d432b2da1ac817ff850).
+
+**بررسی بتای دوم:** روی Linux و Python 3.12.16، از میان ۲۰۶۶ آزمون wheel نصب‌شده ۲۰۶۴ آزمون موفق و دو آزمون اجرا نشدند (skip). نصب از ZIP آفلاین، بررسی نوع‌دهی، تمرین ساختگی /start و بازسازی wheel با همان بایت‌ها تأیید شدند. این نتایج تأیید Windows بومی یا سرویس زندهٔ بله و تلگرام نیست.
+
+**بتای قبلی 1.0.0b1:** در ۲۵ دسامبر ۲۰۲۶ منتشر شد و همچنان در [PyPI](https://pypi.org/project/batoon/1.0.0b1/) و [GitHub](https://github.com/AmirMohamadTalebi/Batoon/releases/tag/v1.0.0b1) در دسترس است. [هش فایل‌های آن نسخه](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b1/SHA256SUMS) و [نتایج آزمون تاریخی بتای اول](beta-readiness.md).
 
 ## تفاوت نامزد و انتشار
 
-`1.0.0b1` قالب نسخهٔ پیش‌انتشار بتاست. وضعیت «نامزد» یعنی برای بررسی آماده شده؛ وضعیت «منتشرشده» فقط وقتی اعلام می‌شود که انتشار عمومی و فایل‌های قابل‌دریافت تأیید شده باشند. نسخه‌های داخلی توسعه نیز به‌خودی‌خود نسخهٔ عمومی نیستند.
+`1.0.0b2` قالب نسخهٔ پیش‌انتشار بتاست. وضعیت «نامزد» یعنی برای بررسی آماده شده؛ وضعیت «منتشرشده» فقط وقتی اعلام می‌شود که انتشار عمومی و فایل‌های قابل‌دریافت تأیید شده باشند. نسخه‌های داخلی توسعه نیز به‌خودی‌خود نسخهٔ عمومی نیستند.
 
 برای تغییرات ثبت‌شدهٔ نسخه‌های پیشین، به [تاریخچهٔ نسخه‌ها](release-history.md) بروید. برنامهٔ کار آینده در [نقشهٔ راه](roadmap.md) آمده است.

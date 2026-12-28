@@ -52,13 +52,13 @@ python3 -m venv .venv
 <a id="install-pypi"></a>
 ### نصب آنلاین از PyPI
 
-نسخهٔ بتا در [PyPI](https://pypi.org/project/batoon/1.0.0b1/) منتشر شده است؛ برای نصب نسخهٔ دقیق، دستور زیر را اجرا کنید.
+بتای دوم در [PyPI](https://pypi.org/project/batoon/1.0.0b2/) منتشر شده است؛ برای نصب نسخهٔ دقیق، دستور زیر را اجرا کنید. چون این نسخه پیش‌انتشار است، شمارهٔ کامل را بنویسید.
 
 <div class="reading-tabs" data-tab-label="سیستم‌عامل" data-tab-default="0" markdown="1">
 <div class="reading-panel" data-tab-title="ویندوز" markdown="1">
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install "batoon==1.0.0b1"
+.\.venv\Scripts\python.exe -m pip install "batoon==1.0.0b2"
 ```
 
 </div>
@@ -66,7 +66,7 @@ python3 -m venv .venv
 <div class="reading-panel" data-tab-title="Linux / macOS" markdown="1">
 
 ```bash
-./.venv/bin/python -m pip install "batoon==1.0.0b1"
+./.venv/bin/python -m pip install "batoon==1.0.0b2"
 ```
 
 </div>
@@ -80,13 +80,13 @@ python3 -m venv .venv
 <a id="install-wheel"></a>
 ### نصب از فایل wheel
 
-[Wheel نسخهٔ 1.0.0b1 را دانلود کنید](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b1/batoon-1.0.0b1-py3-none-any.whl)، هش را با [SHA256SUMS](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b1/SHA256SUMS) بررسی کنید و فایل را در پوشهٔ جاری بگذارید.
+[Wheel نسخهٔ 1.0.0b2 را دانلود کنید](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b2/batoon-1.0.0b2-py3-none-any.whl)، هش را با [SHA256SUMS](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b2/SHA256SUMS) بررسی کنید و فایل را در پوشهٔ جاری بگذارید.
 
 <div class="reading-tabs" data-tab-label="سیستم‌عامل" data-tab-default="0" markdown="1">
 <div class="reading-panel" data-tab-title="ویندوز" markdown="1">
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install "./batoon-1.0.0b1-py3-none-any.whl"
+.\.venv\Scripts\python.exe -m pip install "./batoon-1.0.0b2-py3-none-any.whl"
 ```
 
 </div>
@@ -94,7 +94,7 @@ python3 -m venv .venv
 <div class="reading-panel" data-tab-title="Linux / macOS" markdown="1">
 
 ```bash
-./.venv/bin/python -m pip install "./batoon-1.0.0b1-py3-none-any.whl"
+./.venv/bin/python -m pip install "./batoon-1.0.0b2-py3-none-any.whl"
 ```
 
 </div>

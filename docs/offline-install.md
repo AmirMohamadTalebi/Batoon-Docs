@@ -1,6 +1,6 @@
 # نصب بدون اینترنت از ZIP
 
-اگر رایانهٔ مقصد به PyPI دسترسی ندارد و وابستگی‌ها هم روی آن نصب نیستند، یک ZIP آماده را به آن منتقل کنید. [دانلود ZIP نسخهٔ 1.0.0b1](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b1/batoon-1.0.0b1-offline.zip) و [SHA256SUMS](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b1/SHA256SUMS). گزینهٔ `Download ZIP` در منوی Code گیت‌هاب فقط کد منبع را می‌گیرد؛ برای این روش به **ZIP نصب آفلاین** نیاز دارید که wheelهای Batoon و وابستگی‌هایش را همراه دارد.
+اگر رایانهٔ مقصد به PyPI دسترسی ندارد و وابستگی‌ها هم روی آن نصب نیستند، یک ZIP آماده را به آن منتقل کنید. [دانلود ZIP نسخهٔ 1.0.0b2](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b2/batoon-1.0.0b2-offline.zip) و [SHA256SUMS](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b2/SHA256SUMS). گزینهٔ `Download ZIP` در منوی Code گیت‌هاب فقط کد منبع را می‌گیرد؛ برای این روش به **ZIP نصب آفلاین** نیاز دارید که wheelهای Batoon و وابستگی‌هایش را همراه دارد.
 
 ## ۱. بسته را بگیرید و قبل از استخراج بررسی کنید
 
@@ -11,13 +11,13 @@
 **ویندوز (PowerShell)**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\batoon-1.0.0b1-offline.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\batoon-1.0.0b2-offline.zip'
 ```
 
 **لینوکس (Bash)**
 
 ```bash
-sha256sum -- 'batoon-1.0.0b1-offline.zip'
+sha256sum -- 'batoon-1.0.0b2-offline.zip'
 ```
 
 اگر هش اعلام‌شده از منبع معتبر را ندارید یا با خروجی یکسان نیست، نصب نکنید. بعد از بررسی، ZIP را در پوشه‌ای تازه استخراج کنید و ترمینال را **داخل پوشه‌ای باز کنید که `requirements-offline.txt` و `wheelhouse` را کنار هم می‌بینید**. خلاصهٔ فرمان‌های نصب در `README-offline.txt` همراه بسته است. فایل `SHA256SUMS` برای سنجش فایل‌های داخل بسته است؛ جای هش معتبرِ خود ZIP را نمی‌گیرد.
