@@ -4,9 +4,9 @@
 
 روی دکمهٔ «؟» کنار دستور، توضیح و نمونهٔ کوتاه آن را ببینید.
 
-> **مرجع پیش‌نمایش کد توسعه:** اگر کد نسخهٔ `0.1.30.2` را دارید، [جدول امضاهای همان commit](https://github.com/AmirMohamadTalebi/Batoon/blob/d0a5dd06bfbd11baffed56463fd83a5a07002705/docs/bot-api.md) را بخوانید. برای نمونه، `get_me_user()` و `unpin_latest_chat_message()` در نسخهٔ `0.1.30.2` موجود نیستند.
+> **مرجع Batoon 1.0.2:** جدول زیر با سورس همین نسخه تطبیق داده شده است؛ پشتیبانی همهٔ امضاها را در نسخه‌های قدیمی‌تر مانند 1.0.0b2 فرض نکنید. [توضیح تغییرات محلی](b3-preview.md) · [تغییرات بسترها](b3-provider-preview.md).
 
-این صفحه **۶۵ نام درخواست بلهٔ دارای رابط نام‌دار در کد Batoon** را فهرست می‌کند؛ ۶۱ رابط روی `Bot` و ۴ رابط روی `Message` یا `CallbackQuery` است. در بررسی فهرست [مرجع رسمی بازوی بله](https://docs.bale.ai/) در ۲۳ دسامبر ۲۰۲۶، مجموعهٔ همین ۶۵ نام با نام‌های درخواست‌های آن مرجع یکسان بود. این شمارش شامل API مستقل مینی‌اپ یا ارسال انبوه نمی‌شود و تغییرات بعدی سرویس را تضمین نمی‌کند. ردیف‌های «—» سازنده، کمک‌تابع پایتون یا متد ویژهٔ تلگرام‌اند و جزو ۶۵ نام بله نیستند (مانند send_poll). آزمون قرارداد امضاها (`tests/test_bot_api_docs.py` در همان نسخهٔ توسعه) برای مقایسهٔ ایستای نام، پارامتر، مقدار پیش‌فرض و annotation خروجی با کد نوشته شده است؛ این مقایسه نه پوشش همهٔ گزینه‌های بله است و نه شاهد اجرای زنده. [راهنمای پوشش](api-coverage.md)
+این جدول نسخهٔ 1.0.2 **۶۷ نام درخواست دارای رابط نام‌دار برای بله** را فهرست می‌کند (۶۳ رابط روی Bot و ۴ رابط روی Message یا CallbackQuery) و ۲۴ ردیف سازنده/کمک‌تابع/رابط اختصاصی تلگرام دارد. ردیف‌های «—» جزو شمار درخواست‌های بله نیستند. این شمار فقط شمار قراردادهای نوع‌دار کد نسخهٔ 1.0.2 است، نه ادعای پوشش کامل مرجع جاری سرویس یا آزمون اجرای زنده. [راهنمای پوشش](api-coverage.md) جدول تاریخی ۶۵ نام و مکمل دو نام تازهٔ کیف پول را جدا می‌کند؛ تطبیق تاریخی به کل مرجع جاری تعمیم داده نشده است.
 
 `bot` یعنی یک شیء `bt.Bot` و `bt` نام کوتاه `batoon` است. همهٔ ردیف‌ها به‌جز ساخت `bt.Bot(...)` و `bt.Bot.from_env(...)` ناهمگام‌اند و در تابع `async` با `await` اجرا می‌شوند. `*` یعنی پارامترهای بعد از آن باید با نام فرستاده شوند؛ `**params` یعنی پارامترهای کلیدی اضافه، نه پشتیبانی تضمینی از هر گزینه. `Any` یعنی نوع خروجی آن متد تضمین نشده است؛ برای رابط‌های با خروجی خام، آن را بدون بررسی رشته یا دیکشنری فرض نکنید. `Self` یعنی نمونه‌ای از همان کلاس. `_DEFAULT_TOKEN_ENV` در امضای from_env نشان‌دهندهٔ نام پیش‌فرض متناسب با بستر انتخابی است؛ آن را وارد نکنید و آرگومان نام متغیر را خالی بگذارید (مقدار صریح None مجاز نیست).
 
@@ -32,8 +32,8 @@
 | نام در API بله | امضای پایتون | نوع خروجی |
 | --- | --- | --- |
 | `sendMessage` | <code>bot.send_message(chat_id: int &#124; str, text: str, **params: Any)</code> | <code>dict[str, Any]</code> |
-| `forwardMessage` | <code>bot.forward_message(chat_id: int &#124; str, from_chat_id: int &#124; str, message_id: int, *, message_thread_id: int &#124; None = None)</code> | <code>Message</code> |
-| `copyMessage` | <code>bot.copy_message(chat_id: int &#124; str, from_chat_id: int &#124; str, message_id: int, *, message_thread_id: int &#124; None = None)</code> | <code>int</code> |
+| `forwardMessage` | <code>bot.forward_message(chat_id: int &#124; str, from_chat_id: int &#124; str, message_id: int, *, message_thread_id: int &#124; None = None, disable_notification: bool &#124; None = None, protect_content: bool &#124; None = None)</code> | <code>Message</code> |
+| `copyMessage` | <code>bot.copy_message(chat_id: int &#124; str, from_chat_id: int &#124; str, message_id: int, *, message_thread_id: int &#124; None = None, disable_notification: bool &#124; None = None, protect_content: bool &#124; None = None)</code> | <code>int</code> |
 | `editMessageText` | <code>message.edit_text(text: str, *, reply_markup: InlineKeyboard &#124; dict[str, Any] &#124; None &#124; _MarkupDefault = _MarkupDefault.KEEP, **params: Any)</code> | <code>dict[str, Any] &#124; bool</code> |
 | `editMessageCaption` | <code>message.edit_caption(caption: str, *, reply_markup: InlineKeyboard &#124; dict[str, Any] &#124; None &#124; _MarkupDefault = _MarkupDefault.KEEP, **params: Any)</code> | <code>dict[str, Any] &#124; bool</code> |
 | `editMessageReplyMarkup` | <code>message.edit_reply_markup(reply_markup: InlineKeyboard &#124; dict[str, Any] &#124; None)</code> | <code>dict[str, Any] &#124; bool</code> |
@@ -54,7 +54,7 @@
 | `sendAudio` | <code>bot.send_audio(chat_id: int &#124; str, audio: Path &#124; str, *, caption: str &#124; None = None, reply_to_message_id: int &#124; None = None, reply_markup: _ReplyMarkup &#124; None = None, message_thread_id: int &#124; None = None)</code> | <code>Message</code> |
 | `sendVoice` | <code>bot.send_voice(chat_id: int &#124; str, voice: Path &#124; str, *, caption: str &#124; None = None, reply_to_message_id: int &#124; None = None, reply_markup: _ReplyMarkup &#124; None = None, message_thread_id: int &#124; None = None)</code> | <code>Message</code> |
 | `sendAnimation` | <code>bot.send_animation(chat_id: int &#124; str, animation: Path &#124; str, *, reply_to_message_id: int &#124; None = None, reply_markup: _ReplyMarkup &#124; None = None, message_thread_id: int &#124; None = None)</code> | <code>Message</code> |
-| `sendMediaGroup` | <code>bot.send_media_group(chat_id: int &#124; str, media: Sequence[AlbumPhoto &#124; AlbumVideo], *, reply_to_message_id: int &#124; None = None, message_thread_id: int &#124; None = None)</code> | <code>list[Message]</code> |
+| `sendMediaGroup` | <code>bot.send_media_group(chat_id: int &#124; str, media: Sequence[AlbumPhoto &#124; AlbumVideo &#124; AlbumDocument &#124; AlbumAudio], *, reply_to_message_id: int &#124; None = None, message_thread_id: int &#124; None = None)</code> | <code>list[Message]</code> |
 | `sendLocation` | <code>bot.send_location(chat_id: int &#124; str, latitude: float, longitude: float, *, horizontal_accuracy: float &#124; None = None, reply_to_message_id: int &#124; None = None, reply_markup: _ReplyMarkup &#124; None = None, live_period: int &#124; None = None, heading: int &#124; None = None, proximity_alert_radius: int &#124; None = None, message_thread_id: int &#124; None = None)</code> | <code>Message</code> |
 | `sendContact` | <code>bot.send_contact(chat_id: int &#124; str, phone_number: str &#124; int, first_name: str, *, last_name: str &#124; None = None, reply_to_message_id: int &#124; None = None, reply_markup: _ReplyMarkup &#124; None = None, message_thread_id: int &#124; None = None)</code> | <code>Message</code> |
 | `getFile` | <code>bot.get_file(file_id: str)</code> | <code>File</code> |
@@ -66,7 +66,7 @@
 | نام در API بله | امضای پایتون | نوع خروجی |
 | --- | --- | --- |
 | `getChat` | <code>bot.get_chat(chat_id: int &#124; str)</code> | <code>ChatFullInfo</code> |
-| `getChatAdministrators` | <code>bot.get_chat_administrators(chat_id: int &#124; str)</code> | <code>list[ChatMember]</code> |
+| `getChatAdministrators` | <code>bot.get_chat_administrators(chat_id: int &#124; str, *, return_bots: bool &#124; None = None)</code> | <code>list[ChatMember]</code> |
 | `getChatMembersCount` | <code>bot.get_chat_members_count(chat_id: int &#124; str)</code> | <code>int</code> |
 | `getChatMember` | <code>bot.get_chat_member(chat_id: int &#124; str, user_id: int)</code> | <code>ChatMember</code> |
 | `pinChatMessage` | <code>bot.pin_chat_message(chat_id: int &#124; str, message_id: int)</code> | <code>bool</code> |
@@ -130,6 +130,8 @@
 | `createInvoiceLink` | <code>bot.create_invoice_link(*, title: str, description: str, payload: str, provider_token: str, prices: Sequence[LabeledPrice])</code> | <code>str</code> |
 | `answerPreCheckoutQuery` | <code>bot.answer_pre_checkout_query(pre_checkout_query_id: str, *, ok: bool, error_message: str &#124; None = None)</code> | <code>bool</code> |
 | `inquireTransaction` | <code>bot.inquire_transaction(transaction_id: str)</code> | <code>Transaction</code> |
+| `getWalletBalance` | <code>bot.get_wallet_balance(provider_token: str)</code> | <code>WalletBalance</code> |
+| `getWalletTransactions` | <code>bot.get_wallet_transactions(provider_token: str, *, page_number: int &#124; None = None, page_size: int &#124; None = None, from_date: int &#124; None = None, to_date: int &#124; None = None)</code> | <code>list[WalletTransaction]</code> |
 
 ## سازنده و کمک‌تابع‌ها
 
@@ -144,7 +146,12 @@
 | — | <code>bot.aclose()</code> | <code>None</code> |
 | — | <code>bot.call(method: str, **params: Any)</code> | <code>Any</code> |
 | — | <code>bot.get_me_user()</code> | <code>User</code> |
+| — | <code>bot.get_user_profile_photos(user_id: int, *, offset: int &#124; None = None, limit: int &#124; None = None)</code> | <code>UserProfilePhotos</code> |
 | — | <code>bot.send_text(chat_id: int &#124; str, text: str, **params: Any)</code> | <code>Message</code> |
+| — | <code>bot.copy_messages(chat_id: int &#124; str, from_chat_id: int &#124; str, message_ids: Sequence[int], *, message_thread_id: int &#124; None = None, disable_notification: bool &#124; None = None, protect_content: bool &#124; None = None, remove_caption: bool &#124; None = None)</code> | <code>list[int]</code> |
+| — | <code>bot.forward_messages(chat_id: int &#124; str, from_chat_id: int &#124; str, message_ids: Sequence[int], *, message_thread_id: int &#124; None = None, disable_notification: bool &#124; None = None, protect_content: bool &#124; None = None)</code> | <code>list[int]</code> |
+| — | <code>bot.delete_messages(chat_id: int &#124; str, message_ids: Sequence[int])</code> | <code>bool</code> |
+| — | <code>bot.send_message_draft(chat_id: int, draft_id: int, text: str, *, message_thread_id: int &#124; None = None, can_stop: bool &#124; None = None, keep_on_stop: bool &#124; None = None)</code> | <code>bool</code> |
 | — | <code>bot.send_poll(chat_id: int &#124; str, question: str, options: Sequence[str], *, is_anonymous: bool &#124; None = None, allows_multiple_answers: bool &#124; None = None, message_thread_id: int &#124; None = None)</code> | <code>Message</code> |
 | — | <code>bot.send_dice(chat_id: int &#124; str, emoji: str = '🎲', *, message_thread_id: int &#124; None = None, reply_to_message_id: int &#124; None = None)</code> | <code>Message</code> |
 | — | <code>bot.set_message_reaction(chat_id: int &#124; str, message_id: int, emoji: str &#124; None, *, is_big: bool = False)</code> | <code>bool</code> |
@@ -155,3 +162,5 @@
 | — | <code>bot.restrict_chat_member(chat_id: int &#124; str, user_id: int, permissions: dict[str, bool], *, until_date: int &#124; None = None, use_independent_chat_permissions: bool = True)</code> | <code>bool</code> |
 | — | <code>bot.edit_chat_invite_link(chat_id: int &#124; str, invite_link: str, *, name: str &#124; None = None, expire_date: int &#124; None = None, member_limit: int &#124; None = None, creates_join_request: bool &#124; None = None)</code> | <code>Any</code> |
 | — | <code>bot.download_file(file_id: str, destination: Path &#124; str, *, max_size: int &#124; None = None)</code> | <code>Path</code> |
+| — | <code>bot.upload_sticker_file_info(user_id: int, sticker: Path)</code> | <code>File</code> |
+| — | <code>bot.download_chat_photo(chat_id: int &#124; str, destination: Path &#124; str, *, size: Literal['small', 'big'] = 'big', max_size: int &#124; None = None)</code> | <code>Path &#124; None</code> |

@@ -329,3 +329,44 @@
 [راهنمای ارسال و دانلود](media.md) · [نمونهٔ ربات اشتراک فایل](examples/file-links.md)
 
 برای نام دقیق پارامترها، پیش‌فرض‌ها و خروجی‌ها، [مرجع امضای متدهای Bot](bot-api.md) را ببینید. فیلدهای مدل‌ها در [مدل‌ها و API عمومی](reference.md) آمده‌اند.
+
+<a id="inspect-registered-routes"></a>
+
+## مسیرهای ثبت‌شدهٔ برنامه را ببینید
+
+برای دیدن اینکه برنامه چه مسیرهایی **ثبت کرده**، گزارش محلی Router را بخوانید. این مثال در Batoon 1.0.0b2 هیچ توکن یا شبکه‌ای نمی‌خواهد:
+
+```python
+import batoon as bt
+
+router = bt.Router()
+
+
+@router.command("help")
+async def help_command(message):
+    raise AssertionError("این هندلر در بررسی محلی اجرا نمی‌شود")
+
+
+@router.on_message(bt.filters.chat_type("group"))
+async def in_group(message):
+    raise AssertionError("این هندلر در بررسی محلی اجرا نمی‌شود")
+
+
+@router.on_message(bt.filters.chat_type("supergroup"))
+async def in_supergroup(message):
+    raise AssertionError("این هندلر در بررسی محلی اجرا نمی‌شود")
+
+
+@router.callback("private-example")
+async def clicked(callback):
+    raise AssertionError("این هندلر در بررسی محلی اجرا نمی‌شود")
+
+
+report = router.describe_routes().to_dict()
+assert [item["name"] for item in report["commands"]] == ["help"]
+assert len(report["messages"]["filter_positions"]) == 2
+assert report["callbacks"]["count"] == 1
+assert "data" not in report["callbacks"]
+```
+
+این شاخص دو ثبت جدا را می‌شمارد، اما محتوای فیلترها، ترتیب اجرای یک پیام واقعی، شرط دسترسی یا مقصد را بازسازی نمی‌کند. کلید کلیک به‌صورت پیش‌فرض در خروجی نیست؛ اگر هدفتان فقط شمارش است، همان پیش‌فرض را نگه دارید. [پیش‌نمایش نمونه‌های ساختگی](workflow-spec.md) ابزار جداگانه‌ای برای آزمون قواعد صریح است، نه راهی برای اجرای هندلرهای Router.

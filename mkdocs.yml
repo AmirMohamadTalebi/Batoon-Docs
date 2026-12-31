@@ -61,9 +61,21 @@ markdown_extensions:
       permalink: true
 nav:
   - خانه: index.md
+  - نسخهٔ پایدار 1.0.2:
+      - خلاصهٔ نسخهٔ پایدار: stable-release.md
+      - قابلیت‌ها و نمونه‌های محلی: b3-preview.md
+      - سناریوی آزمون آفلاین: offline-scenario-preview.md
+      - تغییرات بله و تلگرام: b3-provider-preview.md
+      - تکمیل قابلیت‌ها و بهینه‌سازی‌ها: b3-accepted-refinements.md
+      - پاسخ ذخیره‌شده و مدیریت پیام‌ها: b3-actions-preview.md
+      - فرم، منوی چندزبانه و وب‌هوک: b3-form-menu-webhook-preview.md
+      - بودجه، پیشرفت ارسال و خطای HTTP: b3-rate-progress-http-preview.md
+      - آلبوم و قالب چندزبانه: b3-album-locale-preview.md
+      - دانلود انتخابی چندپیامی: b3-download-batch-preview.md
   - شروع:
       - نصب و اولین ربات: quickstart.md
       - نصب بدون اینترنت از ZIP: offline-install.md
+      - نصب ZIP بتای دوم (تاریخی): offline-install-beta2.md
       - مفاهیم پایه: concepts.md
       - ساخت و اجرای App: app.md
       - ابزار ساخت و بررسی پروژه: starter-tools.md
@@ -94,12 +106,16 @@ nav:
       - ارتقای پروژه به نامزد Beta: migration.md
   - ربات‌های نمونه:
       - فهرست نمونه‌ها: examples/index.md
+      - پشتیبانی آفلاین در بله و تلگرام: examples/dual-platform-support.md
+      - انتخاب زبان ماندگار: examples/language-settings.md
       - ربات ماژولار راهنما و پشتیبانی: examples/modular-support.md
       - تأیید و لغو سفارش: examples/order-confirmation.md
       - کاتالوگ صفحه‌بندی‌شده: examples/paginated-catalog.md
       - اشتراک اختیاری مخاطب یا مکان: examples/contact-location.md
       - مدیریت و اشتراک فایل با لینک: examples/file-links.md
       - پرسش دو مرحله‌ای پشتیبانی: examples/state-survey.md
+      - پیش‌نویس تغییرپذیر: examples/persistent-form-draft.md
+      - سفارش آزمایشی با دکمه‌های نسخه‌دار: examples/revisioned-order.md
       - تیکت پشتیبانی ماندگار: examples/support-ticket.md
   - مرجع:
       - خلاصهٔ دستورها: api-at-a-glance.md

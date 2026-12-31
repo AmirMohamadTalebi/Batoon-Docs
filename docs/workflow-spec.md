@@ -156,3 +156,36 @@ print(list(palette["action"]["operators"]))            # ['reply_text']
 کلید هر عملگر همان مقدار فیلد `op` است؛ زیر آن فقط فیلدهای قابل تنظیمش می‌آیند. `required` یعنی فیلد باید حاضر باشد، `nullable` یعنی مقدارش می‌تواند `None` باشد. برای نمونه، در پیام ساختگی باید فیلد `text` را بفرستید حتی اگر مقدارش `None` است. `filter_node` یعنی یک گرهٔ شرط، نه سند کامل فیلتر. `fixed_target` مقصد نمادین و غیرقابل‌تنظیم پاسخ است.
 
 `max_codepoints` بر حسب تعداد کدپوینت‌های یونیکد و `max_json_bytes` بر حسب **بایت UTF-8** متن JSON همان سند است. درخت شرط از عمق ۱ شروع می‌شود و هر عملگر یک گره محسوب می‌شود. خروجی هر فراخوانی دادهٔ مستقل و قابل تبدیل به JSON است. این فهرست نه سند گردش‌کار است، نه JSON Schema و نه مجوز اجرای کاری: برای اعتبارسنجی طرح ساخته‌شده همچنان از `WorkflowSpec.from_dict()` یا `from_json()` استفاده کنید.
+
+## نمونهٔ آزمون پاسخ راهنمای ساعت کاری
+
+در Batoon 1.0.0b2 می‌توانید چند نمونه را به‌عنوان آزمون محلی نگه دارید. «ساعت کاری» باید حتی در گروه، به شرط دقیق بخورد؛ پرسش‌های دیگرِ گروه راهنمای عمومی می‌گیرند. سوپرگروه را با گروه معمولی یکی نگیرید:
+
+```python
+import json
+
+from batoon import ActionSpec, FilterSpec, WorkflowSpec
+
+hours = ActionSpec.reply_text("شنبه تا چهارشنبه، ۹ تا ۱۷.")
+group_help = ActionSpec.reply_text("برای زمان پاسخ، «ساعت کاری» بنویسید.")
+plan = WorkflowSpec.from_rules(
+    (FilterSpec.text_exact("ساعت کاری"), hours),
+    (FilterSpec.chat_type("group"), group_help),
+)
+exact = {"text": "ساعت کاری", "chat_type": "group"}
+other = {"text": "سلام", "chat_type": "group"}
+supergroup = {"text": "سلام", "chat_type": "supergroup"}
+assert plan.matching_rules(exact) == (1, 2)
+
+report = plan.check_cases((exact, 1, hours), (other, 2, group_help),
+                          (supergroup, None, None))
+assert (report.total, report.passed, report.ok) == (3, 3, True)
+different = plan.check_cases((exact, 2, group_help), (other, 2, hours))
+assert different.mismatches == ((1, "rule"), (2, "action"))
+
+metadata = WorkflowSpec.capabilities()
+assert list(metadata["action"]["operators"]) == ["reply_text"]
+json.dumps(metadata, ensure_ascii=False)
+```
+
+در دو تست ناموفقِ عمدی، انتظار اول قانون اشتباه دارد و انتظار دوم با قانون درست، متن پاسخ دیگری می‌خواهد. `capabilities()` فقط مشخصات JSON‌پذیر دستور زبانِ پیش‌نمایش نسخهٔ ۱ (عملگرهای شرط، ورودی نمونه و تنها عمل `reply_text`) است؛ فهرست قابلیت‌های Bot API نیست و نه طرح را معتبر اعلام می‌کند، نه Router ثبت‌شده را می‌خواند و نه پیام می‌فرستد. برای بررسی ثبت واقعی مسیرها، [خلاصهٔ Router](api-at-a-glance.md#inspect-registered-routes) را ببینید.

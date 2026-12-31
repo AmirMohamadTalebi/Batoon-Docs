@@ -11,6 +11,14 @@ hide:
 
 چهار بخش نسخه، سطح تغییرات کتابخانه را نشان می‌دهند.
 
+## Batoon 1.0.2 · 2026-12-31
+
+نخستین نسخهٔ پایدار در [GitHub Releases](https://github.com/AmirMohamadTalebi/Batoon/releases/tag/v1.0.2) منتشر شد. این نسخه همچنین در [PyPI](https://pypi.org/project/batoon/1.0.2/) منتشر و فایل‌های wheel و sdist با انتشار GitHub تطبیق داده شدند. دو تگ سورس 1.0.0 و 1.0.1 انتشار عمومی بسته نبودند. [قابلیت‌ها، آزمون و فایل‌ها](releases.md).
+
+## 1.0.0 Beta 2 (1.0.0b2) · 2026-12-28
+
+بتای دوم در [GitHub Releases](https://github.com/AmirMohamadTalebi/Batoon/releases/tag/v1.0.0b2) و [PyPI](https://pypi.org/project/batoon/1.0.0b2/) منتشر شد. برای جزئیات تاریخی بسته‌ها و هش‌های دقیق به [صفحهٔ نسخه‌ها](releases.md) مراجعه کنید.
+
 ## 1.0.0 Beta (1.0.0b1) · 2026-12-25
 
 نخستین بتا در [GitHub Releases](https://github.com/AmirMohamadTalebi/Batoon/releases/tag/v1.0.0b1) منتشر شد. بسته نیز در [PyPI](https://pypi.org/project/batoon/1.0.0b1/) منتشر شد؛ [وضعیت و بسته‌ها](releases.md).

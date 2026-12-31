@@ -193,6 +193,7 @@
 | `Message.media_file_id(kind=None)` | شناسهٔ رشته‌ای نوع رسانهٔ انتخابی یا None؛ بدون تعیین نوع فقط یک نوع خوانا، عکس best_photo؛ نه دانلود یا تضمین دسترسی. |
 | `TextSendBatch.from_text(bot, *, chat_id, text, max_chars, max_utf8_bytes=None, max_utf16_units=None, thread_id=None, reply_to_message_id=None)` | تقسیم صریح و بدون از دست دادن نویسه‌ها، سپس برنامهٔ ارسال چندبخشی؛ رد کل طرح اگر بخش نامعتبر باشد، بدون ارسال. |
 | `TextSendBatch(bot, *, chat_id, texts, thread_id=None, reply_to_message_id=None)` | برنامهٔ محلی یک تلاش ترتیبی برای ۱ تا ۶۴ متن آماده؛ ساخت بدون ارسال. |
+| `final_inline_keyboard=None` در سازنده و from_text | **نسخهٔ 1.0.2:** کیبورد اینلاین بومی فقط همراه آخرین بخش برنامه‌ریزی‌شده؛ snapshot مستقل، ارسال و تکرار خودکار ندارد. [مثال نسخهٔ 1.0.2](b3-rate-progress-http-preview.md). |
 | `TextSendBatch.send()` | await، تاپل رسیدهای موفق محلی؛ اولین خطا، لغو یا شناسهٔ تکراری پاسخ ادامه را متوقف و منتقل می‌کند. |
 | `TextSendBatch.phase` | وضعیت idle/sending/complete/uncertain، نه تحویل پیام. |
 | `TextSendBatch.attempted_count` | تعداد فراخوانی‌های آغازشده، نه تعداد تحویل. |
@@ -201,6 +202,7 @@
 | `CallbackAcknowledgement.answer(text=None, *, show_alert=False)` | پس از اعتبارسنجی یک تلاش؛ bool یا خطا/لغو؛ نه تضمین نمایش اعلان. |
 | `CallbackAcknowledgement.phase` | مشاهدهٔ وضعیت تلاش مشترک محلی. |
 | `FileDownloadBatch(bot, files, *, max_total_size)` | برنامهٔ محلی ۱–۳۲ فایل، مسیرهای صریح و سقف‌های رزرو؛ یک تلاش ترتیبی، نه تراکنش اتمیک. |
+| `FileDownloadBatch.from_messages(bot, rows, *, max_total_size)` | **نسخهٔ 1.0.2:** آماده‌سازی ۱–۳۲ ردیف انتخاب صریح پیام و نوع رسانه، بدون دانلود یا ایجاد فایل؛ [مثال نسخهٔ 1.0.2](b3-download-batch-preview.md). |
 | `FileDownloadBatch.save()` | await و تاپل FileDownloadReceipt برای بازگشت‌های موفق؛ خطا یا لغو ادامه را متوقف می‌کند، نه بازگردانی. |
 | `FileDownloadBatch.phase` / `attempted_count` / `receipts` | وضعیت و رسیدهای موفق محلی حتی در خطا؛ سقف رزرو شده اندازهٔ واقعی فایل نیست. |
 | `FilterSpec.media_types(*kinds, exact=False)` | شرط ذخیره‌شدنی مجموعهٔ نوع‌های رسانهٔ بومی، قابل کامپایل، نه دسترسی یا محتوای فایل. |

@@ -97,7 +97,7 @@ app.run()
 
 Batoon کتابخانهٔ پایتون برای ساخت بازو در بله است. برای یک ربات ساده، `App` درخواست‌های بله و ثبت فرمان را کنار هم می‌گذارد؛ برای پروژهٔ بزرگ‌تر می‌توانید از خود `Bot`، چند `Router` و ذخیره‌سازی اختیاری SQLite استفاده کنید.
 
-**اگر کد هم‌نسخه با این راهنما را دارید و تازه شروع کرده‌اید:** [روش نصب را انتخاب کنید](quickstart.md#choose-install)، سپس [با دادهٔ ساختگی به /start پاسخ دهید](quickstart.md#cli-init-with-test). این تمرین نیازی به توکن واقعی یا اتصال به بله ندارد. **بتای 1.0.0b2** در [پیش‌انتشار GitHub](https://github.com/AmirMohamadTalebi/Batoon/releases/tag/v1.0.0b2) در دسترس است؛ همین نسخه در [PyPI](https://pypi.org/project/batoon/1.0.0b2/) نیز قابل نصب است. اگر فایل بسته در اختیار دارید، [نصب wheel](quickstart.md#install-wheel) و [ZIP آفلاین](offline-install.md) راهنمای جداگانه دارند؛ در حال توسعه می‌توانید [از سورس نصب کنید](quickstart.md#install-from-source).
+**اگر کد هم‌نسخه با این راهنما را دارید و تازه شروع کرده‌اید:** [روش نصب را انتخاب کنید](quickstart.md#choose-install)، سپس [با دادهٔ ساختگی به /start پاسخ دهید](quickstart.md#cli-init-with-test). این تمرین نیازی به توکن واقعی یا اتصال به بله ندارد. **نسخهٔ پایدار 1.0.2** در [GitHub Releases](https://github.com/AmirMohamadTalebi/Batoon/releases/tag/v1.0.2) تأیید شده است؛ همین نسخه در [PyPI](https://pypi.org/project/batoon/1.0.2/) نیز قابل نصب و نسخهٔ فعلی تأییدشده است. [بتای 1.0.0b2](https://pypi.org/project/batoon/1.0.0b2/) برای آموزش‌های قدیمی همچنان در دسترس است. اگر فایل بسته در اختیار دارید، [نصب wheel](quickstart.md#install-wheel) و [ZIP آفلاین](offline-install.md) راهنمای جداگانه دارند؛ در حال توسعه می‌توانید [از سورس نصب کنید](quickstart.md#install-from-source).
 
 ## تمرین‌هایی که می‌توانید انتخاب کنید
 

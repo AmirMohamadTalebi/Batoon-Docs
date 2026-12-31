@@ -10,7 +10,7 @@ Batoon برای Python 3.11 و جدیدتر ساخته شده است. در ای�
 
 | روش | مناسب برای |
 |---|---|
-| PyPI | نصب آنلاین نسخهٔ بتا |
+| PyPI | نصب آنلاین نسخهٔ پایدار |
 | Wheel | نصب از فایل whl |
 | ZIP آفلاین | نصب بدون اینترنت، همراه وابستگی‌ها |
 | سورس | توسعه و تجربهٔ آخرین سورس منتشرشده در GitHub |
@@ -52,13 +52,15 @@ python3 -m venv .venv
 <a id="install-pypi"></a>
 ### نصب آنلاین از PyPI
 
-بتای دوم در [PyPI](https://pypi.org/project/batoon/1.0.0b2/) منتشر شده است؛ برای نصب نسخهٔ دقیق، دستور زیر را اجرا کنید. چون این نسخه پیش‌انتشار است، شمارهٔ کامل را بنویسید.
+اگر یک ویدیوی آموزشی یا تمرین قدیمی به نسخهٔ 1.0.0b1 یا 1.0.0b2 نیاز دارد، همان شمارهٔ مشخص را در فرمان نصب بنویسید؛ مثلاً `pip install "batoon==1.0.0b1"` یا `pip install "batoon==1.0.0b2"`. [ZIP تاریخی بتای دوم](offline-install-beta2.md). مثال‌های مستندات نسخهٔ پایدار ممکن است در نسخه‌های پیشین وجود نداشته باشند.
+
+نسخهٔ پایدار 1.0.2 در [PyPI](https://pypi.org/project/batoon/1.0.2/) و [GitHub Releases](https://github.com/AmirMohamadTalebi/Batoon/releases/tag/v1.0.2) قابل‌دریافت است. برای تطبیق نمونه‌های این راهنما با همان نسخه، شمارهٔ دقیق را بنویسید.
 
 <div class="reading-tabs" data-tab-label="سیستم‌عامل" data-tab-default="0" markdown="1">
 <div class="reading-panel" data-tab-title="ویندوز" markdown="1">
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install "batoon==1.0.0b2"
+.\.venv\Scripts\python.exe -m pip install "batoon==1.0.2"
 ```
 
 </div>
@@ -66,7 +68,7 @@ python3 -m venv .venv
 <div class="reading-panel" data-tab-title="Linux / macOS" markdown="1">
 
 ```bash
-./.venv/bin/python -m pip install "batoon==1.0.0b2"
+./.venv/bin/python -m pip install "batoon==1.0.2"
 ```
 
 </div>
@@ -80,13 +82,13 @@ python3 -m venv .venv
 <a id="install-wheel"></a>
 ### نصب از فایل wheel
 
-[Wheel نسخهٔ 1.0.0b2 را دانلود کنید](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b2/batoon-1.0.0b2-py3-none-any.whl)، هش را با [SHA256SUMS](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.0b2/SHA256SUMS) بررسی کنید و فایل را در پوشهٔ جاری بگذارید.
+[Wheel پایدار 1.0.2 را دانلود کنید](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.2/batoon-1.0.2-py3-none-any.whl)، هش را با [SHA256SUMS](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.2/SHA256SUMS) بررسی کنید و فایل را در پوشهٔ جاری بگذارید.
 
 <div class="reading-tabs" data-tab-label="سیستم‌عامل" data-tab-default="0" markdown="1">
 <div class="reading-panel" data-tab-title="ویندوز" markdown="1">
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install "./batoon-1.0.0b2-py3-none-any.whl"
+.\.venv\Scripts\python.exe -m pip install "./batoon-1.0.2-py3-none-any.whl"
 ```
 
 </div>
@@ -94,7 +96,7 @@ python3 -m venv .venv
 <div class="reading-panel" data-tab-title="Linux / macOS" markdown="1">
 
 ```bash
-./.venv/bin/python -m pip install "./batoon-1.0.0b2-py3-none-any.whl"
+./.venv/bin/python -m pip install "./batoon-1.0.2-py3-none-any.whl"
 ```
 
 </div>
@@ -380,12 +382,14 @@ app.run()
 App پیام را دریافت می‌کند، دستور را تشخیص می‌دهد و تابع `start` را اجرا می‌کند. `Message.reply` پاسخ را به همان گفتگو می‌فرستد. برای پاسخ به متن معمولی، قطعهٔ زیر را در `bot.py` **بالای خط `app.run()`** بگذارید، نه بعد از آن. تا وقتی ربات در حال دریافت پیام است، پایتون به خط‌های بعد از `app.run()` نمی‌رسد و هندلر تازه ثبت نمی‌شود:
 
 ```python
-@app.on_message
+@app.on_message(bt.filters.ordinary_text)
 async def echo(message: bt.Message):
     text = message.text
     if text is not None and text.strip():
         await message.reply(text)
 ```
+
+`ordinary_text` فیلتر اختیاری بتای دوم است. فرمان‌ها، کپشن و رویدادهای رسانه یا سرویس را وارد این هندلر نمی‌کند؛ برای مثال `/unknown` دیگر به‌عنوان متن معمولی تکرار نمی‌شود.
 
 قدم بعد: [مفاهیم پایه](concepts.md) یا [ساخت ربات پشتیبانی](first-project.md).
 
