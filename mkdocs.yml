@@ -40,7 +40,7 @@ extra_css:
   - stylesheets/command-help.css?v=perf-20261224
 extra_javascript:
   - assets/reading-tabs.js
-  - assets/command-help.js?v=docs-100b1
+  - assets/command-help.js?v=docs-103
   - path: assets/glass/prism.js?v=perf-20261224
     type: module
   - path: assets/glass/enhance.js?v=perf-20261224
@@ -61,7 +61,15 @@ markdown_extensions:
       permalink: true
 nav:
   - خانه: index.md
-  - نسخهٔ پایدار 1.0.2:
+  - نسخهٔ پایدار 1.0.3:
+      - صد تغییر تازه: release-103.md
+      - نمونه‌های جدید: release-103-examples.md
+      - فرمان و فرم: release-103-commands-forms.md
+      - مسیریابی، داده و آزمون: release-103-local.md
+      - بازه‌ها و متن: release-103-ranges-text.md
+      - گزینه‌ها و متن قالب‌دار: release-103-forms-text.md
+      - بازه‌‌های مشترک: release-103-intersect.md
+  - آرشیو نسخهٔ پایدار 1.0.2:
       - خلاصهٔ نسخهٔ پایدار: stable-release.md
       - قابلیت‌ها و نمونه‌های محلی: b3-preview.md
       - سناریوی آزمون آفلاین: offline-scenario-preview.md
@@ -75,6 +83,7 @@ nav:
   - شروع:
       - نصب و اولین ربات: quickstart.md
       - نصب بدون اینترنت از ZIP: offline-install.md
+      - نصب ZIP نسخهٔ 1.0.2 (تاریخی): offline-install-102.md
       - نصب ZIP بتای دوم (تاریخی): offline-install-beta2.md
       - مفاهیم پایه: concepts.md
       - ساخت و اجرای App: app.md

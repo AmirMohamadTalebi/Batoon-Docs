@@ -54,13 +54,13 @@ python3 -m venv .venv
 
 اگر یک ویدیوی آموزشی یا تمرین قدیمی به نسخهٔ 1.0.0b1 یا 1.0.0b2 نیاز دارد، همان شمارهٔ مشخص را در فرمان نصب بنویسید؛ مثلاً `pip install "batoon==1.0.0b1"` یا `pip install "batoon==1.0.0b2"`. [ZIP تاریخی بتای دوم](offline-install-beta2.md). مثال‌های مستندات نسخهٔ پایدار ممکن است در نسخه‌های پیشین وجود نداشته باشند.
 
-نسخهٔ پایدار 1.0.2 در [PyPI](https://pypi.org/project/batoon/1.0.2/) و [GitHub Releases](https://github.com/AmirMohamadTalebi/Batoon/releases/tag/v1.0.2) قابل‌دریافت است. برای تطبیق نمونه‌های این راهنما با همان نسخه، شمارهٔ دقیق را بنویسید.
+نسخهٔ پایدار 1.0.3 در [PyPI](https://pypi.org/project/batoon/1.0.3/) و [GitHub Releases](https://github.com/AmirMohamadTalebi/Batoon/releases/tag/v1.0.3) قابل‌دریافت است. برای تطبیق نمونه‌ها با همین نسخه، شمارهٔ دقیق را در فرمان نصب بنویسید.
 
 <div class="reading-tabs" data-tab-label="سیستم‌عامل" data-tab-default="0" markdown="1">
 <div class="reading-panel" data-tab-title="ویندوز" markdown="1">
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install "batoon==1.0.2"
+.\.venv\Scripts\python.exe -m pip install "batoon==1.0.3"
 ```
 
 </div>
@@ -68,7 +68,7 @@ python3 -m venv .venv
 <div class="reading-panel" data-tab-title="Linux / macOS" markdown="1">
 
 ```bash
-./.venv/bin/python -m pip install "batoon==1.0.2"
+./.venv/bin/python -m pip install "batoon==1.0.3"
 ```
 
 </div>
@@ -82,13 +82,13 @@ python3 -m venv .venv
 <a id="install-wheel"></a>
 ### نصب از فایل wheel
 
-[Wheel پایدار 1.0.2 را دانلود کنید](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.2/batoon-1.0.2-py3-none-any.whl)، هش را با [SHA256SUMS](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.2/SHA256SUMS) بررسی کنید و فایل را در پوشهٔ جاری بگذارید.
+[Wheel پایدار 1.0.3 را دانلود کنید](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.3/batoon-1.0.3-py3-none-any.whl)، هش را با [SHA256SUMS](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.3/SHA256SUMS) بررسی کنید و فایل را در پوشهٔ جاری بگذارید.
 
 <div class="reading-tabs" data-tab-label="سیستم‌عامل" data-tab-default="0" markdown="1">
 <div class="reading-panel" data-tab-title="ویندوز" markdown="1">
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install "./batoon-1.0.2-py3-none-any.whl"
+.\.venv\Scripts\python.exe -m pip install "./batoon-1.0.3-py3-none-any.whl"
 ```
 
 </div>
@@ -96,7 +96,7 @@ python3 -m venv .venv
 <div class="reading-panel" data-tab-title="Linux / macOS" markdown="1">
 
 ```bash
-./.venv/bin/python -m pip install "./batoon-1.0.2-py3-none-any.whl"
+./.venv/bin/python -m pip install "./batoon-1.0.3-py3-none-any.whl"
 ```
 
 </div>
@@ -163,7 +163,7 @@ python3 -m venv .venv
 <a id="match-installed-docs"></a>
 ### اگر نسخهٔ راهنما و نصب یکی نبود
 
-نسخهٔ نصب‌شده را با دستور version پایین بررسی کنید و [تاریخچهٔ تغییرات](release-history.md) را ببینید.
+نسخهٔ نصب‌شده را با دستور version پایین بررسی کنید و [تاریخچهٔ تغییرات](release-history.md) را ببینید. نمونه‌های تازهٔ [Batoon 1.0.3](release-103-examples.md) به همین نسخه نیاز دارند. برای نصب نسخهٔ 1.0.2 از [PyPI همان نسخه](https://pypi.org/project/batoon/1.0.2/) یا [ZIP تاریخی](offline-install-102.md) استفاده کنید.
 
 <a id="cli-init"></a>
 ### ساخت فایل‌های شروع با یک دستور، بدون توکن

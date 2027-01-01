@@ -1,5 +1,7 @@
 # مرجع امضای متدهای Bot
 
+> **افزوده‌های نسخهٔ 1.0.3:** [تغییرها و نمونه‌های هم‌نسخه](release-103.md). جدول تاریخی 1.0.2 زیر تغییر داده نشده و شمار آن به نسخهٔ جدید یا کل سرویس تعمیم داده نمی‌شود.
+
 <span hidden data-command-help-page="bot"></span>
 
 روی دکمهٔ «؟» کنار دستور، توضیح و نمونهٔ کوتاه آن را ببینید.
@@ -11,6 +13,22 @@
 `bot` یعنی یک شیء `bt.Bot` و `bt` نام کوتاه `batoon` است. همهٔ ردیف‌ها به‌جز ساخت `bt.Bot(...)` و `bt.Bot.from_env(...)` ناهمگام‌اند و در تابع `async` با `await` اجرا می‌شوند. `*` یعنی پارامترهای بعد از آن باید با نام فرستاده شوند؛ `**params` یعنی پارامترهای کلیدی اضافه، نه پشتیبانی تضمینی از هر گزینه. `Any` یعنی نوع خروجی آن متد تضمین نشده است؛ برای رابط‌های با خروجی خام، آن را بدون بررسی رشته یا دیکشنری فرض نکنید. `Self` یعنی نمونه‌ای از همان کلاس. `_DEFAULT_TOKEN_ENV` در امضای from_env نشان‌دهندهٔ نام پیش‌فرض متناسب با بستر انتخابی است؛ آن را وارد نکنید و آرگومان نام متغیر را خالی بگذارید (مقدار صریح None مجاز نیست).
 
 در امضا، `_ReplyMarkup` نام داخلیِ نوع «`InlineKeyboard`، `ReplyKeyboardMarkup`، `ReplyKeyboardRemove` یا `dict[str, Any]`» است. `_MarkupDefault.KEEP` یعنی با ندادن `reply_markup`، ویرایش متن یا کپشن کیبورد ثبت‌شده در همان مدل پیام را دوباره می‌فرستد؛ اگر مدل کیبورد نداشته باشد فیلد را نمی‌فرستد. این مقدار آخرین وضعیت کیبورد را از سرور نمی‌خواند. برای حذف کیبورد اینلاین در ویرایش، `None` را صریح بدهید. این نام‌های داخلی را در کد خودتان import نکنید. `ChatAction` یکی از مقادیر `typing`، `upload_photo`، `record_video`، `upload_video`، `record_voice`، `upload_voice` یا `choose_sticker` در بله است. تلگرام علاوه بر این‌ها `upload_document`، `find_location`، `record_video_note` و `upload_video_note` را می‌پذیرد.
+
+## افزوده‌های Bot در 1.0.3
+
+این جدول پنج رابط جدید را از جدول تاریخی 1.0.2 جدا می‌کند. سه نام تازهٔ اختصاصی تلگرام (`getChatMenuButton`، `setChatMenuButton` و `getStickerSet`) به شمار قراردادهای بله افزوده نمی‌شوند. دو رابط دیگر از endpointهای موجود استفاده می‌کنند.
+
+| نام درخواست | امضای پایتون | نوع خروجی و بستر |
+|---|---|---|
+| `getChatMenuButton` (تلگرام) | <code>bot.get_chat_menu_button(chat_id: int &#124; None = None)</code> | <code>ChatMenuButton</code>؛ گزارش منوی خصوصی یا پیش‌فرض بازو |
+| `setChatMenuButton` (تلگرام) | <code>bot.set_chat_menu_button(menu_button: ChatMenuButton &#124; None, *, chat_id: int &#124; None = None)</code> | <code>bool</code>؛ تغییر صریح، بدون retry یا lookup خودکار |
+| `getStickerSet` (تلگرام) | <code>bot.get_sticker_set(name: str)</code> | <code>TelegramStickerSet</code>؛ فرادادهٔ گزارش‌شدهٔ استیکرها، بدون دانلود |
+| `getChat` (تلگرام) | <code>bot.get_chat_default_permissions(chat_id: int &#124; str)</code> | <code>TelegramChatDefaultPermissions &#124; None</code>؛ متادیتای پیش‌فرض گروه، نه مجوز فرد |
+| سه خواندن پروفایل | <code>bot.get_my_profile_snapshot(*, language_code: str &#124; None = None)</code> | <code>BotProfileSnapshot</code>؛ نام، توضیح و توضیح کوتاه؛ زبان صریح فقط در تلگرام |
+
+در نسخهٔ 1.0.3 امضای دو متد `create_forum_topic` و `edit_forum_topic` همچنان همان است؛ هدف تلگرام می‌تواند username گروه باشد و نام موضوع حداکثر ۱۲۸ نویسه است. قاعدهٔ بله همان هدف عددی و ۶۴ نویسهٔ نسخهٔ قبلی است.
+
+[فهرست کامل تغییرها](release-103.md) · [مرزبندی تلگرام و بله](telegram-comparison.md).
 
 ## دریافت رویداد و وب‌هوک
 

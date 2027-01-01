@@ -1,5 +1,16 @@
 /* Explicit examples from the documented SDK interfaces; symbolic values are explanatory. */
 window.batoonCommandHelp = {
+  "bot.get_chat_menu_button": ["فقط تلگرام؛ فرادادهٔ گزارش‌شدهٔ منوی خصوصی یا پیش‌فرض بازو را می‌خواند، بدون باز کردن URL یا تغییر.", "current = await bot.get_chat_menu_button(chat_id=private_chat_id)"],
+  "bot.set_chat_menu_button": ["فقط تلگرام؛ تغییر صریح منوی خصوصی یا پیش‌فرض بازو. None فیلد menu_button را حذف می‌کند؛ ChatMenuButton.default() گزینهٔ صریح پیش‌فرض می‌فرستد. بدون retry؛ تغییر واقعی نیازمند مجوز است.", "await bot.set_chat_menu_button(bt.ChatMenuButton.default(), chat_id=approved_chat_id)"],
+  "bot.get_sticker_set": ["فقط تلگرام؛ فرادادهٔ گزارش‌شدهٔ مجموعهٔ استیکر، ترتیب اعضا و thumbnail اختیاری. نه دانلود، نه تغییر و نه تأیید مالکیت.", "reported = await bot.get_sticker_set(sticker_set_name)"],
+  "bot.get_chat_default_permissions": ["فقط تلگرام؛ یک getChat برای خواندن مجوزهای پیش‌فرض گزارش‌شدهٔ گروه. غیبت یا ساختار نامعتبر None است؛ نه مجوز واقعی یک عضو.", "reported = await bot.get_chat_default_permissions(chat_id)"],
+  "bot.get_my_profile_snapshot": ["سه خواندن صریح و ترتیبی پروفایل؛ نه اتمی، نه تغییر یا تضمین تازگی. زبان صریح فقط تلگرام.", "snapshot = await bot.get_my_profile_snapshot()"],
+  "options.usage": ["راهنمای متن ثابت گزینه‌های تعریف‌شده با نوع و نام جایگزین؛ مقدار واقعی پیش‌فرض یا انتخاب‌ها چاپ نمی‌شود.", "print(options.usage())"],
+  "schema.validate_with_optional": ["فقط غیبت کلیدهای اختیاری صریح معاف است؛ فیلد حاضر نامعتبر همچنان خطاست.", "result = schema.validate_with_optional(row, optional=(\"note\",))"],
+  "schema.validate_rows": ["۱ تا ۳۲ ردیف مستقل؛ گزارش خطاهای معمول با شمارهٔ ۱مبنا و بازگشت مقادیر فقط پس از موفقیت همه.", "result = schema.validate_rows(rows, optional=(\"note\",))"],
+  "menu.keep_keys": ["زیرمجموعهٔ کلیدهای موجود با حفظ ترتیب و چیدمان پیشین؛ ارسال یا حذف دکمه در پیام واقعی انجام نمی‌شود.", "short = menu.keep_keys((\"products\", \"cancel\"))"],
+  "pager.page_for_key": ["شماره و snapshot صفحهٔ کلید معنایی موجود یا None؛ بدون تغییر منو یا ارسال.", "page = pager.page_for_key(\"products\")"],
+  "app.fetch_command_menu_diff": ["خواندن صریح منوی فرمان جاری و مقایسه با فهرست مطلوب؛ هیچ تغییری خودکار منتشر نمی‌شود.", "diff = await app.fetch_command_menu_diff()"],
   "bot.upload_sticker_file_info": ["نسخهٔ 1.0.2؛ آپلود صریح یک‌بارهٔ استیکر در بله و تلگرام و اعتبارسنجی رسید File، بدون getFile یا ارسال دوبارهٔ خودکار. رسید نامعتبر اثبات شکست آپلود یا شناسهٔ معتبر تضمین استفادهٔ آینده نیست.", "receipt = await bot.upload_sticker_file_info(approved_user_id, approved_path)"],
   "bot.delete_messages": ["نسخهٔ 1.0.2؛ فقط تلگرام. یک درخواست حذف برای ۱ تا ۱۰۰ شناسهٔ صریح در همان گفتگو؛ True رسید تک‌تک پیام‌ها نیست. انتخاب و تأیید شناسه‌ها و مجوز با برنامه است؛ حذف خودکار یا fallback ندارد.", "reported = await bot.delete_messages(confirmed_chat_id, confirmed_message_ids)"],
   "bot.get_wallet_balance": ["نسخهٔ 1.0.2؛ فقط برای کیف پول تجاری جدید بله. یک ماندهٔ گزارش‌شده را با توکن مستقل پرداخت می‌خواند؛ برداشت، پرداخت، تسویه یا تغییر تنظیمات نیست و تازگی/هویت حساب را اثبات نمی‌کند.", "page = await bot.get_wallet_balance(provider_token)"],

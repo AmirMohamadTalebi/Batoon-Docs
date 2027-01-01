@@ -7,9 +7,39 @@ hide:
 
 ## وضعیت فعلی
 
-**نخستین نسخهٔ پایدار 1.0.2 در ۳۱ دسامبر ۲۰۲۶، ساعت 17:09:12 UTC در [GitHub Releases](https://github.com/AmirMohamadTalebi/Batoon/releases/tag/v1.0.2) منتشر شد.** همین نسخه در [PyPI](https://pypi.org/project/batoon/1.0.2/) نیز منتشر و به عنوان نسخهٔ فعلی تأیید شد؛ wheel در 17:15:13 و sdist در 17:15:15 UTC همان روز بارگذاری شدند. بایت‌ها و هش این دو فایل در هر دو سرویس یکسان‌اند. تگ‌های 1.0.0 و 1.0.1 سورس بودند، نه انتشار عمومی بسته.
+**نسخهٔ پایدار 1.0.3 در ۱ ژانویهٔ ۲۰۲۷، ساعت 16:16:21 UTC در [GitHub Releases](https://github.com/AmirMohamadTalebi/Batoon/releases/tag/v1.0.3) منتشر شد.** هر چهار فایل با بسته‌های اجرای رسمی تطبیق داده شده‌اند. همان wheel و sdist در [PyPI](https://pypi.org/project/batoon/1.0.3/) نیز منتشر و هش‌های آن‌ها تأیید شدند.
 
-[خلاصهٔ ۸۰ تغییر و دو اصلاح Windows](stable-release.md) · [راهنمای نصب ZIP پایدار](offline-install.md) · [مرجع API نسخهٔ 1.0.2](bot-api.md)
+[فهرست کامل ۱۰۰ تغییر](release-103.md) · [۲۷ نمونه](release-103-examples.md) · [نصب ZIP پایدار](offline-install.md)
+
+### بسته‌های تأییدشدهٔ نسخهٔ 1.0.3
+
+| فایل | اندازه (بایت) | SHA-256 |
+|---|---:|---|
+| [batoon-1.0.3.tar.gz](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.3/batoon-1.0.3.tar.gz) | 1117898 | `6b1b5834a903e16a4d7113a5fd0e9b669165eaf18dd8d378ee6e7d4fa0960575` |
+| [batoon-1.0.3-py3-none-any.whl](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.3/batoon-1.0.3-py3-none-any.whl) | 373591 | `870b0501dbcbd5ec2c79e29246a9d40d3772912c4e76ad4e7396f939af090b9a` |
+| [batoon-1.0.3-offline.zip](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.3/batoon-1.0.3-offline.zip) | 922487 | `5abf45224b21905af98a8f3d7ece3d6761c6a2353242a169fd33a1fc9c3d0b49` |
+| [SHA256SUMS](https://github.com/AmirMohamadTalebi/Batoon/releases/download/v1.0.3/SHA256SUMS) | 273 | `39070d56569d07085576d03e3a329c22382bb74a61804eeae2ba5b65b8fca55e` |
+
+سورس همین نسخه: [c7294e62](https://github.com/AmirMohamadTalebi/Batoon/commit/c7294e62f809fcdad35d1f2777692c679117444f). هش ZIP و wheel را با SHA256SUMS بالا تطبیق دهید. wheel داخل ZIP دقیقاً همان wheel انتشار GitHub و PyPI است.
+
+### نتیجهٔ آزمون رسمی نسخهٔ 1.0.3
+
+اجرای رسمی [53160099176](https://github.com/AmirMohamadTalebi/Batoon/actions/runs/53160099176) در هر پنج مرحله موفق بود؛ [اجرای انتشار محافظت‌شدهٔ PyPI](https://github.com/AmirMohamadTalebi/Batoon/actions/runs/53168675335) نیز موفق بود و هش دو فایل عمومی تطبیق داده شد. همهٔ محیط‌ها از فایل‌های نگهداری‌شدهٔ همان اجرای رسمی استفاده کردند. شمار آزمون‌ها برای هر محیط جداگانه گزارش می‌شود:
+
+| محیط | سورس | همان wheel نصب‌شده |
+|---|---|---|
+| Linux – CPython 3.11 | ۲۷۹۹ موفق، ۲ skip | ۲۷۹۹ موفق، ۲ skip |
+| Linux – CPython 3.12 | ۲۷۹۹ موفق، ۲ skip | ۲۷۹۹ موفق، ۲ skip |
+| Linux – CPython 3.13 | ۲۷۹۹ موفق، ۲ skip | ۲۷۹۹ موفق، ۲ skip |
+| Windows بومی – CPython 3.12 | ۲۷۸۹ موفق، ۱۲ skip | ۲۷۸۹ موفق، ۱۲ skip |
+
+بررسی نوع‌دهی سخت‌گیرانهٔ نمونهٔ مصرف‌کننده، بررسی نوع‌دهی ۶۶ فایل بسته، نصب هش‌دار ZIP و تمرین آغازین نیز موفق بودند. آزمون‌های API از داده‌های ساختگی استفاده کردند؛ عملکرد زندهٔ بله یا تلگرام، پوشش کامل API و موفقیت آزمون‌های skip شده ادعا نمی‌شود.
+
+## تاریخچهٔ نسخهٔ پایدار 1.0.2
+
+**نخستین نسخهٔ پایدار 1.0.2 در ۳۱ دسامبر ۲۰۲۶، ساعت 17:09:12 UTC در [GitHub Releases](https://github.com/AmirMohamadTalebi/Batoon/releases/tag/v1.0.2) منتشر شد.** همین نسخه در [PyPI](https://pypi.org/project/batoon/1.0.2/) نیز منتشر و فایل‌های آن تأیید شدند؛ wheel در 17:15:13 و sdist در 17:15:15 UTC همان روز بارگذاری شدند. بایت‌ها و هش این دو فایل در هر دو سرویس یکسان‌اند. تگ‌های 1.0.0 و 1.0.1 سورس بودند، نه انتشار عمومی بسته.
+
+[خلاصهٔ ۸۰ تغییر و دو اصلاح Windows](stable-release.md) · [راهنمای نصب ZIP تاریخی 1.0.2](offline-install-102.md) · [مرجع API نسخهٔ 1.0.2](bot-api.md)
 
 ### بسته‌های تأییدشدهٔ نسخهٔ 1.0.2
 

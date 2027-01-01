@@ -1,5 +1,7 @@
 # خلاصهٔ دستورها
 
+> **افزوده‌های نسخهٔ 1.0.3:** [تغییرها و نمونه‌های هم‌نسخه](release-103.md).
+
 <span hidden data-command-help-page="glance"></span>
 
 روی دکمهٔ «؟» کنار دستور، توضیح و نمونهٔ کوتاه آن را ببینید.
@@ -12,6 +14,22 @@
 - برای عکس یا سند از روی سیستم، [رسانه و مسیر فایل](media.md)؛ برای چند عکس و ویدیو یک‌جا، بخش آلبوم همان راهنما؛ برای موضوع (تاپیک) فعال، ابتدا [راهنمای انتخاب رسانه برای همان تاپیک](media-routing-practice.md) را ببینید.
 - برای گرفتن رویداد تازه، [polling و webhook](updates.md)؛ برای انتخاب اینکه چه کسی یا چه متنی پاسخ بگیرد، [مثال دو Router](examples/modular-support.md). برای نگه داشتن مرحلهٔ گفتگو، [تمرین SQLite](examples/state-survey.md) را دنبال کنید.
 - برای نصبِ بدون اینترنت، [بستهٔ ZIP](offline-install.md)؛ برای تشخیص محیط اشتباه، [doctor بدون توکن](starter-tools.md). پیش از کار مدیریتی [مجوزها را بخوانید](group-administration.md) و پیش از ارسال گزارش خطا، [اطلاعات خصوصی را حذف کنید](client.md#safe-logging).
+
+## امکانات تازهٔ 1.0.3
+
+| کار | سینتکس |
+|---|---|
+| پیش‌نمایش اختلاف منوی فرمان، بدون تغییر خودکار | `await app.fetch_command_menu_diff()` |
+| مشاهدهٔ راهنمای گزینهٔ فرمان | `options.usage()` |
+| بررسی گزینه‌های اختیاری فرم | `schema.validate_with_optional(row, optional=("note",))` |
+| بررسی ردیف‌های فرم با گزارش چند خطا | `schema.validate_rows(rows, optional=("note",))` |
+| نمایش زیرمجموعهٔ منوی موجود | `menu.keep_keys(("products", "cancel"))` |
+| پیدا کردن صفحهٔ یک کلید | `pager.page_for_key("products")` |
+| دریافت گزارش منوی خصوصی یا پیش‌فرض تلگرام | `await bot.get_chat_menu_button()` |
+| خواندن گزارش مجموعهٔ استیکر تلگرام | `await bot.get_sticker_set(sticker_set_name)` |
+| خواندن سه فیلد پروفایل بازو | `await bot.get_my_profile_snapshot()` |
+
+[مثال‌های آمادهٔ 1.0.3](release-103-examples.md) · [فهرست صد تغییر](release-103.md) · [امضاهای جدید Bot](bot-api.md).
 
 ## اجرای ربات و ثبت هندلر
 
