@@ -1,0 +1,4 @@
+Community Sans v1.0
+https://github.com/clementrog/community-sans/releases/tag/v1.0
+Official Community-Sans-1.0.zip SHA-256 bcc5d746af7653b1ac159f46dee4c90567191432817f7be3e7f6e1cf7a341235
+Original unmodified variable WOFF2 and SIL OFL 1.1 license.

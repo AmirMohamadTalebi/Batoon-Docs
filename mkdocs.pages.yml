@@ -1,0 +1,2 @@
+INHERIT: mkdocs.yml
+site_url: !ENV [PAGES_SITE_URL, "https://amirmohamadtalebi.github.io/Batoon-Docs/"]
